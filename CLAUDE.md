@@ -33,9 +33,10 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 | `vault/templates/paper-memory.md` | memory 樣板 | 固定 |
 | `docs/papers/<slug>/index.html` | 導讀翻頁簡報（§5 規格） | AI（paper-page skill） |
 | `docs/index.html`、`docs/data/papers.json` | 首頁卡片牆、Ask Me 資料 | `tools/build_index.py`（**不要手改**） |
-| `docs/assets/deck.css`、`deck.js` | 共用元件與翻頁／引用邏輯 | 固定，改動要同步更新本文件 §5.3 |
+| `docs/assets/deck.css`、`deck.js` | 共用元件與翻頁／引用邏輯 | 固定，新增元件要同步更新 skill `paper-memory2-web` 的元件表 |
 | `tools/*.py` | `inbox`（入口／歸檔）、`pdf2chunks`（切段）、`retrieve`（BM25）、`sources`（填引用）、`build_index`（首頁）、`check`（驗證） | 固定 |
-| `docs/project/index.html` | 「專案說明」簡報 | 手寫 |
+| `docs/project/index.html` | 「專案說明」簡報（視覺同樣依 `paper-memory2-web`） | 手寫 |
+| `.claude/skills/` | `paper-inbox`、`paper-reading`、`paper-page`（流程）；`paper-memory2-web`（網頁視覺規格） | 固定 |
 
 ## 3. 工作流程
 
@@ -45,7 +46,7 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
    - `python tools/pdf2chunks.py papers/<slug>/paper.pdf --slug <slug>`
 2. 問使用者要哪個模式：**學習（learn）** 或 **直接輔助（assist）**。流程見 skill。
 3. 討論完 → 依 §4 寫 `vault/papers/<slug>.md`，並建立／更新概念 stub。
-4. 使用 skill **`paper-page`** → 依 §5 產生 `docs/papers/<slug>/index.html` → `python tools/sources.py <slug>`。
+4. 使用 skill **`paper-page`**（視覺依 skill **`paper-memory2-web`**）→ 依 §5 產生 `docs/papers/<slug>/index.html` → `python tools/sources.py <slug>`。
 5. `python tools/build_index.py` → 重新產生首頁與 `papers.json`。
 6. `python tools/check.py <slug>` 必須 **0 error** 才算完成（見 §7）。
 
@@ -121,6 +122,8 @@ related: []                          # 相關但非直接繼承
 
 ## 5. 導讀簡報規格（`docs/papers/<slug>/index.html`）
 
+本節只規定頁面的**結構**：骨架、slide 順序、每張對應 memory 的哪一節。**視覺**（元件 class、色票、字型、版面限制、SVG 畫法、品牌元件）寫在 skill `paper-memory2-web`，見 §5.3。
+
 ### 5.1 骨架（照抄，只改中間的 slides 和 sources）
 
 ```html
@@ -159,44 +162,10 @@ related: []                          # 相關但非直接繼承
 | 11 | `end` | 收尾一句話（`h1`＋`.sub`） | — |
 
 - 內容太多時，可以在 `method` 後面加 `method-2`、在 `takeaway` 前面加 `extra`，**最多加 2 張**。
-- 版面固定為 1180×664：
-  - 每張 slide 的可見文字 ≤ 260 個中文字（`quotes` 頁 ≤ 900 字元）。
-  - `h2` ≤ 18 字。
-  - 不要出現捲軸。
 
-### 5.3 元件（只能用 `deck.css` 裡有的 class）
+### 5.3 視覺規格 → skill `paper-memory2-web`
 
-| 元件 | 寫法 |
-|---|---|
-| 紙膠帶 | `<div class="tape tl"></div>`：顏色 `b`/`y`/`t`，位置 `tl`/`tr`/`tc` |
-| 版心 | `<div class="pad">`；右下有 `.buddy` 時改用 `<div class="pad r">` |
-| 標題 | `<h2><span class="star">✦</span> 標題</h2><div class="hand"></div>` |
-| 段落標籤 | `<span class="part">1／5 Core Idea</span>` |
-| 螢光筆 | `<span class="u">重點</span>`；藍字 `<span class="hl">` |
-| 引用 chip | `<a class="cite" data-ref="p3-c2">p.3</a>`，緊跟在主張後面 |
-| 大字主張 | `<p class="statement">…</p>`；說明 `<p class="lead">…</p>`；底部重點框 `<div class="oneline">…</div>` |
-| 引文 | `<div class="qt" data-id="p3-c2"><span class="src">p.3 · p3-c2</span>"…"</div>`：多個放在 `.quotes`（單欄）或 `.quotes.two`（雙欄）；可以加 `<span class="zh">繁中註解</span>`。顯示文字（不含 `.src`／`.zh`）必須逐字 |
-| 路線圖 | `.jmap > .station > .dot + .lbl + .sb` |
-| 流程 | `.steps > .st > .lbl + p`，中間放 `<div class="sarrow">→</div>`；Story Line 用 `.steps.story` |
-| 卡片 | `.cards`（三欄）／`.cards.two` > `.card > .sticker + h3 + p` |
-| 條列 | `.rules > .ri > .box + div > b + span` |
-| 表格 | `<table class="tbl">` |
-| 對話 | `.chat > .msg.me / .msg.ai / .msg.act > .who` |
-| 虛線便條 | `.note-dash`（`.pink`／`.teal`）`> .t + p` |
-| 圖 | `<div class="figure"><svg viewBox="…">…</svg><div class="cap">說明</div></div>` |
-| 圖＋重點並排 | `.split`（左寬右窄；`.split.even` 等寬）> `.figure` ＋ `.kw > .k > b + span` |
-| 雙欄 | `.twocol > .panel (.p2) > .pt + h3 + ul > li` |
-| 論文連結 | `<a class="plink" href="../<slug>/">RAG 2020</a>`；尚無網頁的論文用 `<span class="plink off">` |
-| 路徑 | `<span class="path">vault/papers/rag-2020.md</span>` |
-| 標籤 | `.chips > .chip`（`.chip.p` 粉色、`.chip.y` 黃色） |
-| 品牌列 | `.brandrow > .logo(🦉) + div > b + small` |
-| 吉祥物 | `<div class="buddy">🦉</div>` ＋ `<div class="speech">…</div>`。只放在 cover／end；內頁使用時要搭配 `.pad.r`，並改用 `.buddy.sm` |
-
-- 不要寫 inline `style=`。SVG 用屬性上色，只能用這些顏色：
-  - navy `#2E5C74`、blue `#5FA8C4`、sky `#8FCFE2`、sky-soft `#D6EEF6`
-  - blush `#F4B3BE`、blush-soft `#FCE1E6`、teal `#7CCBC9`、yellow `#F7E6A8`
-  - paper `#FFFDF8`、ink `#41505A`
-- SVG 文字：`font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif"`，字級 ≥ 14。
+元件 class 一覽、色票與字型、版面限制（1180×664、每頁字數、`h2` 字數、不能有捲軸）、SVG 畫法、品牌元件、新增元件的方式，全部寫在 `.claude/skills/paper-memory2-web/SKILL.md`，這裡不重複，以免兩份不同步。`docs/project/index.html` 也照同一份規格。
 
 ## 6. 鐵則
 

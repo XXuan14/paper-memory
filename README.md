@@ -74,7 +74,7 @@ flowchart LR
    - 引用格式固定。
 2. **簡報規格**：
    - 11 張 slide 的順序固定：cover → roadmap → core → method → story → takeaway → contribution → quotes → dialogue → links → end。
-   - 只能用 `deck.css` 定義的元件。
+   - 只能用 `deck.css` 定義的元件；視覺規格（元件、色票、版面限制、SVG 畫法）拆成 skill `paper-memory2-web`。
 3. **鐵則**：
    - 不捏造引文。
    - 每個主張都有出處。
@@ -83,8 +83,9 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    S["CLAUDE.md（規格：寫什麼、長什麼樣）"] --> K1["skills/paper-reading（流程：怎麼導讀）"]
+    S["CLAUDE.md（規格：寫什麼、頁面結構）"] --> K1["skills/paper-reading（流程：怎麼導讀）"]
     S --> K2["skills/paper-page（流程：怎麼做網頁）"]
+    K2 --> K3["skills/paper-memory2-web（風格：網頁長什麼樣）"]
     K1 --> T["tools/*.py（工具：切段・檢索・填引用・建首頁）"]
     K2 --> T
     T --> V["check.py（驗證：0 error 才算完成）"]
@@ -99,7 +100,8 @@ flowchart TB
 ├── .claude/skills/
 │   ├── paper-inbox/SKILL.md   處理 inbox：逐篇導讀 → 完成後歸檔
 │   ├── paper-reading/SKILL.md 導讀：五問、兩種模式、寫 memory
-│   └── paper-page/SKILL.md    memory → 翻頁簡報
+│   ├── paper-page/SKILL.md    memory → 翻頁簡報
+│   └── paper-memory2-web/SKILL.md  手帳風網頁視覺規格
 ├── tools/
 │   ├── inbox.py               列出 inbox／check 通過後歸檔到 papers/
 │   ├── pdf2chunks.py          PDF → 段落 chunks（PyMuPDF）
@@ -145,7 +147,7 @@ python -m http.server -d docs 8000         # 打開 http://localhost:8000
 | 層 | 技術 |
 |---|---|
 | Harness | Claude Code（Codex 透過 `AGENTS.md` 相容） |
-| 規格／流程 | `CLAUDE.md`、3 個 Skills（`paper-inbox`、`paper-reading`、`paper-page`） |
+| 規格／流程 | `CLAUDE.md`、4 個 Skills（`paper-inbox`、`paper-reading`、`paper-page`、`paper-memory2-web`） |
 | 工具 | Python：PyMuPDF（切段）、純 Python BM25（檢索）、PyYAML |
 | 知識庫 | Obsidian（Markdown、wikilink、block id） |
 | 網站 | GitHub Pages、原生 HTML／CSS／JS（無框架、無建置步驟） |
