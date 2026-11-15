@@ -9,8 +9,10 @@ description: 論文導讀。使用者丟了一篇論文 PDF、說「導讀這篇
 
 ## Step 0｜準備論文
 
-1. 決定 slug（`<短名>-<年份>`），把 PDF 放到 `papers/<slug>/paper.pdf`。
-2. `python tools/pdf2chunks.py papers/<slug>/paper.pdf --slug <slug>`
+1. 決定 slug（`<短名>-<年份>`）。
+2. 依 PDF 的位置分兩種情況：
+   - **PDF 在 `inbox/`**：改走 skill **`paper-inbox`**。切段時直接讀 inbox 裡的檔案，最後由 `tools/inbox.py archive` 歸檔，**中途不要移動 PDF**。
+   - **其他位置**（例如使用者直接拖進終端機的路徑）：先把 PDF 複製到 `papers/<slug>/paper.pdf`，再執行 `python tools/pdf2chunks.py papers/<slug>/paper.pdf --slug <slug>`。
 3. 讀 `papers/<slug>/fulltext.md`：至少讀完 Abstract、Introduction、Method、Experiments 的結論段和 Conclusion。
 4. 看一下 `vault/papers/` 已經有哪些論文，之後判斷 `builds_on`／`related` 時會用到。
 

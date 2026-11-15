@@ -15,7 +15,7 @@
 <span class="badge">期末專案・說明</span>
 <h1>論文導讀 ×<br><span class="u">個人知識圖譜</span></h1>
 <p class="sub">用 Claude Code 原生 harness 打造的論文學習 workflow</p>
-<p class="meta">CLAUDE.md 規格 ＋ 2 個 Skills ＋ 5 支 Python 小工具 ＋ Obsidian ＋ GitHub Pages</p>
+<p class="meta">CLAUDE.md 規格 ＋ 3 個 Skills ＋ 6 支 Python 小工具 ＋ Obsidian ＋ GitHub Pages</p>
 <div class="chips"><span class="chip">Claude Code</span><span class="chip">RAG 式引用</span><span class="chip">Obsidian</span><span class="chip p">學生專案</span></div>
 </div>
 <div class="speech">丟一篇 PDF 給我，<br>剩下的我陪你讀！</div>
@@ -48,7 +48,7 @@
 <defs><marker id="ah-ov" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
 <rect x="8" y="112" width="110" height="88" rx="14" fill="#FCE1E6" stroke="#2E5C74" stroke-width="3"/>
 <text x="63" y="150" font-size="22">📄</text>
-<text x="63" y="180" font-size="16" fill="#2E5C74">陌生論文 PDF</text>
+<text x="63" y="180" font-size="16" fill="#2E5C74">丟進 inbox/</text>
 <line x1="118" y1="156" x2="146" y2="156" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-ov)"/>
 <rect x="150" y="56" width="262" height="200" rx="18" fill="#FFFDF8" stroke="#2E5C74" stroke-width="3"/>
 <rect x="150" y="56" width="262" height="42" rx="18" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
@@ -97,11 +97,11 @@
 <span class="part">Feature 1｜陌生論文導讀</span>
 <h2><span class="star">✦</span> 丟一篇 PDF 之後發生什麼事</h2><div class="hand"></div>
 <div class="steps">
-<div class="st"><span class="lbl">① 切段</span><p><b>pdf2chunks.py</b> 把 PDF 切成段落，每段一個 id（<b>p3-c2</b>）</p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">① 丟進 inbox</span><p>說「處理 inbox」；<b>pdf2chunks</b> 切段，每段一個 id（<b>p3-c2</b>）</p></div><div class="sarrow">→</div>
 <div class="st"><span class="lbl">② 選模式</span><p>AI 先問：要<b>學習</b>還是<b>直接輔助</b>？</p></div><div class="sarrow">→</div>
 <div class="st key"><span class="lbl">③ 五個問題</span><p>core idea・method・story line・takeaway・contribution</p></div><div class="sarrow">→</div>
 <div class="st"><span class="lbl">④ 找出處</span><p><b>retrieve.py</b>（BM25）找出每個主張的原文段落</p></div><div class="sarrow">→</div>
-<div class="st"><span class="lbl">⑤ 寫 memory</span><p>重點＋原文關鍵段落＋討論紀錄 → <b>vault/papers/</b></p></div>
+<div class="st"><span class="lbl">⑤ 寫 memory</span><p>寫入 <b>vault/papers/</b>；check 通過後 PDF 歸檔到 <b>papers/</b></p></div>
 </div>
 <div class="note-dash teal"><div class="t">五個問題寫在 SKILL.md 裡</div><p>每次丟論文，AI 都會用同一套問題來導讀，不會因為換了對話就換一套標準。</p></div>
 </div>
@@ -274,8 +274,8 @@
 <tr><th>層</th><th>技術</th><th>做什麼</th></tr>
 <tr><td>Harness</td><td>Claude Code（Codex 用 <code>AGENTS.md</code> 相容）</td><td>讀 PDF、對話導讀、寫檔、跑工具</td></tr>
 <tr><td>規格</td><td><code>CLAUDE.md</code></td><td>memory schema、簡報規格、鐵則、完成定義</td></tr>
-<tr><td>流程</td><td>Skills：<code>paper-reading</code>、<code>paper-page</code></td><td>五問與兩種模式；memory → 簡報</td></tr>
-<tr><td>工具</td><td>Python：PyMuPDF・純 Python BM25</td><td><code>pdf2chunks</code> <code>retrieve</code> <code>sources</code> <code>build_index</code> <code>check</code></td></tr>
+<tr><td>流程</td><td>Skills：<code>paper-inbox</code>、<code>paper-reading</code>、<code>paper-page</code></td><td>inbox 入口；五問與兩種模式；memory → 簡報</td></tr>
+<tr><td>工具</td><td>Python：PyMuPDF・純 Python BM25</td><td><code>inbox</code> <code>pdf2chunks</code> <code>retrieve</code> <code>sources</code> <code>build_index</code> <code>check</code></td></tr>
 <tr><td>知識庫</td><td>Obsidian（Markdown）</td><td>wikilink、block id 引用、graph view</td></tr>
 <tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>手帳風翻頁簡報，無框架、無建置步驟</td></tr>
 </table>
@@ -308,7 +308,7 @@
 <div class="twocol">
 <div class="panel"><span class="pt">✅ Demo 已完成</span><h3>從 PDF 到網頁</h3>
 <ul>
-<li>CLAUDE.md 規格＋2 個 Skills＋5 支工具</li>
+<li>CLAUDE.md 規格＋3 個 Skills＋6 支工具＋inbox 入口</li>
 <li>2 篇論文 memory（直接輔助模式，附原文出處）</li>
 <li>Obsidian vault：2 篇論文、7 個概念</li>
 <li>手帳風導讀簡報，部署在 GitHub Pages</li>

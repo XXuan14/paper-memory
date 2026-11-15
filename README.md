@@ -19,7 +19,7 @@
 
 ```mermaid
 flowchart LR
-    PDF["📄 陌生論文 PDF"] --> F1
+    PDF["📥 丟進 inbox/<br/>說「處理 inbox」"] --> F1
     subgraph F1["Feature 1｜導讀（skill: paper-reading）"]
         direction TB
         C["pdf2chunks.py<br/>切段＋段落 id"] --> M{"選模式"}
@@ -31,6 +31,7 @@ flowchart LR
     F1 --> MEM["memory.md<br/>重點＋原文＋討論紀錄"]
     MEM --> F2["Feature 2｜Obsidian vault<br/>[[論文]] ↔ [[概念]]"]
     MEM --> WEB["導讀翻頁簡報<br/>（skill: paper-page）<br/>GitHub Pages"]
+    F1 -->|check 通過| ARC["papers/&lt;slug&gt;/paper.pdf<br/>自動歸檔"]
     F2 -.-> F3["Feature 3｜Ask Me<br/>跨論文知識脈絡<br/>(coming soon)"]
     F3 -.-> WEB
 ```
@@ -94,10 +95,13 @@ flowchart TB
 ```
 ├── CLAUDE.md                  ★ 規格書（Claude Code 自動讀取）
 ├── AGENTS.md                  Codex 相容入口 → 指向 CLAUDE.md
+├── inbox/                     📥 放論文的入口（PDF 不進 repo）
 ├── .claude/skills/
+│   ├── paper-inbox/SKILL.md   處理 inbox：逐篇導讀 → 完成後歸檔
 │   ├── paper-reading/SKILL.md 導讀：五問、兩種模式、寫 memory
 │   └── paper-page/SKILL.md    memory → 翻頁簡報
 ├── tools/
+│   ├── inbox.py               列出 inbox／check 通過後歸檔到 papers/
 │   ├── pdf2chunks.py          PDF → 段落 chunks（PyMuPDF）
 │   ├── retrieve.py            BM25 檢索（純 Python）
 │   ├── sources.py             自動填簡報的引用原文
@@ -112,7 +116,7 @@ flowchart TB
 │   ├── project/               專案說明簡報（概念圖）
 │   ├── papers/<slug>/         每篇論文的導讀簡報
 │   └── assets/                deck.css・deck.js・home.css
-└── papers/                    原始 PDF 與 chunks（gitignored，不公開）
+└── papers/                    已歸檔的 PDF 與 chunks（gitignored，不公開）
 ```
 
 ## 6. 怎麼用
@@ -120,12 +124,14 @@ flowchart TB
 ```bash
 pip install -r requirements.txt            # pymupdf, pyyaml
 
-# 1. 放 PDF
-mkdir -p papers/rag-2020 && cp ~/Downloads/rag.pdf papers/rag-2020/paper.pdf
+# 1. 把 PDF 丟進 inbox/（檔名隨意）
+cp ~/Downloads/2005.11401v4.pdf inbox/
 
-# 2. 在這個資料夾開 Claude Code，說：
-#    「導讀 papers/rag-2020/paper.pdf」
-#    → AI 會先問你要學習模式還是直接輔助，討論完後自動寫 memory、做網頁
+# 2. 在這個資料夾開 Claude Code，說「處理 inbox」（或輸入 /paper-inbox）
+#    → AI 先為每篇提出 slug 讓你確認，再一篇一篇處理：
+#      問模式（學習／直接輔助）→ 討論 → 寫 memory → 做網頁 → check.py
+#    → 通過後，PDF 自動從 inbox/ 移到 papers/<slug>/paper.pdf
+python tools/inbox.py list                 # 隨時查看 inbox 裡還有什麼
 
 # 3. 手動檢查／預覽
 python tools/check.py --all
@@ -139,7 +145,7 @@ python -m http.server -d docs 8000         # 打開 http://localhost:8000
 | 層 | 技術 |
 |---|---|
 | Harness | Claude Code（Codex 透過 `AGENTS.md` 相容） |
-| 規格／流程 | `CLAUDE.md`、Skills（`SKILL.md`） |
+| 規格／流程 | `CLAUDE.md`、3 個 Skills（`paper-inbox`、`paper-reading`、`paper-page`） |
 | 工具 | Python：PyMuPDF（切段）、純 Python BM25（檢索）、PyYAML |
 | 知識庫 | Obsidian（Markdown、wikilink、block id） |
 | 網站 | GitHub Pages、原生 HTML／CSS／JS（無框架、無建置步驟） |

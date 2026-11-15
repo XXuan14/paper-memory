@@ -24,7 +24,8 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 
 | 路徑 | 用途 | 誰寫 |
 |---|---|---|
-| `papers/<slug>/paper.pdf` | 原始 PDF（gitignored） | 使用者 |
+| `inbox/` | **放論文的入口**：使用者把 PDF 丟進來，說「處理 inbox」（gitignored，只保留 README） | 使用者 |
+| `papers/<slug>/paper.pdf` | 已歸檔的原始 PDF（gitignored） | `tools/inbox.py archive` |
 | `papers/<slug>/chunks.jsonl` | 段落 chunk，`{"id":"p3-c2","page":3,"text":...}`，**所有引用的唯一來源** | `tools/pdf2chunks.py` |
 | `papers/<slug>/fulltext.md` | 全文，每段前標 `[p3-c2]`，給 AI 從頭讀 | `tools/pdf2chunks.py` |
 | `vault/papers/<slug>.md` | 論文 memory（§4 schema） | AI（paper-reading skill） |
@@ -33,11 +34,12 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 | `docs/papers/<slug>/index.html` | 導讀翻頁簡報（§5 規格） | AI（paper-page skill） |
 | `docs/index.html`、`docs/data/papers.json` | 首頁卡片牆、Ask Me 資料 | `tools/build_index.py`（**不要手改**） |
 | `docs/assets/deck.css`、`deck.js` | 共用元件與翻頁／引用邏輯 | 固定，改動要同步更新本文件 §5.3 |
-| `tools/*.py` | `pdf2chunks`（切段）、`retrieve`（BM25）、`sources`（填引用）、`build_index`（首頁）、`check`（驗證） | 固定 |
+| `tools/*.py` | `inbox`（入口／歸檔）、`pdf2chunks`（切段）、`retrieve`（BM25）、`sources`（填引用）、`build_index`（首頁）、`check`（驗證） | 固定 |
 | `docs/project/index.html` | 「專案說明」簡報 | 手寫 |
 
 ## 3. 工作流程
 
+0. **入口**：使用者把 PDF 丟進 `inbox/` 並說「處理 inbox」→ 使用 skill **`paper-inbox`**。它會對每一篇依序執行下面的 1–6，最後用 `python tools/inbox.py archive` 把 PDF 移到 `papers/<slug>/`。
 1. **收到 PDF**（或使用者說「導讀這篇」）→ 使用 skill **`paper-reading`**。
    - 取 slug：`<短名>-<年份>`，小寫、用連字號，例如 `rag-2020`、`transformer-2017`。
    - `python tools/pdf2chunks.py papers/<slug>/paper.pdf --slug <slug>`
@@ -50,6 +52,8 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 工具速查：
 
 ```bash
+python tools/inbox.py list                                # 看 inbox 裡有哪些待處理的 PDF
+python tools/inbox.py archive inbox/<f>.pdf --slug <slug> # check 通過後歸檔到 papers/<slug>/
 python tools/retrieve.py <slug> "query in English" -k 5   # BM25 找出處
 python tools/retrieve.py <slug> --id p3-c2                # 看某段全文
 python tools/sources.py <slug>      # 自動填簡報的 sources 區塊
@@ -212,3 +216,4 @@ related: []                          # 相關但非直接繼承
 - [ ] memory 的「原文關鍵段落」全部出現在頁面的 `sources`。
 - [ ] `python tools/build_index.py` 已執行；`python tools/check.py <slug>` → `0 error`。
 - [ ] `vault/concepts/` 裡 frontmatter `concepts` 列出的每個概念都有 stub，且 stub 的「出現於」列出這篇。
+- [ ] PDF 來自 inbox 時，已經用 `tools/inbox.py archive` 歸檔，inbox 裡不再留有這篇。
