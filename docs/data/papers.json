@@ -70,6 +70,39 @@
       "url": "papers/rag-2020/",
       "slides": 11,
       "memory": "vault/papers/rag-2020.md"
+    },
+    {
+      "slug": "daughter-penalty-2025",
+      "title": "The Daughter Penalty",
+      "short": "Daughter Penalty",
+      "year": 2025,
+      "venue": "IZA DP No. 17817",
+      "authors": [
+        "Sonia Bhalotra",
+        "Damian Clarke",
+        "Angelina Nazarova"
+      ],
+      "arxiv": "",
+      "mode": "assist",
+      "read_date": "2026-11-15",
+      "oneliner": "第一胎是女兒時，英國媽媽的收入損失比生兒子時大得多：女兒讓家庭分工變得更傳統。",
+      "tags": [
+        "economics",
+        "gender",
+        "child-penalty",
+        "causal-inference"
+      ],
+      "concepts": [
+        "Child Penalty",
+        "Event Study",
+        "Natural Experiment",
+        "Gender Norms"
+      ],
+      "builds_on": [],
+      "related": [],
+      "url": "papers/daughter-penalty-2025/",
+      "slides": 11,
+      "memory": "vault/papers/daughter-penalty-2025.md"
     }
   ]
 }
