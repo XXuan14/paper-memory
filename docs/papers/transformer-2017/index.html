@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformer｜Paper Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+</head><body>
+<a class="home" href="../../">← 論文庫</a>
+<div class="stage" id="stage"><div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide active" data-sec="cover">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<span class="badge">論文導讀・直接輔助模式</span>
+<h1><span class="u">Transformer</span></h1>
+<p class="sub">Attention Is All You Need</p>
+<p class="meta">Vaswani, Shazeer, Parmar, Uszkoreit et al.・NIPS 2017・arXiv 1706.03762</p>
+<div class="chips"><span class="chip">attention</span><span class="chip">architecture</span><span class="chip">machine-translation</span><span class="chip p">2017</span></div>
+</div>
+<div class="speech">RNN 不用再排隊了，<br>大家一起 attend！</div>
+<div class="buddy">🦉</div>
+</section>
+
+<!-- 2 路線圖 -->
+<section class="slide" data-sec="roadmap">
+<div class="tape y tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 導讀路線圖</h2><div class="hand"></div>
+<div class="jmap">
+<div class="station"><div class="dot">1</div><div class="lbl">Core Idea</div><div class="sb">一句話說完<br>這篇在做什麼</div></div>
+<div class="station"><div class="dot">2</div><div class="lbl">Method</div><div class="sb">attention 怎麼<br>疊成一個模型</div></div>
+<div class="station"><div class="dot">3</div><div class="lbl">Story Line</div><div class="sb">問題 → 缺口 →<br>方法 → 證據 → 結論</div></div>
+<div class="station"><div class="dot">4</div><div class="lbl">Takeaway</div><div class="sb">我可以<br>帶走什麼</div></div>
+<div class="station"><div class="dot">5</div><div class="lbl">Contribution</div><div class="sb">作者實際<br>做到了什麼</div></div>
+</div>
+<div class="note-dash pink"><div class="t">一句話</div><p>拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。<a class="cite" data-ref="p1-c6">p.1</a></p></div>
+<p class="small">💡 看到黃色的 <b class="nv">📄 p.X</b> 小標籤：滑鼠移過去可以看原文，點一下會跳到「原文關鍵段落」頁。</p>
+</div>
+</section>
+
+<!-- 3 Core Idea -->
+<section class="slide" data-sec="core">
+<div class="tape b tr"></div>
+<div class="pad">
+<span class="part">1／5 Core Idea</span>
+<h2><span class="star">✦</span> 只要 Attention 就夠了</h2><div class="hand"></div>
+<p class="statement">序列轉換不一定要靠 RNN／CNN：<span class="u">只用 attention</span> 就能建出 encoder-decoder，而且更能平行化。<a class="cite" data-ref="p1-c6">p.1</a></p>
+<div class="qt" data-id="p1-c6"><span class="src">p.1 · p1-c6</span>“We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.”</div>
+<div class="oneline">RNN 要一步一步排隊計算 <a class="cite" data-ref="p2-c2">p.2</a>；self-attention 只要常數步就能連起任意兩個位置 <a class="cite" data-ref="p6-c11">p.6</a></div>
+</div>
+</section>
+
+<!-- 4 Method -->
+<section class="slide" data-sec="method">
+<div class="tape t tl"></div>
+<div class="pad">
+<span class="part">2／5 Research Method</span>
+<h2><span class="star">✦</span> 把 attention 疊成模型</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 360" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-tf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<rect x="360" y="4" width="180" height="34" rx="10" fill="#D6EEF6" stroke="#2E5C74" stroke-width="3"/>
+<text x="450" y="27" font-size="16" fill="#2E5C74">Linear + Softmax</text>
+<line x1="450" y1="58" x2="450" y2="42" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-tf)"/>
+<rect x="24" y="58" width="252" height="212" rx="18" fill="#FFFDF8" stroke="#2E5C74" stroke-width="3"/>
+<text x="150" y="84" font-size="17" fill="#5FA8C4">Encoder × 6</text>
+<rect x="46" y="96" width="208" height="40" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="150" y="122" font-size="16" fill="#2E5C74">Feed-Forward</text>
+<rect x="46" y="148" width="208" height="62" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="150" y="174" font-size="16" fill="#2E5C74">Multi-Head</text>
+<text x="150" y="196" font-size="16" fill="#2E5C74">Self-Attention</text>
+<text x="150" y="246" font-size="14" fill="#41505A" font-weight="500">+ Residual &amp; LayerNorm</text>
+<rect x="324" y="58" width="252" height="212" rx="18" fill="#FFFDF8" stroke="#2E5C74" stroke-width="3"/>
+<text x="450" y="84" font-size="17" fill="#5FA8C4">Decoder × 6</text>
+<rect x="346" y="94" width="208" height="36" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="450" y="118" font-size="16" fill="#2E5C74">Feed-Forward</text>
+<rect x="346" y="138" width="208" height="40" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="450" y="164" font-size="16" fill="#2E5C74">Enc-Dec Attention</text>
+<rect x="346" y="186" width="208" height="40" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="450" y="212" font-size="16" fill="#2E5C74">Masked Self-Attention</text>
+<text x="450" y="254" font-size="14" fill="#41505A" font-weight="500">+ Residual &amp; LayerNorm</text>
+<line x1="276" y1="158" x2="342" y2="158" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-tf)"/>
+<text x="309" y="148" font-size="14" fill="#5FA8C4">K, V</text>
+<rect x="46" y="294" width="208" height="60" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="150" y="318" font-size="15" fill="#2E5C74">Input Embedding</text>
+<text x="150" y="340" font-size="14" fill="#41505A" font-weight="500">+ Positional Encoding</text>
+<rect x="346" y="294" width="208" height="60" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="450" y="318" font-size="15" fill="#2E5C74">Output Embedding</text>
+<text x="450" y="340" font-size="14" fill="#41505A" font-weight="500">右移一格 + Positional Enc.</text>
+<line x1="150" y1="294" x2="150" y2="274" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-tf)"/>
+<line x1="450" y1="294" x2="450" y2="274" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-tf)"/>
+</svg>
+<div class="cap">黃色 = 這篇提出的 attention 元件　｜　依原文 Figure 1 簡化重繪</div>
+</div>
+<div class="kw">
+<div class="k"><b>Scaled Dot-Product</b><span>softmax(QKᵀ/√dₖ)V；除以 √dₖ 是為了不讓 softmax 飽和 <a class="cite" data-ref="p4-c6">p.4</a></span></div>
+<div class="k"><b>Multi-Head × 8</b><span>在不同的表示子空間平行做 attention <a class="cite" data-ref="p5-c2">p.5</a></span></div>
+<div class="k"><b>Masking</b><span>decoder 看不到未來，保持 auto-regressive <a class="cite" data-ref="p3-c3">p.3</a></span></div>
+<div class="k"><b>Positional Encoding</b><span>模型沒有遞迴，就用 sin/cos 補上順序資訊 <a class="cite" data-ref="p6-c3">p.6</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 Story Line -->
+<section class="slide" data-sec="story">
+<div class="tape y tr"></div>
+<div class="pad">
+<span class="part">3／5 Story Line</span>
+<h2><span class="star">✦</span> 這篇論文的故事線</h2><div class="hand"></div>
+<div class="steps story">
+<div class="st"><span class="lbl">問題</span><p>翻譯等序列轉換任務，主流是 <b>RNN encoder-decoder</b> <a class="cite" data-ref="p2-c1">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">缺口</span><p>RNN 循序計算<b>無法平行</b> <a class="cite" data-ref="p2-c2">p.2</a>；attention 幾乎都綁著 RNN 用 <a class="cite" data-ref="p2-c3">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">方法</span><p>完全拿掉遞迴，<b>只靠 attention</b> 建立全域依賴 <a class="cite" data-ref="p2-c4">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">證據</span><p>英翻德 <b>28.4 BLEU</b>，比含 ensemble 的最佳結果高 2 分以上 <a class="cite" data-ref="p8-c9">p.8</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">結論</span><p><b>第一個</b>純 attention 的序列轉換模型 <a class="cite" data-ref="p10-c6">p.10</a>，下一步往其他模態發展 <a class="cite" data-ref="p10-c8">p.10</a></p></div>
+</div>
+<div class="oneline">讀法提示：Story Line 先讀 Abstract 和 Introduction，再翻到 Conclusion，大概就能拼出來。</div>
+</div>
+</section>
+
+<!-- 6 Takeaway -->
+<section class="slide" data-sec="takeaway">
+<div class="tape b tl"></div>
+<div class="pad">
+<span class="part">4／5 Takeaway</span>
+<h2><span class="star">✦</span> 我帶走的三件事</h2><div class="hand"></div>
+<div class="cards">
+<div class="card"><div class="sticker">1</div><h3>用三把尺比較架構</h3><p>每層計算量、可平行的程度、長距離依賴的路徑長度。比較任何序列模型都用得上。<a class="cite" data-ref="p6-c9">p.6</a> <a class="cite" data-ref="p6-c10">p.6</a></p></div>
+<div class="card"><div class="sticker">2</div><h3>小設計背後有理由</h3><p>√dₖ 縮放是為了不讓 softmax 飽和。讀方法時要一直追問：為什麼這樣設計？<a class="cite" data-ref="p4-c6">p.4</a></p></div>
+<div class="card"><div class="sticker">3</div><h3>天下沒有白吃的午餐</h3><p>序列很長時，self-attention 得只看鄰近範圍，最長路徑就變成 O(n/r)。這是長文本研究的伏筆。<a class="cite" data-ref="p7-c1">p.7</a></p></div>
+</div>
+</div>
+</section>
+
+<!-- 7 Contribution -->
+<section class="slide" data-sec="contribution">
+<div class="tape t tr"></div>
+<div class="pad">
+<span class="part">5／5 Contribution</span>
+<h2><span class="star">✦</span> 作者做到了什麼</h2><div class="hand"></div>
+<div class="rules">
+<div class="ri"><div class="box">1</div><div><b>Transformer 架構</b>　<span>第一個完全基於 attention 的序列轉換模型 <a class="cite" data-ref="p10-c6">p.10</a></span></div></div>
+<div class="ri"><div class="box">2</div><div><b>兩個核心元件</b>　<span>Scaled dot-product attention ＋ Multi-head attention <a class="cite" data-ref="p4-c3">p.4</a> <a class="cite" data-ref="p5-c2">p.5</a></span></div></div>
+<div class="ri"><div class="box">3</div><div><b>又快又好</b>　<span>英翻德 28.4 BLEU（SOTA）<a class="cite" data-ref="p8-c9">p.8</a>；base 模型只訓練 12 小時 <a class="cite" data-ref="p7-c6">p.7</a></span></div></div>
+<div class="ri"><div class="box">4</div><div><b>可以泛化</b>　<span>沒有針對任務調整，英文句法分析也做得很好 <a class="cite" data-ref="p10-c4">p.10</a></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 8 原文關鍵段落 -->
+<section class="slide" data-sec="quotes">
+<div class="tape y tc"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 原文關鍵段落</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p1-c6"><span class="src">p.1 · p1-c6 · Core Idea</span>“We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.”</div>
+<div class="qt" data-id="p2-c2"><span class="src">p.2 · p2-c2 · 缺口</span>“This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths ...”</div>
+<div class="qt" data-id="p4-c6"><span class="src">p.4 · p4-c6 · 為什麼要 √dₖ</span>“for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients”</div>
+<div class="qt" data-id="p5-c2"><span class="src">p.5 · p5-c2 · Multi-Head</span>“Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this.”</div>
+<div class="qt" data-id="p8-c9"><span class="src">p.8 · p8-c9 · 證據</span>“the big transformer model ... outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.”</div>
+</div>
+</div>
+</section>
+
+<!-- 9 討論紀錄 -->
+<section class="slide" data-sec="dialogue">
+<div class="tape b tr"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 討論紀錄 <span class="chip p">直接輔助模式</span></h2><div class="hand"></div>
+<div class="chat">
+<div class="msg me"><span class="who">我</span>Demo 的 memory 全部用直接輔助模式產生。</div>
+<div class="msg act"><span class="who">retrieve.py</span>"sequential nature precludes parallelization" → p2-c2</div>
+<div class="msg ai"><span class="who">AI・直接輔助</span>缺口：RNN 的循序計算讓樣本內沒辦法平行 <a class="cite" data-ref="p2-c2">p.2</a></div>
+<div class="msg act"><span class="who">retrieve.py</span>"scaled dot-product attention queries keys values" → p4-c3、p4-c1、p4-c7</div>
+<div class="msg ai"><span class="who">AI・註記</span>⚠️ 摘要寫英翻法 41.8 BLEU <a class="cite" data-ref="p1-c6">p.1</a>，6.1 節正文卻寫 41.0 <a class="cite" data-ref="p8-c10">p.8</a>。引用時以表 2 的 41.8 為準 <a class="cite" data-ref="p8-c6">p.8</a></div>
+</div>
+</div>
+</section>
+
+<!-- 10 知識關聯 -->
+<section class="slide" data-sec="links">
+<div class="tape t tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 知識關聯</h2><div class="hand"></div>
+<div class="twocol">
+<div class="panel"><span class="pt">相關論文</span><h3>在圖譜裡的位置</h3>
+<ul>
+<li>被後續論文建立在其上：<a class="plink" href="../rag-2020/">RAG 2020</a><br>RAG 的生成器 BART 就是 seq2seq transformer</li>
+<li>論文中提到的前作（尚未收錄）：<span class="plink off">additive attention</span> <span class="plink off">ConvS2S</span> <span class="plink off">ByteNet</span></li>
+</ul>
+</div>
+<div class="panel p2"><span class="pt">概念節點</span><h3>這篇長出的概念</h3>
+<div class="chips"><span class="chip">Self-Attention</span><span class="chip">Multi-Head Attention</span><span class="chip">Positional Encoding</span><span class="chip">Encoder-Decoder</span></div>
+<p class="small">Obsidian 筆記：<span class="path">vault/papers/transformer-2017.md</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 結尾 -->
+<section class="slide" data-sec="end">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<h1>你需要的，<span class="u">就是</span> <span class="hl">Attention</span>。</h1>
+<p class="sub">RNN 一個接一個算，attention 一次全部看；<br>下一篇看它怎麼學會「先查資料再回答」。</p>
+<div class="chips"><a class="plink" href="../rag-2020/">下一篇：RAG 2020 →</a></div>
+</div>
+<div class="speech">讀完一篇！<br>記憶已存進 Obsidian 🧠</div>
+<div class="buddy">🦉</div>
+</section>
+
+</div></div>
+<script type="application/json" id="sources">{
+"p1-c6": {"page": 1, "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."},
+"p2-c2": {"page": 2, "text": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."},
+"p6-c11": {"page": 6, "text": "a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations."},
+"p4-c6": {"page": 4, "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients"},
+"p5-c2": {"page": 5, "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this."},
+"p3-c3": {"page": 3, "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i."},
+"p6-c3": {"page": 6, "text": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence."},
+"p2-c1": {"page": 2, "text": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems"},
+"p2-c3": {"page": 2, "text": "In all but a few cases [27], however, such attention mechanisms are used in conjunction with a recurrent network."},
+"p2-c4": {"page": 2, "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output."},
+"p8-c9": {"page": 8, "text": "the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."},
+"p10-c6": {"page": 10, "text": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."},
+"p10-c8": {"page": 10, "text": "We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video."},
+"p6-c9": {"page": 6, "text": "One is the total computational complexity per layer. Another is the amount of computation that can be parallelized, as measured by the minimum number of sequential operations required."},
+"p6-c10": {"page": 6, "text": "The third is the path length between long-range dependencies in the network."},
+"p7-c1": {"page": 7, "text": "self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position. This would increase the maximum path length to O(n/r)."},
+"p4-c3": {"page": 4, "text": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values."},
+"p7-c6": {"page": 7, "text": "We trained the base models for a total of 100,000 steps or 12 hours."},
+"p10-c4": {"page": 10, "text": "Our results in Table 4 show that despite the lack of task-specific tuning our model performs surprisingly well"},
+"p8-c10": {"page": 8, "text": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0"},
+"p8-c6": {"page": 8, "text": "Transformer (base model) 27.3 38.1 3.3 · 1018 Transformer (big) 28.4 41.8 2.3 · 1019"}
+}</script>
+<script src="../../assets/deck.js"></script>
+</body></html>

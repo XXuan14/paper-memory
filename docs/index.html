@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Memory 論文記憶庫</title>
+<meta name="description" content="論文導讀 × 個人知識圖譜：每篇論文的學習 memory，整理成手帳風翻頁簡報。">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/home.css">
+</head><body>
+<!-- 由 tools/build_index.py 產生，請勿手改 -->
+<div class="wrap">
+
+<header>
+<div class="brand">
+<span class="logo">🦉</span>
+<div class="txt"><b>Paper Memory 論文記憶庫</b><span>READ ・ REMEMBER ・ CONNECT</span></div>
+</div>
+<div class="hero">
+<div>
+<h1>把讀過的論文，<br><span class="u">變成</span>自己的知識。</h1>
+<p>每一篇論文都先導讀、再整理成 memory：core idea、method、story line、takeaway、contribution，句句附上原文出處，最後收進 Obsidian 知識庫。挑一篇，開始翻吧！</p>
+<div class="stats"><span>📄 2 篇論文</span><span>🧩 7 個概念</span><span>🔗 1 條傳承關係</span></div>
+</div>
+<div class="buddy-wrap"><div class="speech">今天讀哪一篇？</div><div class="big-buddy">🦉</div></div>
+</div>
+</header>
+
+<section class="sec">
+<h2><span class="star">✦</span> 先看這裡</h2>
+<div class="hand"></div>
+<div class="grid">
+<a class="card wide" href="project/">
+<span class="tape"></span>
+<span class="no">期末專案・說明</span>
+<h3>論文導讀 × 個人知識圖譜 Workflow</h3>
+<p>這個網站是怎麼來的？用概念圖說明三個模組：陌生論文導讀（學習／直接輔助、附原文出處）→ Obsidian 個人知識庫 → 跨論文知識脈絡（Ask Me）。以及背後的 harness：CLAUDE.md、Skills、五支 Python 小工具。</p>
+<div class="tags"><span class="tag">13 頁簡報</span><span class="tag">概念圖</span><span class="tag">← → 翻頁</span></div>
+<span class="go">看專案說明 →</span>
+</a>
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="star">✦</span> 論文庫</h2>
+<div class="hand"></div>
+<div class="grid">
+
+<a class="card" href="papers/transformer-2017/">
+<span class="tape"></span>
+<span class="no">2017・NIPS</span>
+<h3>Transformer</h3>
+<p class="full">Attention Is All You Need</p>
+<p>拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。</p>
+<div class="tags"><span class="tag">attention</span><span class="tag">architecture</span><span class="tag">machine-translation</span><span class="tag mode">直接輔助</span><span class="tag">11 頁簡報</span></div>
+<span class="go">開始導讀 →</span>
+</a>
+
+<a class="card" href="papers/rag-2020/">
+<span class="tape"></span>
+<span class="no">2020・NeurIPS</span>
+<h3>RAG</h3>
+<p class="full">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</p>
+<p>讓生成模型先查資料再回答：檢索器加生成器端到端訓練，答得更準、能追溯出處、也能更新知識。</p>
+<div class="tags"><span class="tag">retrieval</span><span class="tag">generation</span><span class="tag">question-answering</span><span class="tag mode">直接輔助</span><span class="tag">11 頁簡報</span></div>
+<span class="go">開始導讀 →</span>
+</a>
+
+<div class="card soon">
+<div class="big">🐣</div>
+<b>更多論文，陸續加入中…</b>
+<p>丟一篇 PDF 給 Claude Code，說「導讀這篇」</p>
+</div>
+
+</div>
+</section>
+
+<section class="sec" id="ask">
+<h2><span class="star">✦</span> Ask Me</h2>
+<div class="hand"></div>
+<div class="askbox">
+<span class="soon-badge">Coming soon</span>
+<p class="q">想知道某個議題是怎麼發展的？哪些論文彼此引用、互相影響？</p>
+<div class="askrow"><input type="text" disabled placeholder="例如：Retrieval 是怎麼一步步走進生成模型的？"><button type="button" disabled>Ask</button></div>
+<p class="how">這一區之後會用每篇 memory 的 <code>builds_on</code>／<code>related</code>／<code>concepts</code> 建出跨論文知識圖譜，依時間軸回答「某個關鍵議題的發展歷史」，並列出每一步的原文出處。資料已經開始累積：<a href="data/papers.json">data/papers.json</a></p>
+<div class="lineage"><span class="lt">目前的傳承關係</span>
+<div class="edge"><span class="node">Transformer 2017</span><span class="arrow">──建立在其上──►</span><span class="node">RAG 2020</span></div>
+</div>
+</div>
+</section>
+
+<footer>
+<span>© 2026 <b>Paper Memory</b>・論文導讀 × 個人知識圖譜（期末專案 Demo）</span>
+<span>Built with Claude Code 🦉・版面風格參考 <a href="https://diveai-lab.github.io/diveai-lessons/">DiveAI 講義庫</a></span>
+</footer>
+
+</div>
+</body></html>

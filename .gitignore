@@ -1,0 +1,9 @@
+# 原始論文 PDF 與全文 chunk（版權考量不公開；網站只放短引文）
+/papers/
+
+# Obsidian 個人設定
+vault/.obsidian/
+
+__pycache__/
+*.pyc
+.DS_Store

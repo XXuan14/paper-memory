@@ -1,0 +1,244 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG｜Paper Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+</head><body>
+<a class="home" href="../../">← 論文庫</a>
+<div class="stage" id="stage"><div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide active" data-sec="cover">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<span class="badge">論文導讀・直接輔助模式</span>
+<h1><span class="u">RAG</span></h1>
+<p class="sub">Retrieval-Augmented Generation for<br>Knowledge-Intensive NLP Tasks</p>
+<p class="meta">Lewis, Perez, Piktus, Petroni et al.・NeurIPS 2020・arXiv 2005.11401</p>
+<div class="chips"><span class="chip">retrieval</span><span class="chip">generation</span><span class="chip">question-answering</span><span class="chip p">2020</span></div>
+</div>
+<div class="speech">先查資料，<br>再開口回答！</div>
+<div class="buddy">🦉</div>
+</section>
+
+<!-- 2 路線圖 -->
+<section class="slide" data-sec="roadmap">
+<div class="tape y tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 導讀路線圖</h2><div class="hand"></div>
+<div class="jmap">
+<div class="station"><div class="dot">1</div><div class="lbl">Core Idea</div><div class="sb">兩種記憶<br>接在一起</div></div>
+<div class="station"><div class="dot">2</div><div class="lbl">Method</div><div class="sb">檢索器＋生成器<br>怎麼一起訓練</div></div>
+<div class="station"><div class="dot">3</div><div class="lbl">Story Line</div><div class="sb">問題 → 缺口 →<br>方法 → 證據 → 結論</div></div>
+<div class="station"><div class="dot">4</div><div class="lbl">Takeaway</div><div class="sb">我可以<br>帶走什麼</div></div>
+<div class="station"><div class="dot">5</div><div class="lbl">Contribution</div><div class="sb">作者實際<br>做到了什麼</div></div>
+</div>
+<div class="note-dash pink"><div class="t">一句話</div><p>讓生成模型先查資料再回答：檢索器加生成器端到端訓練，答得更準、能追溯出處、也能更新知識。<a class="cite" data-ref="p1-c5">p.1</a></p></div>
+<p class="small">💡 看到黃色的 <b class="nv">📄 p.X</b> 小標籤：滑鼠移過去可以看原文，點一下會跳到「原文關鍵段落」頁。</p>
+</div>
+</section>
+
+<!-- 3 Core Idea -->
+<section class="slide" data-sec="core">
+<div class="tape b tr"></div>
+<div class="pad">
+<span class="part">1／5 Core Idea</span>
+<h2><span class="star">✦</span> 參數記憶 ＋ 外部記憶</h2><div class="hand"></div>
+<p class="statement">預訓練 seq2seq 當<span class="u">參數記憶</span>，Wikipedia 向量索引當<span class="u">非參數記憶</span>，用檢索器接起來，端到端一起微調。<a class="cite" data-ref="p1-c5">p.1</a></p>
+<div class="qt" data-id="p1-c5"><span class="src">p.1 · p1-c5</span>“We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.”</div>
+<div class="oneline">純參數模型難以存取或更新知識、給不出出處 <a class="cite" data-ref="p1-c4">p.1</a>，還會 hallucinate <a class="cite" data-ref="p1-c6">p.1</a></div>
+</div>
+</section>
+
+<!-- 4 Method -->
+<section class="slide" data-sec="method">
+<div class="tape t tl"></div>
+<div class="pad">
+<span class="part">2／5 Research Method</span>
+<h2><span class="star">✦</span> 先檢索，再生成</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-rag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<rect x="10" y="16" width="110" height="56" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="65" y="40" font-size="16" fill="#2E5C74">輸入 x</text>
+<text x="65" y="61" font-size="14" fill="#41505A" font-weight="500">問題／宣稱</text>
+<line x1="120" y1="44" x2="142" y2="44" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="146" y="16" width="150" height="56" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="221" y="40" font-size="16" fill="#2E5C74">Query Encoder</text>
+<text x="221" y="61" font-size="14" fill="#41505A" font-weight="500">BERT q(x)・微調</text>
+<line x1="296" y1="44" x2="318" y2="44" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="322" y="16" width="110" height="56" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="377" y="40" font-size="16" fill="#2E5C74">MIPS</text>
+<text x="377" y="61" font-size="14" fill="#41505A" font-weight="500">取 top-K</text>
+<rect x="458" y="10" width="134" height="68" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="525" y="36" font-size="15" fill="#2E5C74">Document Index</text>
+<text x="525" y="56" font-size="13.5" fill="#41505A" font-weight="500">Wikipedia 21M 段</text>
+<text x="525" y="72" font-size="13.5" fill="#41505A" font-weight="500">（固定不訓練）</text>
+<line x1="458" y1="44" x2="436" y2="44" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<line x1="377" y1="72" x2="377" y2="112" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="338" y="132" width="96" height="40" rx="10" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2"/>
+<rect x="330" y="124" width="96" height="40" rx="10" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2"/>
+<rect x="322" y="116" width="96" height="40" rx="10" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="370" y="142" font-size="16" fill="#2E5C74">z₁ … z_K</text>
+<line x1="320" y1="148" x2="300" y2="148" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="146" y="120" width="150" height="56" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="221" y="144" font-size="16" fill="#2E5C74">Generator</text>
+<text x="221" y="165" font-size="14" fill="#41505A" font-weight="500">BART pθ・微調</text>
+<path d="M65 72 L65 148 L142 148" fill="none" stroke="#5FA8C4" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah-rag)"/>
+<text x="98" y="138" font-size="13.5" fill="#5FA8C4">x ＋ z 串接</text>
+<line x1="221" y1="176" x2="221" y2="208" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="136" y="212" width="170" height="62" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="221" y="238" font-size="16" fill="#2E5C74">Marginalize</text>
+<text x="221" y="260" font-size="14" fill="#41505A" font-weight="500">RAG-Seq｜RAG-Token</text>
+<line x1="306" y1="243" x2="330" y2="243" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-rag)"/>
+<rect x="334" y="218" width="110" height="50" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="389" y="249" font-size="16" fill="#2E5C74">輸出 y</text>
+<text x="300" y="316" font-size="14.5" fill="#41505A" font-weight="700">🔁 端到端一起微調 Query Encoder ＋ Generator，Index 固定</text>
+</svg>
+<div class="cap">黃色 = 這篇的關鍵設計（把文件當潛在變數做邊際化）　｜　依原文 Figure 1 簡化重繪</div>
+</div>
+<div class="kw">
+<div class="k"><b>Retriever：DPR</b><span>BERT bi-encoder，用 MIPS 取 top-K 文件 <a class="cite" data-ref="p3-c8">p.3</a></span></div>
+<div class="k"><b>Generator：BART</b><span>400M 參數的 seq2seq transformer，x 和 z 直接串接 <a class="cite" data-ref="p3-c9">p.3</a></span></div>
+<div class="k"><b>兩種邊際化</b><span>Sequence：整段共用一份文件；Token：每個 token 可以換文件 <a class="cite" data-ref="p3-c2">p.3</a></span></div>
+<div class="k"><b>訓練</b><span>不告訴模型該檢索哪份文件 <a class="cite" data-ref="p3-c10">p.3</a>；document encoder 與索引固定 <a class="cite" data-ref="p4-c1">p.4</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 Story Line -->
+<section class="slide" data-sec="story">
+<div class="tape y tr"></div>
+<div class="pad">
+<span class="part">3／5 Story Line</span>
+<h2><span class="star">✦</span> 這篇論文的故事線</h2><div class="hand"></div>
+<div class="steps story">
+<div class="st"><span class="lbl">問題</span><p>知識存在參數裡：<b>存取不準、給不出出處、很難更新</b> <a class="cite" data-ref="p1-c4">p.1</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">缺口</span><p>可微分檢索＋外部記憶，過去<b>只做過抽取式 QA</b> <a class="cite" data-ref="p2-c8">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">方法</span><p>把混合記憶帶進 <b>seq2seq</b>，檢索器和生成器一起學 <a class="cite" data-ref="p2-c9">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">證據</span><p>3 個 open-domain QA 拿到 <b>SOTA</b> <a class="cite" data-ref="p2-c11">p.2</a>；人工評估 factual 42.7% vs 7.1% <a class="cite" data-ref="p6-c9">p.6</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">結論</span><p><b>換掉索引就能更新知識</b> <a class="cite" data-ref="p8-c9">p.8</a>；兩種記憶怎麼互動是新方向 <a class="cite" data-ref="p9-c5">p.9</a></p></div>
+</div>
+<div class="oneline">讀法提示：把 Figure 1 和 Abstract 對照著看，五格就能填滿。</div>
+</div>
+</section>
+
+<!-- 6 Takeaway -->
+<section class="slide" data-sec="takeaway">
+<div class="tape b tl"></div>
+<div class="pad">
+<span class="part">4／5 Takeaway</span>
+<h2><span class="star">✦</span> 我帶走的三件事</h2><div class="hand"></div>
+<div class="cards">
+<div class="card"><div class="sticker">1</div><h3>文字記憶的好處</h3><p>人看得懂（可以解釋），人也寫得進去（改索引就能更新）。這也是本專案每句都附原文的理由。<a class="cite" data-ref="p9-c3">p.9</a></p></div>
+<div class="card"><div class="sticker">2</div><h3>生成可以勝過抽取</h3><p>答案不在任何一份檢索文件裡時，RAG 在 NQ 仍有 11.8% 的正確率；抽取式模型只會是 0%。<a class="cite" data-ref="p6-c7">p.6</a></p></div>
+<div class="card"><div class="sticker">3</div><h3>檢索器不是越 fancy 越好</h3><p>FEVER 上 BM25 最好：宣稱句以實體為中心，字詞重疊就很有效。<a class="cite" data-ref="p7-c12">p.7</a></p></div>
+</div>
+</div>
+</section>
+
+<!-- 7 Contribution -->
+<section class="slide" data-sec="contribution">
+<div class="tape t tr"></div>
+<div class="pad">
+<span class="part">5／5 Contribution</span>
+<h2><span class="star">✦</span> 作者做到了什麼</h2><div class="hand"></div>
+<div class="rules">
+<div class="ri"><div class="box">1</div><div><b>通用的 RAG 微調配方</b>　<span>結合預訓練的參數記憶與非參數記憶 <a class="cite" data-ref="p1-c4">p.1</a></span></div></div>
+<div class="ri"><div class="box">2</div><div><b>兩種公式</b>　<span>RAG-Sequence／RAG-Token <a class="cite" data-ref="p1-c5">p.1</a></span></div></div>
+<div class="ri"><div class="box">3</div><div><b>QA SOTA ＋ 更好的生成</b>　<span>生成內容比 BART 更具體、更多樣、更符合事實 <a class="cite" data-ref="p2-c11">p.2</a></span></div></div>
+<div class="ri"><div class="box">4</div><div><b>Index hot-swapping</b>　<span>換索引就能更新：年份配對時 70%／68%，錯配時只剩 12%／4% <a class="cite" data-ref="p8-c9">p.8</a></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 8 原文關鍵段落 -->
+<section class="slide" data-sec="quotes">
+<div class="tape y tc"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 原文關鍵段落</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p1-c5"><span class="src">p.1 · p1-c5 · Core Idea</span>“We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever.”</div>
+<div class="qt" data-id="p1-c4"><span class="src">p.1 · p1-c4 · 問題</span>“their ability to access and precisely manipulate knowledge is still limited ... providing provenance for their decisions and updating their world knowledge remain open research problems.”</div>
+<div class="qt" data-id="p3-c2"><span class="src">p.3 · p3-c2 · 方法</span>“we treat the retrieved document as a latent variable. ... RAG-Sequence, the model uses the same document to predict each target token. The second approach, RAG-Token, can predict each target token based on a different document.”</div>
+<div class="qt" data-id="p9-c3"><span class="src">p.9 · p9-c3 · Takeaway</span>“A key feature of our memory is that it is comprised of raw text ... (i) human-readable ... and (ii) human-writable, enabling us to dynamically update the model's memory by editing the document index.”</div>
+<div class="qt" data-id="p8-c9"><span class="src">p.8 · p8-c9 · 結論</span>“This shows we can update RAG's world knowledge by simply replacing its non-parametric memory.”</div>
+</div>
+</div>
+</section>
+
+<!-- 9 討論紀錄 -->
+<section class="slide" data-sec="dialogue">
+<div class="tape b tr"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 討論紀錄 <span class="chip p">直接輔助模式</span></h2><div class="hand"></div>
+<div class="chat">
+<div class="msg me"><span class="who">我</span>Demo 的 memory 全部用直接輔助模式產生。</div>
+<div class="msg act"><span class="who">retrieve.py</span>"we introduce RAG models parametric memory non-parametric" → p1-c5、p2-c8、p2-c10</div>
+<div class="msg ai"><span class="who">AI・直接輔助</span>Core Idea：參數記憶（BART）＋非參數記憶（Wikipedia 索引），端到端微調 <a class="cite" data-ref="p1-c5">p.1</a></div>
+<div class="msg ai"><span class="who">AI・註記</span>⚠️ 檢索器是用 DPR 初始化的，而 DPR 用過檢索監督。比較結果時要記得這一點 <a class="cite" data-ref="p5-c6">p.5</a></div>
+<div class="msg ai"><span class="who">AI・跨論文連結</span>🔗 BART 被描述為「seq2seq transformer [58]」<a class="cite" data-ref="p3-c9">p.3</a>，而 [58] 就是 Attention Is All You Need <a class="cite" data-ref="p15-c5">p.15</a>，所以設定 builds_on → Transformer</div>
+</div>
+</div>
+</section>
+
+<!-- 10 知識關聯 -->
+<section class="slide" data-sec="links">
+<div class="tape t tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 知識關聯</h2><div class="hand"></div>
+<div class="twocol">
+<div class="panel"><span class="pt">相關論文</span><h3>在圖譜裡的位置</h3>
+<ul>
+<li>建立在其上（builds_on）：<a class="plink" href="../transformer-2017/">Transformer 2017</a><br>生成器 BART 是 seq2seq transformer，並引用了該篇 <a class="cite" data-ref="p15-c5">p.15</a></li>
+<li>用到的前作（尚未收錄）：<span class="plink off">DPR</span> <span class="plink off">BART</span> <span class="plink off">REALM</span> <span class="plink off">ORQA</span></li>
+</ul>
+</div>
+<div class="panel p2"><span class="pt">概念節點</span><h3>這篇長出的概念</h3>
+<div class="chips"><span class="chip">Parametric vs Non-parametric Memory</span><span class="chip">Dense Retrieval</span><span class="chip">Encoder-Decoder</span><span class="chip">Hallucination</span></div>
+<p class="small">Obsidian 筆記：<span class="path">vault/papers/rag-2020.md</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 結尾 -->
+<section class="slide" data-sec="end">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<h1>先<span class="u">查</span>，再<span class="hl">說</span>。</h1>
+<p class="sub">能指出出處的回答，才值得信任；<br>這也是 Paper Memory 每一句都附 📄 的原因。</p>
+<div class="chips"><a class="plink" href="../transformer-2017/">← 上一篇：Transformer 2017</a><a class="plink" href="../../">回論文庫</a></div>
+</div>
+<div class="speech">記憶換新，<br>知識就跟著更新！</div>
+<div class="buddy">🦉</div>
+</section>
+
+</div></div>
+<script type="application/json" id="sources">{
+"p1-c5": {"page": 1, "text": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."},
+"p1-c4": {"page": 1, "text": "However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems."},
+"p1-c6": {"page": 1, "text": "They cannot easily expand or revise their memory, can't straightforwardly provide insight into their predictions, and may produce “hallucinations” [38]."},
+"p3-c8": {"page": 3, "text": "where d(z) is a dense representation of a document produced by a BERTBASE document encoder [8], and q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating top-k(pη(·|x)), the list of k documents z with highest prior probability pη(z|x), is a Maximum Inner Product Search (MIPS) problem"},
+"p3-c9": {"page": 3, "text": "We use BART-large [32], a pre-trained seq2seq transformer [58] with 400M parameters. To combine the input x with the retrieved content z when generating from BART, we simply concatenate them."},
+"p3-c2": {"page": 3, "text": "To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable. ... In one approach, RAG-Sequence, the model uses the same document to predict each target token. The second approach, RAG-Token, can predict each target token based on a different document."},
+"p3-c10": {"page": 3, "text": "We jointly train the retriever and generator components without any direct supervision on what document should be retrieved."},
+"p4-c1": {"page": 4, "text": "We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator."},
+"p2-c8": {"page": 2, "text": "but have only explored open-domain extractive question answering. Here, we bring hybrid parametric and non-parametric memory to the “workhorse of NLP,” i.e. sequence-to-sequence (seq2seq) models."},
+"p2-c9": {"page": 2, "text": "The retriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on the input, and the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output."},
+"p2-c11": {"page": 2, "text": "Our RAG models achieve state-of-the-art results on open Natural Questions [29], WebQuestions [3] and CuratedTrec [2] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA [24]."},
+"p6-c9": {"page": 6, "text": "Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases"},
+"p8-c9": {"page": 8, "text": "This shows we can update RAG's world knowledge by simply replacing its non-parametric memory."},
+"p9-c5": {"page": 9, "text": "Our work opens up new research directions on how parametric and non-parametric memories interact and how to most effectively combine them"},
+"p9-c3": {"page": 9, "text": "A key feature of our memory is that it is comprised of raw text rather distributed representations, which makes the memory both (i) human-readable, lending a form of interpretability to our model, and (ii) human-writable, enabling us to dynamically update the model's memory by editing the document index."},
+"p6-c7": {"page": 6, "text": "Furthermore, RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model would score 0%."},
+"p7-c12": {"page": 7, "text": "For FEVER, BM25 performs best, perhaps since FEVER claims are heavily entity-centric and thus well-suited for word overlap-based retrieval."},
+"p5-c6": {"page": 5, "text": "It is worth noting that RAG's retriever is initialized using DPR's retriever, which uses retrieval supervision on Natural Questions and TriviaQA."},
+"p15-c5": {"page": 15, "text": "[58] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez,"}
+}</script>
+<script src="../../assets/deck.js"></script>
+</body></html>

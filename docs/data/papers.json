@@ -1,0 +1,75 @@
+{
+  "generated": "2026-11-15",
+  "papers": [
+    {
+      "slug": "transformer-2017",
+      "title": "Attention Is All You Need",
+      "short": "Transformer",
+      "year": 2017,
+      "venue": "NIPS 2017",
+      "authors": [
+        "Ashish Vaswani",
+        "Noam Shazeer",
+        "Niki Parmar",
+        "Jakob Uszkoreit",
+        "et al."
+      ],
+      "arxiv": "1706.03762",
+      "mode": "assist",
+      "read_date": "2026-11-15",
+      "oneliner": "拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。",
+      "tags": [
+        "attention",
+        "architecture",
+        "machine-translation"
+      ],
+      "concepts": [
+        "Self-Attention",
+        "Multi-Head Attention",
+        "Positional Encoding",
+        "Encoder-Decoder"
+      ],
+      "builds_on": [],
+      "related": [],
+      "url": "papers/transformer-2017/",
+      "slides": 11,
+      "memory": "vault/papers/transformer-2017.md"
+    },
+    {
+      "slug": "rag-2020",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "short": "RAG",
+      "year": 2020,
+      "venue": "NeurIPS 2020",
+      "authors": [
+        "Patrick Lewis",
+        "Ethan Perez",
+        "Aleksandra Piktus",
+        "Fabio Petroni",
+        "et al."
+      ],
+      "arxiv": "2005.11401",
+      "mode": "assist",
+      "read_date": "2026-11-15",
+      "oneliner": "讓生成模型先查資料再回答：檢索器加生成器端到端訓練，答得更準、能追溯出處、也能更新知識。",
+      "tags": [
+        "retrieval",
+        "generation",
+        "question-answering"
+      ],
+      "concepts": [
+        "Parametric vs Non-parametric Memory",
+        "Dense Retrieval",
+        "Encoder-Decoder",
+        "Hallucination"
+      ],
+      "builds_on": [
+        "transformer-2017"
+      ],
+      "related": [],
+      "url": "papers/rag-2020/",
+      "slides": 11,
+      "memory": "vault/papers/rag-2020.md"
+    }
+  ]
+}
