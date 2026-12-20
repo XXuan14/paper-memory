@@ -75,17 +75,17 @@
 <text x="749" y="242" font-size="14" fill="#41505A" font-weight="700">GitHub Pages・手帳風</text>
 <text x="749" y="266" font-size="14" fill="#5FA8C4">skill：paper-page</text>
 <line x1="842" y1="98" x2="868" y2="98" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-ov)"/>
-<rect x="872" y="40" width="180" height="116" rx="16" fill="#FFFDF8" stroke="#2E5C74" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="872" y="40" width="180" height="116" rx="16" fill="#FFFDF8" stroke="#2E5C74" stroke-width="3"/>
 <text x="962" y="70" font-size="16" fill="#2E5C74">Feature 3｜Ask Me</text>
 <text x="962" y="98" font-size="14.5" fill="#41505A" font-weight="700">跨論文知識脈絡</text>
 <text x="962" y="122" font-size="14" fill="#41505A" font-weight="700">發展史・引用關聯</text>
-<text x="962" y="144" font-size="14" fill="#5FA8C4">MCP 已可用</text>
-<path d="M962 156 L962 238 L846 238" fill="none" stroke="#E79AAA" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah-ov)"/>
+<text x="962" y="144" font-size="14" fill="#5FA8C4">網頁・MCP 都能問</text>
+<path d="M962 156 L962 238 L846 238" fill="none" stroke="#E79AAA" stroke-width="3" marker-end="url(#ah-ov)"/>
 <text x="905" y="230" font-size="14" fill="#E79AAA">放在首頁最下方</text>
 <rect x="8" y="314" width="1044" height="50" rx="14" fill="#D6EEF6" stroke="#2E5C74" stroke-width="3"/>
 <text x="530" y="345" font-size="16" fill="#2E5C74">Harness：Claude Code（或 Codex）＋ CLAUDE.md 規格 ＋ Skills 流程 ＋ tools/*.py ＋ check.py 驗證</text>
 </svg>
-<div class="cap">實線 = 已完成的 demo　｜　虛線 = 進行中的 Feature 3：MCP 已可用，網頁問答之後做</div>
+<div class="cap">Ask Me 有三種問法：首頁查筆記、首頁 AI 聊天（自備 key）、MCP</div>
 </div>
 </div>
 </section>
@@ -232,14 +232,16 @@
 <text x="520" y="322">Dense Retrieval</text><text x="372" y="282">Hallucination</text>
 </g>
 </svg>
-<div class="cap">黃色 = 論文，藍色 = 概念；Encoder-Decoder 由兩篇共用（第三篇未畫出）</div>
+<div class="cap">黃色 = 論文，藍色 = 概念；這裡只畫兩篇，完整的互動圖譜在首頁</div>
 </div>
 <div class="codebox">vault/   <span class="c">← 用 Obsidian 開這個資料夾</span>
 ├─ papers/
 │  ├─ transformer-2017.md
+│  ├─ bert-2018.md
+│  ├─ dpr-2020.md
 │  ├─ rag-2020.md
 │  └─ daughter-penalty-2025.md
-├─ concepts/   <span class="c">← 11 個概念</span>
+├─ concepts/   <span class="c">← 15 個概念</span>
 │  ├─ Self-Attention.md
 │  ├─ Encoder-Decoder.md
 │  └─ …
@@ -261,7 +263,7 @@
 <div class="st key"><span class="lbl">③ 排時間軸</span><p>依年份排序，再沿著 <b>builds_on</b> 串成脈絡</p></div><div class="sarrow">→</div>
 <div class="st"><span class="lbl">④ 附出處</span><p>每一步引用各篇 memory 的<b>原文段落</b></p></div>
 </div>
-<div class="note-dash pink"><div class="t">目前狀態</div><p>這四步已經可以透過 <b>MCP server</b> 在 Claude 裡問（下一頁）。首頁的 Ask Me 還是 coming soon：先做純靜態的圖譜和時間軸，之後再接 AI 聊天機器人。目前只有 Transformer 2017 ──► RAG 2020 一條邊，論文要再多一點，脈絡才講得完整。</p></div>
+<div class="note-dash pink"><div class="t">目前狀態</div><p>首頁的 Ask Me 有兩種問法：<b>查筆記</b>用關鍵字比對，不用 key；<b>AI 聊天</b>用訪客自己的 Claude API key，回答附原文出處。也可以透過 <b>MCP server</b> 在 Claude 裡問（下一頁）。現在講得出來的脈絡：Transformer ──► BERT ──► DPR ──► RAG。</p></div>
 </div>
 </section>
 
@@ -323,7 +325,7 @@
 <tr><td>工具</td><td>Python：PyMuPDF・純 Python BM25</td><td><code>inbox</code> <code>pdf2chunks</code> <code>retrieve</code> <code>sources</code> <code>build_index</code> <code>check</code></td></tr>
 <tr><td>AI 連線</td><td>MCP（Python SDK，本機 stdio）</td><td><code>mcp_server</code>：讓 Claude／Gemini 查筆記和原文</td></tr>
 <tr><td>知識庫</td><td>Obsidian（Markdown）</td><td>wikilink、block id 引用、graph view</td></tr>
-<tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>手帳風翻頁簡報，無框架、無建置步驟</td></tr>
+<tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>簡報、圖譜、查筆記、AI 聊天（Claude SDK）</td></tr>
 </table>
 </div>
 </section>
@@ -354,20 +356,19 @@
 <div class="twocol">
 <div class="panel"><span class="pt">✅ Demo 已完成</span><h3>從 PDF 到網頁</h3>
 <ul>
-<li>CLAUDE.md 規格＋4 個 Skills＋7 支工具＋inbox 入口</li>
-<li>3 篇論文 memory（直接輔助模式，附原文出處）</li>
-<li>Obsidian vault：3 篇論文、11 個概念</li>
+<li>CLAUDE.md 規格＋4 個 Skills＋Python 工具＋inbox</li>
+<li>5 篇論文、15 個概念（直接輔助模式，附原文出處）</li>
 <li>手帳風導讀簡報，部署在 GitHub Pages</li>
+<li>首頁 Ask Me：知識圖譜、查筆記、AI 聊天</li>
 <li>MCP server：從 Claude／Gemini 問筆記</li>
 </ul>
 </div>
 <div class="panel p2"><span class="pt">🔜 下一步</span><h3>讓它真的變成我的</h3>
 <ul>
 <li>用學習模式實際讀一篇，記錄真實的對話</li>
-<li>Ask Me 網頁版：靜態圖譜＋時間軸問答</li>
-<li>網頁 AI 聊天機器人（需要另架後端）</li>
+<li>用真的 key 實測 AI 聊天的回答品質和費用</li>
+<li>實測 Gemini 端的 MCP</li>
 <li>累積更多論文（RAG 家族、Agent 家族）</li>
-<li>把 Obsidian graph 嵌進網頁</li>
 </ul>
 </div>
 </div>

@@ -8,3 +8,4 @@ tags: [concept]
 
 ## 出現於
 - [[rag-2020]] — 檢索器採用 DPR（BERT bi-encoder ＋ MIPS）
+- [[dpr-2020]] — 提出 DPR：兩個 BERT 編碼器＋內積，大勝 BM25

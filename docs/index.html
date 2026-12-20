@@ -1,6 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Memory 論文記憶庫</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.anthropic.com">
 <meta name="description" content="論文導讀 × 個人知識圖譜：每篇論文的學習 memory，整理成手帳風翻頁簡報。">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/home.css">
@@ -17,7 +18,7 @@
 <div>
 <h1>把讀過的論文，<br><span class="u">變成</span>自己的知識。</h1>
 <p>每一篇論文都先導讀、再整理成 memory：core idea、method、story line、takeaway、contribution，句句附上原文出處，最後收進 Obsidian 知識庫。挑一篇，開始翻吧！</p>
-<div class="stats"><span>📄 3 篇論文</span><span>🧩 11 個概念</span><span>🔗 1 條傳承關係</span></div>
+<div class="stats"><span>📄 5 篇論文</span><span>🧩 15 個概念</span><span>🔗 4 條傳承關係</span></div>
 </div>
 <div class="buddy-wrap"><div class="speech">今天讀哪一篇？</div><div class="big-buddy">🦉</div></div>
 </div>
@@ -31,7 +32,7 @@
 <span class="tape"></span>
 <span class="no">期末專案・說明</span>
 <h3>論文導讀 × 個人知識圖譜 Workflow</h3>
-<p>這個網站是怎麼來的？用概念圖說明三個模組：陌生論文導讀（學習／直接輔助、附原文出處）→ Obsidian 個人知識庫 → 跨論文知識脈絡（Ask Me）。以及背後的 harness：CLAUDE.md、Skills、七支 Python 小工具。丟進 inbox/ 就能開始導讀。</p>
+<p>這個網站是怎麼來的？用概念圖說明三個模組：陌生論文導讀（學習／直接輔助、附原文出處）→ Obsidian 個人知識庫 → 跨論文知識脈絡（Ask Me）。以及背後的 harness：CLAUDE.md、Skills、Python 小工具。丟進 inbox/ 就能開始導讀。</p>
 <div class="tags"><span class="tag">14 頁簡報</span><span class="tag">概念圖</span><span class="tag">← → 翻頁</span></div>
 <span class="go">看專案說明 →</span>
 </a>
@@ -50,6 +51,26 @@
 <p class="full">Attention Is All You Need</p>
 <p>拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。</p>
 <div class="tags"><span class="tag">attention</span><span class="tag">architecture</span><span class="tag">machine-translation</span><span class="tag mode">直接輔助</span><span class="tag">11 頁簡報</span></div>
+<span class="go">開始導讀 →</span>
+</a>
+
+<a class="card" href="papers/bert-2018/">
+<span class="tape"></span>
+<span class="no">2018・NAACL 2019</span>
+<h3>BERT</h3>
+<p class="full">BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding</p>
+<p>用「克漏字」預訓練雙向 Transformer encoder，再加一層輸出微調，就刷新 11 項 NLP 任務。</p>
+<div class="tags"><span class="tag">pre-training</span><span class="tag">language-model</span><span class="tag">nlp</span><span class="tag mode">直接輔助</span><span class="tag">11 頁簡報</span></div>
+<span class="go">開始導讀 →</span>
+</a>
+
+<a class="card" href="papers/dpr-2020/">
+<span class="tape"></span>
+<span class="no">2020・EMNLP</span>
+<h3>DPR</h3>
+<p class="full">Dense Passage Retrieval for Open-Domain Question Answering</p>
+<p>用兩個 BERT 把問題和段落編成向量，只靠問答配對微調，檢索就大勝 BM25。</p>
+<div class="tags"><span class="tag">retrieval</span><span class="tag">question-answering</span><span class="tag">dense-retrieval</span><span class="tag mode">直接輔助</span><span class="tag">11 頁簡報</span></div>
 <span class="go">開始導讀 →</span>
 </a>
 
@@ -82,16 +103,89 @@
 </div>
 </section>
 
+<section class="sec" id="graph">
+<h2><span class="star">✦</span> 知識圖譜</h2>
+<div class="hand"></div>
+<div class="graphbox">
+<div class="graph">
+<svg viewBox="0 0 1000 560" role="group" aria-label="論文與概念的知識圖譜">
+<defs><marker id="ah-graph" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<line class="ge" data-a="daughter-penalty-2025" data-b="c:Child Penalty" x1="910" y1="351" x2="922" y2="135"/>
+<line class="ge" data-a="rag-2020" data-b="c:Dense Retrieval" x1="705" y1="210" x2="656" y2="376"/>
+<line class="ge" data-a="dpr-2020" data-b="c:Dense Retrieval" x1="500" y1="350" x2="656" y2="376"/>
+<line class="ge" data-a="transformer-2017" data-b="c:Encoder-Decoder" x1="90" y1="329" x2="388" y2="280"/>
+<line class="ge" data-a="rag-2020" data-b="c:Encoder-Decoder" x1="705" y1="210" x2="388" y2="280"/>
+<line class="ge" data-a="daughter-penalty-2025" data-b="c:Event Study" x1="910" y1="351" x2="930" y2="532"/>
+<line class="ge" data-a="daughter-penalty-2025" data-b="c:Gender Norms" x1="910" y1="351" x2="926" y2="207"/>
+<line class="ge" data-a="rag-2020" data-b="c:Hallucination" x1="705" y1="210" x2="784" y2="28"/>
+<line class="ge" data-a="dpr-2020" data-b="c:In-batch Negatives" x1="500" y1="350" x2="445" y2="523"/>
+<line class="ge" data-a="bert-2018" data-b="c:Masked Language Model" x1="295" y1="210" x2="127" y2="95"/>
+<line class="ge" data-a="transformer-2017" data-b="c:Multi-Head Attention" x1="90" y1="329" x2="66" y2="523"/>
+<line class="ge" data-a="daughter-penalty-2025" data-b="c:Natural Experiment" x1="910" y1="351" x2="886" y2="482"/>
+<line class="ge" data-a="dpr-2020" data-b="c:Open-domain QA" x1="500" y1="350" x2="556" y2="178"/>
+<line class="ge" data-a="rag-2020" data-b="c:Open-domain QA" x1="705" y1="210" x2="556" y2="178"/>
+<line class="ge" data-a="rag-2020" data-b="c:Parametric vs Non-parametric Memory" x1="705" y1="210" x2="850" y2="272"/>
+<line class="ge" data-a="transformer-2017" data-b="c:Positional Encoding" x1="90" y1="329" x2="66" y2="200"/>
+<line class="ge" data-a="bert-2018" data-b="c:Pre-training and Fine-tuning" x1="295" y1="210" x2="236" y2="37"/>
+<line class="ge" data-a="transformer-2017" data-b="c:Self-Attention" x1="90" y1="329" x2="205" y2="382"/>
+<line class="ge" data-a="bert-2018" data-b="c:Self-Attention" x1="295" y1="210" x2="205" y2="382"/>
+<line class="ge lineage-edge" data-a="transformer-2017" data-b="bert-2018" x1="90" y1="329" x2="258" y2="232" marker-end="url(#ah-graph)"/>
+<line class="ge lineage-edge" data-a="bert-2018" data-b="dpr-2020" x1="295" y1="210" x2="463" y2="324" marker-end="url(#ah-graph)"/>
+<line class="ge lineage-edge" data-a="transformer-2017" data-b="rag-2020" x1="90" y1="329" x2="668" y2="217" marker-end="url(#ah-graph)"/>
+<line class="ge lineage-edge" data-a="dpr-2020" data-b="rag-2020" x1="500" y1="350" x2="668" y2="236" marker-end="url(#ah-graph)"/>
+<g class="gn paper" data-id="transformer-2017" tabindex="0" role="button" aria-label="Transformer 2017"><rect x="24" y="302" width="131" height="54" rx="14"/><text x="90" y="325">Transformer</text><text x="90" y="342">2017</text></g>
+<g class="gn paper" data-id="bert-2018" tabindex="0" role="button" aria-label="BERT 2018"><rect x="262" y="183" width="67" height="54" rx="14"/><text x="295" y="206">BERT</text><text x="295" y="224">2018</text></g>
+<g class="gn paper" data-id="dpr-2020" tabindex="0" role="button" aria-label="DPR 2020"><rect x="467" y="323" width="67" height="54" rx="14"/><text x="500" y="346">DPR</text><text x="500" y="364">2020</text></g>
+<g class="gn paper" data-id="rag-2020" tabindex="0" role="button" aria-label="RAG 2020"><rect x="672" y="183" width="67" height="54" rx="14"/><text x="705" y="206">RAG</text><text x="705" y="224">2020</text></g>
+<g class="gn paper" data-id="daughter-penalty-2025" tabindex="0" role="button" aria-label="Daughter Penalty 2025"><rect x="858" y="315" width="104" height="71" rx="14"/><text x="910" y="339">Daughter</text><text x="910" y="356">Penalty</text><text x="910" y="373">2025</text></g>
+<g class="gn concept" data-id="c:Child Penalty" tabindex="0" role="button" aria-label="Child Penalty"><rect x="858" y="121" width="128" height="29" rx="13"/><text x="922" y="140">Child Penalty</text></g>
+<g class="gn concept" data-id="c:Dense Retrieval" tabindex="0" role="button" aria-label="Dense Retrieval"><rect x="584" y="362" width="144" height="29" rx="13"/><text x="656" y="381">Dense Retrieval</text></g>
+<g class="gn concept" data-id="c:Encoder-Decoder" tabindex="0" role="button" aria-label="Encoder-Decoder"><rect x="316" y="266" width="144" height="29" rx="13"/><text x="388" y="285">Encoder-Decoder</text></g>
+<g class="gn concept" data-id="c:Event Study" tabindex="0" role="button" aria-label="Event Study"><rect x="874" y="517" width="112" height="29" rx="13"/><text x="930" y="536">Event Study</text></g>
+<g class="gn concept" data-id="c:Gender Norms" tabindex="0" role="button" aria-label="Gender Norms"><rect x="866" y="192" width="120" height="29" rx="13"/><text x="926" y="212">Gender Norms</text></g>
+<g class="gn concept" data-id="c:Hallucination" tabindex="0" role="button" aria-label="Hallucination"><rect x="720" y="14" width="128" height="29" rx="13"/><text x="784" y="34">Hallucination</text></g>
+<g class="gn concept" data-id="c:In-batch Negatives" tabindex="0" role="button" aria-label="In-batch Negatives"><rect x="397" y="500" width="96" height="46" rx="13"/><text x="445" y="520">In-batch</text><text x="445" y="536">Negatives</text></g>
+<g class="gn concept" data-id="c:Masked Language Model" tabindex="0" role="button" aria-label="Masked Language Model"><rect x="55" y="72" width="144" height="46" rx="13"/><text x="127" y="92">Masked Language</text><text x="127" y="108">Model</text></g>
+<g class="gn concept" data-id="c:Multi-Head Attention" tabindex="0" role="button" aria-label="Multi-Head Attention"><rect x="14" y="500" width="104" height="46" rx="13"/><text x="66" y="520">Multi-Head</text><text x="66" y="536">Attention</text></g>
+<g class="gn concept" data-id="c:Natural Experiment" tabindex="0" role="button" aria-label="Natural Experiment"><rect x="834" y="459" width="104" height="46" rx="13"/><text x="886" y="478">Natural</text><text x="886" y="496">Experiment</text></g>
+<g class="gn concept" data-id="c:Open-domain QA" tabindex="0" role="button" aria-label="Open-domain QA"><rect x="488" y="163" width="136" height="29" rx="13"/><text x="556" y="183">Open-domain QA</text></g>
+<g class="gn concept" data-id="c:Parametric vs Non-parametric Memory" tabindex="0" role="button" aria-label="Parametric vs Non-parametric Memory"><rect x="782" y="240" width="136" height="63" rx="13"/><text x="850" y="260">Parametric vs</text><text x="850" y="277">Non-parametric</text><text x="850" y="294">Memory</text></g>
+<g class="gn concept" data-id="c:Positional Encoding" tabindex="0" role="button" aria-label="Positional Encoding"><rect x="14" y="177" width="104" height="46" rx="13"/><text x="66" y="196">Positional</text><text x="66" y="213">Encoding</text></g>
+<g class="gn concept" data-id="c:Pre-training and Fine-tuning" tabindex="0" role="button" aria-label="Pre-training and Fine-tuning"><rect x="160" y="14" width="152" height="46" rx="13"/><text x="236" y="34">Pre-training and</text><text x="236" y="50">Fine-tuning</text></g>
+<g class="gn concept" data-id="c:Self-Attention" tabindex="0" role="button" aria-label="Self-Attention"><rect x="137" y="368" width="136" height="29" rx="13"/><text x="205" y="387">Self-Attention</text></g>
+</svg>
+</div>
+<p class="legend"><span class="key paper">論文</span><span class="key concept">概念</span><span>粗箭頭＝後面的論文建立在前面的論文之上。點任何一個節點看說明。</span></p>
+<div class="ginfo" id="ginfo" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="sec" id="ask">
 <h2><span class="star">✦</span> Ask Me</h2>
 <div class="hand"></div>
 <div class="askbox">
-<span class="soon-badge">Coming soon</span>
-<p class="q">想知道某個議題是怎麼發展的？哪些論文彼此引用、互相影響？</p>
-<div class="askrow"><input type="text" disabled placeholder="例如：Retrieval 是怎麼一步步走進生成模型的？"><button type="button" disabled>Ask</button></div>
-<p class="how">這一區之後會用每篇 memory 的 <code>builds_on</code>／<code>related</code>／<code>concepts</code> 建出跨論文知識圖譜，依時間軸回答「某個關鍵議題的發展歷史」，並列出每一步的原文出處。資料已經開始累積：<a href="data/papers.json">data/papers.json</a>。網頁版完成之前，可以先用本專案的 MCP server，從 Claude 或 Gemini 直接問這些筆記。</p>
-<div class="lineage"><span class="lt">目前的傳承關係</span>
-<div class="edge"><span class="node">Transformer 2017</span><span class="arrow">──建立在其上──►</span><span class="node">RAG 2020</span></div>
+<p class="q">想知道某個議題是怎麼發展的？哪些論文彼此影響？</p>
+<div class="tabs" role="tablist">
+<button type="button" role="tab" id="tab-search" aria-controls="pane-search" aria-selected="true">📚 查筆記</button>
+<button type="button" role="tab" id="tab-chat" aria-controls="pane-chat" aria-selected="false">💬 AI 聊天（自備 key）</button>
+</div>
+
+<div id="pane-search" role="tabpanel" aria-labelledby="tab-search">
+<form class="askrow" id="ask-form"><input type="text" id="ask-input" aria-label="問題" placeholder="例如：Retrieval 是怎麼走進生成模型的？" autocomplete="off"><button type="submit">Ask</button></form>
+<div class="sugs" id="ask-sugs"><button type="button">Retrieval 是怎麼走進生成模型的？</button><button type="button">Self-Attention</button><button type="button">負樣本怎麼選？</button><button type="button">生女兒對媽媽收入的影響</button></div>
+<div id="ask-out" aria-live="polite"></div>
+<p class="how">用關鍵字比對我的筆記，再沿 <code>builds_on</code> 排成時間軸。不經過 AI，所以只會找到筆記裡寫過的內容。</p>
+</div>
+
+<div id="pane-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
+<div class="keybox">
+<label for="chat-key">Claude API key</label>
+<div class="askrow"><input type="password" id="chat-key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button type="button" id="key-clear">清除</button></div>
+<p class="how">key 只存在這個分頁，關掉分頁就消失；它會從你的瀏覽器直接送到 <code>api.anthropic.com</code>，本站沒有伺服器，收不到它。費用算在你的帳號，建議使用設了額度上限的 key。</p>
+</div>
+<div class="chatlog" id="chat-log" aria-live="polite"></div>
+<form class="askrow" id="chat-form"><input type="text" id="chat-input" aria-label="訊息" placeholder="例如：DPR 和 RAG 的檢索器差在哪裡？" autocomplete="off"><button type="submit" id="chat-send">送出</button></form>
+<p class="how">AI 會讀這個網站上的筆記再回答，並標出 📄 原文出處；找不到對應引文的出處會標成 ⚠️。回答仍可能有錯，重要的地方請點出處確認。</p>
 </div>
 </div>
 </section>
@@ -102,4 +196,5 @@
 </footer>
 
 </div>
+<script type="module" src="assets/ask.js"></script>
 </body></html>

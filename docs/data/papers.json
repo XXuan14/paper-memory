@@ -1,108 +1,1500 @@
 {
-  "generated": "2026-12-20",
-  "papers": [
+ "generated": "2026-12-20",
+ "papers": [
+  {
+   "slug": "transformer-2017",
+   "title": "Attention Is All You Need",
+   "short": "Transformer",
+   "year": 2017,
+   "venue": "NIPS 2017",
+   "authors": [
+    "Ashish Vaswani",
+    "Noam Shazeer",
+    "Niki Parmar",
+    "Jakob Uszkoreit",
+    "et al."
+   ],
+   "arxiv": "1706.03762",
+   "mode": "assist",
+   "read_date": "2026-11-15",
+   "oneliner": "拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。",
+   "tags": [
+    "attention",
+    "architecture",
+    "machine-translation"
+   ],
+   "concepts": [
+    "Self-Attention",
+    "Multi-Head Attention",
+    "Positional Encoding",
+    "Encoder-Decoder"
+   ],
+   "builds_on": [],
+   "related": [],
+   "url": "papers/transformer-2017/",
+   "slides": 11,
+   "memory": "vault/papers/transformer-2017.md",
+   "claims": [
     {
-      "slug": "transformer-2017",
-      "title": "Attention Is All You Need",
-      "short": "Transformer",
-      "year": 2017,
-      "venue": "NIPS 2017",
-      "authors": [
-        "Ashish Vaswani",
-        "Noam Shazeer",
-        "Niki Parmar",
-        "Jakob Uszkoreit",
-        "et al."
-      ],
-      "arxiv": "1706.03762",
-      "mode": "assist",
-      "read_date": "2026-11-15",
-      "oneliner": "拿掉 RNN 與 CNN，只用 attention 建 encoder-decoder：更能平行、訓練更快、翻譯更好。",
-      "tags": [
-        "attention",
-        "architecture",
-        "machine-translation"
-      ],
-      "concepts": [
-        "Self-Attention",
-        "Multi-Head Attention",
-        "Positional Encoding",
-        "Encoder-Decoder"
-      ],
-      "builds_on": [],
-      "related": [],
-      "url": "papers/transformer-2017/",
-      "slides": 11,
-      "memory": "vault/papers/transformer-2017.md"
+     "section": "Core Idea",
+     "text": "一句話：序列轉換不一定需要 RNN 或 CNN。只靠 attention 就能建出 encoder-decoder，而且更能平行化、訓練時間更短。",
+     "cites": [
+      "p1-c6"
+     ]
     },
     {
-      "slug": "rag-2020",
-      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
-      "short": "RAG",
-      "year": 2020,
-      "venue": "NeurIPS 2020",
-      "authors": [
-        "Patrick Lewis",
-        "Ethan Perez",
-        "Aleksandra Piktus",
-        "Fabio Petroni",
-        "et al."
-      ],
-      "arxiv": "2005.11401",
-      "mode": "assist",
-      "read_date": "2026-11-15",
-      "oneliner": "讓生成模型先查資料再回答：檢索器加生成器端到端訓練，答得更準、能追溯出處、也能更新知識。",
-      "tags": [
-        "retrieval",
-        "generation",
-        "question-answering"
-      ],
-      "concepts": [
-        "Parametric vs Non-parametric Memory",
-        "Dense Retrieval",
-        "Encoder-Decoder",
-        "Hallucination"
-      ],
-      "builds_on": [
-        "transformer-2017"
-      ],
-      "related": [],
-      "url": "papers/rag-2020/",
-      "slides": 11,
-      "memory": "vault/papers/rag-2020.md"
+     "section": "Core Idea",
+     "text": "RNN 要沿著序列位置一步一步計算，所以同一個訓練樣本內沒辦法平行，序列越長越吃虧。Transformer 讓每個位置直接 attend 到所有位置，一層 self-attention 只需要常數個循序步驟就能連接任意兩個位置；RNN 則需要 O(n) 步。",
+     "cites": [
+      "p2-c2",
+      "p6-c11"
+     ]
     },
     {
-      "slug": "daughter-penalty-2025",
-      "title": "The Daughter Penalty",
-      "short": "Daughter Penalty",
-      "year": 2025,
-      "venue": "IZA DP No. 17817",
-      "authors": [
-        "Sonia Bhalotra",
-        "Damian Clarke",
-        "Angelina Nazarova"
-      ],
-      "arxiv": "",
-      "mode": "assist",
-      "read_date": "2026-11-15",
-      "oneliner": "第一胎是女兒時，英國媽媽的收入損失比生兒子時大得多：女兒讓家庭分工變得更傳統。",
-      "tags": [
-        "economics",
-        "gender",
-        "child-penalty",
-        "causal-inference"
-      ],
-      "concepts": [
-        "Child Penalty",
-        "Event Study",
-        "Natural Experiment",
-        "Gender Norms"
-      ],
-      "builds_on": [],
-      "related": [],
-      "url": "papers/daughter-penalty-2025/",
-      "slides": 11,
-      "memory": "vault/papers/daughter-penalty-2025.md"
+     "section": "Research Method",
+     "text": "Encoder-Decoder 骨架：encoder 疊 N = 6 層，每層是 multi-head self-attention 加上 position-wise FFN，外面再包 residual 和 LayerNorm。",
+     "cites": [
+      "p3-c2"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Scaled Dot-Product Attention：Q 和 K 做點積後除以 √d_k，經過 softmax 再對 V 加權。除以 √d_k 是為了避免點積太大，把 softmax 推進梯度極小的區域。",
+     "cites": [
+      "p4-c3",
+      "p4-c6"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Multi-Head Attention：8 個 head 在不同的表示子空間平行做 attention，最後串接起來。",
+     "cites": [
+      "p5-c2"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Decoder masking：遮住未來的位置，讓第 i 個位置的預測只能依賴 i 之前的輸出，維持 auto-regressive。",
+     "cites": [
+      "p3-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Positional Encoding：模型沒有遞迴也沒有卷積，順序資訊要另外補，所以在 embedding 上加 sin/cos 位置編碼。",
+     "cites": [
+      "p6-c3"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "問題：序列建模與轉換（語言模型、機器翻譯）的主流是 RNN／LSTM 的 encoder-decoder。",
+     "cites": [
+      "p2-c1"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "缺口：RNN 的循序計算讓樣本內無法平行。Attention 雖然已經很重要，但幾乎都是搭配 RNN 使用。",
+     "cites": [
+      "p2-c2",
+      "p2-c3"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "方法：Transformer 完全不用遞迴，只靠 attention 建立輸入與輸出之間的全域依賴。",
+     "cites": [
+      "p2-c4"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "證據：WMT14 英翻德拿到 28.4 BLEU，比包含 ensemble 在內的既有最佳結果高出 2 BLEU 以上。",
+     "cites": [
+      "p8-c9"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "結論：這是第一個完全基於 attention 的序列轉換模型。作者計畫把它延伸到影像、聲音等其他模態。",
+     "cites": [
+      "p10-c6",
+      "p10-c8"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "用三把尺比較架構：每層計算量、可平行的程度、長距離依賴的路徑長度。這是很好用的架構分析框架。",
+     "cites": [
+      "p6-c9",
+      "p6-c10"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "小設計背後有理由：√d_k 縮放是為了避免 softmax 飽和。讀方法時要一直追問「為什麼這樣設計」。",
+     "cites": [
+      "p4-c6"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "天下沒有白吃的午餐：序列很長時，self-attention 要改成只看鄰近範圍（restricted），最長路徑就會變成 O(n/r)。這為後來的長文本研究埋下伏筆。",
+     "cites": [
+      "p7-c1"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "提出 Transformer，第一個完全基於 attention、不使用遞迴層的序列轉換架構。",
+     "cites": [
+      "p10-c6"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "提出 scaled dot-product attention 和 multi-head attention 這兩個核心元件。",
+     "cites": [
+      "p4-c3",
+      "p5-c2"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "翻譯品質達到 SOTA，訓練成本卻大幅下降：base 模型只訓練 12 小時（8 張 P100）。",
+     "cites": [
+      "p8-c9",
+      "p7-c6"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "沒有針對任務調整，就能泛化到英文成分句法分析。",
+     "cites": [
+      "p10-c4"
+     ]
     }
-  ]
+   ],
+   "quotes": {
+    "p1-c6": {
+     "page": 1,
+     "text": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely."
+    },
+    "p2-c2": {
+     "page": 2,
+     "text": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples."
+    },
+    "p4-c6": {
+     "page": 4,
+     "text": "We suspect that for large values of dk, the dot products grow large in magnitude, pushing the softmax function into regions where it has extremely small gradients"
+    },
+    "p5-c2": {
+     "page": 5,
+     "text": "Multi-head attention allows the model to jointly attend to information from different representation subspaces at different positions. With a single attention head, averaging inhibits this."
+    },
+    "p8-c9": {
+     "page": 8,
+     "text": "the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4."
+    },
+    "p6-c11": {
+     "page": 6,
+     "text": "a self-attention layer connects all positions with a constant number of sequentially executed operations, whereas a recurrent layer requires O(n) sequential operations."
+    },
+    "p2-c1": {
+     "page": 2,
+     "text": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems"
+    },
+    "p2-c3": {
+     "page": 2,
+     "text": "In all but a few cases [27], however, such attention mechanisms are used in conjunction with a recurrent network."
+    },
+    "p2-c4": {
+     "page": 2,
+     "text": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output."
+    },
+    "p3-c2": {
+     "page": 3,
+     "text": "The encoder is composed of a stack of N = 6 identical layers. Each layer has two sub-layers. The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network."
+    },
+    "p3-c3": {
+     "page": 3,
+     "text": "This masking, combined with fact that the output embeddings are offset by one position, ensures that the predictions for position i can depend only on the known outputs at positions less than i."
+    },
+    "p4-c3": {
+     "page": 4,
+     "text": "We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values."
+    },
+    "p6-c3": {
+     "page": 6,
+     "text": "Since our model contains no recurrence and no convolution, in order for the model to make use of the order of the sequence, we must inject some information about the relative or absolute position of the tokens in the sequence."
+    },
+    "p6-c9": {
+     "page": 6,
+     "text": "One is the total computational complexity per layer. Another is the amount of computation that can be parallelized, as measured by the minimum number of sequential operations required."
+    },
+    "p6-c10": {
+     "page": 6,
+     "text": "The third is the path length between long-range dependencies in the network."
+    },
+    "p7-c1": {
+     "page": 7,
+     "text": "self-attention could be restricted to considering only a neighborhood of size r in the input sequence centered around the respective output position. This would increase the maximum path length to O(n/r)."
+    },
+    "p7-c6": {
+     "page": 7,
+     "text": "We trained the base models for a total of 100,000 steps or 12 hours."
+    },
+    "p10-c4": {
+     "page": 10,
+     "text": "Our results in Table 4 show that despite the lack of task-specific tuning our model performs surprisingly well"
+    },
+    "p10-c6": {
+     "page": 10,
+     "text": "In this work, we presented the Transformer, the first sequence transduction model based entirely on attention, replacing the recurrent layers most commonly used in encoder-decoder architectures with multi-headed self-attention."
+    },
+    "p10-c8": {
+     "page": 10,
+     "text": "We plan to extend the Transformer to problems involving input and output modalities other than text and to investigate local, restricted attention mechanisms to efficiently handle large inputs and outputs such as images, audio and video."
+    }
+   }
+  },
+  {
+   "slug": "bert-2018",
+   "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+   "short": "BERT",
+   "year": 2018,
+   "venue": "NAACL 2019",
+   "authors": [
+    "Jacob Devlin",
+    "Ming-Wei Chang",
+    "Kenton Lee",
+    "Kristina Toutanova"
+   ],
+   "arxiv": "1810.04805",
+   "mode": "assist",
+   "read_date": "2026-12-20",
+   "oneliner": "用「克漏字」預訓練雙向 Transformer encoder，再加一層輸出微調，就刷新 11 項 NLP 任務。",
+   "tags": [
+    "pre-training",
+    "language-model",
+    "nlp"
+   ],
+   "concepts": [
+    "Masked Language Model",
+    "Pre-training and Fine-tuning",
+    "Self-Attention"
+   ],
+   "builds_on": [
+    "transformer-2017"
+   ],
+   "related": [],
+   "url": "papers/bert-2018/",
+   "slides": 11,
+   "memory": "vault/papers/bert-2018.md",
+   "claims": [
+    {
+     "section": "Core Idea",
+     "text": "一句話：在沒有標註的文字上預訓練「每一層都同時看左右文」的 Transformer，之後只加一層輸出層微調，就能做好很多任務。",
+     "cites": [
+      "p1-c3"
+     ]
+    },
+    {
+     "section": "Core Idea",
+     "text": "過去的語言模型是單向的，每個 token 只能看到前面的字，對問答這類 token-level 任務特別不利。但雙向模型不能直接用傳統語言模型的目標訓練，因為每個字會間接「看到自己」。BERT 的解法是把一部分 token 遮起來，再讓模型猜回來。",
+     "cites": [
+      "p1-c6",
+      "p4-c7",
+      "p4-c2"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "架構：多層雙向 Transformer encoder，實作幾乎和 Vaswani et al.（2017）一樣。兩種大小：BASE 110M、LARGE 340M 參數。",
+     "cites": [
+      "p3-c8",
+      "p3-c11"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "輸入表示：token、segment、position 三種 embedding 相加。開頭放 [CLS]，句子之間用 [SEP] 隔開。",
+     "cites": [
+      "p4-c5",
+      "p4-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "預訓練任務一 Masked LM：隨機選 15% 的 token 來預測。其中 80% 換成 [MASK]、10% 換成隨機字、10% 不變，用來減輕預訓練與微調的落差。",
+     "cites": [
+      "p4-c2",
+      "p4-c4"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "預訓練任務二 Next Sentence Prediction：判斷句子 B 是不是 A 的下一句，正負樣本各 50%。",
+     "cites": [
+      "p4-c8"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "微調：換上任務需要的輸入輸出，所有參數一起端到端微調。分類任務只新增一層分類權重 W。",
+     "cites": [
+      "p3-c13",
+      "p5-c11"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "問題：預訓練語言表示已經證明有用，用法分成 feature-based（ELMo）和 fine-tuning（GPT）兩派。",
+     "cites": [
+      "p1-c4"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "缺口：標準語言模型是單向的，限制了預訓練能用的架構。ELMo 則只是把左到右、右到左兩個模型淺層串接。",
+     "cites": [
+      "p1-c6",
+      "p2-c3"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "方法：用 masked LM 讓表示融合左右文，再加上 next sentence prediction。",
+     "cites": [
+      "p2-c1"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "證據：11 項任務刷新 SOTA，GLUE 80.5%、SQuAD v1.1 F1 93.2。消融實驗裡，單向模型在所有任務都輸給 MLM。",
+     "cites": [
+      "p1-c5",
+      "p8-c10"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "結論：把「預訓練很重要」這件事，從單向架構推廣到深層雙向架構。",
+     "cites": [
+      "p9-c12"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "換一個訓練目標，就能解開架構限制：雙向性原本卡在「會看到自己」，遮字之後就能訓練。遇到瓶頸時，可以先想目標函數能不能改。",
+     "cites": [
+      "p4-c7",
+      "p4-c2"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "預訓練貴、微調便宜：從同一個預訓練模型出發，論文所有結果在一張 Cloud TPU 上最多 1 小時就能重現。這是「一個模型、很多任務」能普及的關鍵。",
+     "cites": [
+      "p5-c6"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "微調不是唯一用法：先把表示算好存起來，再用便宜的模型做實驗，計算上有很大的好處。在 NER 上，這種做法只比整個模型微調低 0.3 F1。",
+     "cites": [
+      "p9-c8",
+      "p9-c9"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "證明雙向預訓練的重要性，並用 masked LM 做出「深層雙向」的表示。",
+     "cites": [
+      "p2-c3"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "第一個在一大批 sentence-level 和 token-level 任務上都拿到 SOTA 的 fine-tuning 模型，減少了為各任務設計專用架構的需要。",
+     "cites": [
+      "p2-c4"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "刷新 11 項 NLP 任務，並公開程式碼與預訓練模型。",
+     "cites": [
+      "p2-c5"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "顯示模型越大越好，連只有 3,600 筆標註資料的 MRPC 也一樣。",
+     "cites": [
+      "p8-c9"
+     ]
+    }
+   ],
+   "quotes": {
+    "p1-c3": {
+     "page": 1,
+     "text": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks"
+    },
+    "p1-c6": {
+     "page": 1,
+     "text": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training."
+    },
+    "p4-c2": {
+     "page": 4,
+     "text": "In order to train a deep bidirectional representation, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. ... In all of our experiments, we mask 15% of all WordPiece tokens in each sequence at random."
+    },
+    "p1-c5": {
+     "page": 1,
+     "text": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement)"
+    },
+    "p8-c10": {
+     "page": 8,
+     "text": "The LTR model performs worse than the MLM model on all tasks, with large drops on MRPC and SQuAD."
+    },
+    "p1-c4": {
+     "page": 1,
+     "text": "There are two existing strategies for applying pre-trained language representations to downstream tasks: feature-based and fine-tuning."
+    },
+    "p2-c1": {
+     "page": 2,
+     "text": "Unlike left-to-right language model pre-training, the MLM objective enables the representation to fuse the left and the right context"
+    },
+    "p2-c3": {
+     "page": 2,
+     "text": "BERT uses masked language models to enable pre-trained deep bidirectional representations. This is also in contrast to Peters et al. (2018a), which uses a shallow concatenation"
+    },
+    "p2-c4": {
+     "page": 2,
+     "text": "BERT is the first fine-tuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks"
+    },
+    "p2-c5": {
+     "page": 2,
+     "text": "BERT advances the state of the art for eleven NLP tasks. The code and pre-trained models are available"
+    },
+    "p3-c8": {
+     "page": 3,
+     "text": "BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017)"
+    },
+    "p3-c11": {
+     "page": 3,
+     "text": "BERTBASE (L=12, H=768, A=12, Total Parameters=110M) and BERTLARGE (L=24, H=1024, A=16, Total Parameters=340M)."
+    },
+    "p3-c13": {
+     "page": 3,
+     "text": "the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks."
+    },
+    "p4-c3": {
+     "page": 4,
+     "text": "The first token of every sequence is always a special classification token ([CLS])."
+    },
+    "p4-c4": {
+     "page": 4,
+     "text": "we replace the i-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged i-th token 10% of the time."
+    },
+    "p4-c5": {
+     "page": 4,
+     "text": "its input representation is constructed by summing the corresponding token, segment, and position embeddings."
+    },
+    "p4-c7": {
+     "page": 4,
+     "text": "bidirectional conditioning would allow each word to indirectly “see itself”, and the model could trivially predict the target word"
+    },
+    "p4-c8": {
+     "page": 4,
+     "text": "50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)."
+    },
+    "p5-c6": {
+     "page": 5,
+     "text": "All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model."
+    },
+    "p5-c11": {
+     "page": 5,
+     "text": "The only new parameters introduced during fine-tuning are classification layer weights"
+    },
+    "p8-c9": {
+     "page": 8,
+     "text": "larger models lead to a strict accuracy improvement across all four datasets, even for MRPC which only has 3,600 labeled training examples"
+    },
+    "p9-c8": {
+     "page": 9,
+     "text": "there are major computational benefits to pre-compute an expensive representation of the training data once and then run many experiments with cheaper models"
+    },
+    "p9-c9": {
+     "page": 9,
+     "text": "which is only 0.3 F1 behind fine-tuning the entire model."
+    },
+    "p9-c12": {
+     "page": 9,
+     "text": "Our major contribution is further generalizing these findings to deep bidirectional architectures, allowing the same pre-trained model to successfully tackle a broad set of NLP tasks."
+    }
+   }
+  },
+  {
+   "slug": "dpr-2020",
+   "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+   "short": "DPR",
+   "year": 2020,
+   "venue": "EMNLP 2020",
+   "authors": [
+    "Vladimir Karpukhin",
+    "Barlas Oğuz",
+    "Sewon Min",
+    "Patrick Lewis",
+    "et al."
+   ],
+   "arxiv": "2004.04906",
+   "mode": "assist",
+   "read_date": "2026-12-20",
+   "oneliner": "用兩個 BERT 把問題和段落編成向量，只靠問答配對微調，檢索就大勝 BM25。",
+   "tags": [
+    "retrieval",
+    "question-answering",
+    "dense-retrieval"
+   ],
+   "concepts": [
+    "Dense Retrieval",
+    "In-batch Negatives",
+    "Open-domain QA"
+   ],
+   "builds_on": [
+    "bert-2018"
+   ],
+   "related": [],
+   "url": "papers/dpr-2020/",
+   "slides": 11,
+   "memory": "vault/papers/dpr-2020.md",
+   "claims": [
+    {
+     "section": "Core Idea",
+     "text": "一句話：檢索可以只靠 dense 向量。用簡單的 dual-encoder，加上少量「問題—段落」配對來微調，就能大勝 BM25。",
+     "cites": [
+      "p1-c4"
+     ]
+    },
+    {
+     "section": "Core Idea",
+     "text": "BM25 比對的是字詞，問「bad guy」就很難找到寫著「villain」的段落；dense 向量能抓到這種同義關係。過去大家認為學好 dense 表示需要大量標註或額外的預訓練，這篇證明：訓練方式對了，直接微調 BERT 就夠。",
+     "cites": [
+      "p1-c5",
+      "p1-c9",
+      "p2-c8"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Dual-encoder：問題和段落各用一個獨立的 BERT-base，取 [CLS] 的 768 維向量。相似度就是兩個向量的內積。",
+     "cites": [
+      "p3-c8",
+      "p3-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "為什麼用內積：相似度函數必須可拆解，段落的向量才能事先算好。",
+     "cites": [
+      "p3-c7"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "In-batch negatives：同一個 batch 裡，別題的正確段落就當作這一題的負樣本，等於用 B² 個配對在訓練。",
+     "cites": [
+      "p3-c12"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Hard negative：每題再加一個「BM25 分數高、但不含答案」的段落。",
+     "cites": [
+      "p6-c9"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "推論：Wikipedia 切成 100 字一段，共 21,015,324 段。先離線編碼並用 FAISS 建索引，查詢時取最近的 top-k。",
+     "cites": [
+      "p4-c8",
+      "p3-c11"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "問題：open-domain QA 先檢索再閱讀，檢索不夠好，整體表現就大幅下降。",
+     "cites": [
+      "p1-c6"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "缺口：ORQA 首先讓 dense 檢索贏過 BM25，但它的 ICT 預訓練很花計算，段落編碼器也沒有用問答配對微調。",
+     "cites": [
+      "p2-c1"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "方法：不做額外預訓練，用 BERT 加 dual-encoder，專心找出對的訓練方式。",
+     "cites": [
+      "p2-c6"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "證據：NQ 的 top-20 準確率 78.4% 對 BM25 的 59.1%。端到端 QA 在五個資料集中有四個超過先前的 SOTA。",
+     "cites": [
+      "p5-c12",
+      "p8-c6"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "結論：dense 檢索可以勝過，甚至有機會取代傳統的 sparse 檢索；更複雜的模型架構或相似度函數不一定有幫助。",
+     "cites": [
+      "p9-c6"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "負樣本怎麼選，比模型多複雜更重要：加一個 BM25 hard negative 就明顯進步，加兩個沒有再變好。設計對比學習時，先花時間在負樣本上。",
+     "cites": [
+      "p6-c9"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "好的預訓練讓小資料也夠用：只用 1,000 筆訓練資料就贏過 BM25。",
+     "cites": [
+      "p6-c3"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "Dense 不是萬能：SQuAD 上 BM25 仍然比較好，因為出題者看著段落寫問題，字詞重疊很高。兩種方法的長處不同：BM25 對關鍵字敏感，DPR 擅長語意變化。",
+     "cites": [
+      "p5-c11",
+      "p7-c1"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "證明只要訓練設定正確，直接在問答配對上微調編碼器就能大勝 BM25，可能不需要額外預訓練。",
+     "cites": [
+      "p2-c8"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "驗證「檢索更準，端到端 QA 就更準」。",
+     "cites": [
+      "p2-c8",
+      "p8-c6"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "用消融實驗找出關鍵的訓練配方：in-batch negatives、較大的 batch、再加一個 BM25 hard negative。",
+     "cites": [
+      "p6-c8",
+      "p6-c9"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "公開程式碼和模型，很快就被後續研究拿去和 BART、T5 等生成模型結合。",
+     "cites": [
+      "p1-c7",
+      "p9-c4"
+     ]
+    }
+   ],
+   "quotes": {
+    "p1-c4": {
+     "page": 1,
+     "text": "we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework."
+    },
+    "p2-c8": {
+     "page": 2,
+     "text": "First, we demonstrate that with the proper training setup, simply fine-tuning the question and passage encoders on existing question-passage pairs is sufficient to greatly outperform BM25. Our empirical results also suggest that additional pretraining may not be needed."
+    },
+    "p3-c8": {
+     "page": 3,
+     "text": "in this work we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS] token as the output, so d = 768."
+    },
+    "p6-c9": {
+     "page": 6,
+     "text": "We find that adding a single BM25 negative passage improves the result substantially while adding two does not help further."
+    },
+    "p5-c12": {
+     "page": 5,
+     "text": "With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions)."
+    },
+    "p1-c5": {
+     "page": 1,
+     "text": "A term-based system would have difficulty retrieving such a context, while a dense retrieval system would be able to better match “bad guy” with “villain” and fetch the correct context."
+    },
+    "p1-c6": {
+     "page": 1,
+     "text": "a huge performance degradation is often observed in practice ... indicating the needs of improving retrieval."
+    },
+    "p1-c7": {
+     "page": 1,
+     "text": "The code and trained models have been released"
+    },
+    "p1-c9": {
+     "page": 1,
+     "text": "it is generally believed that learning a good dense vector representation needs a large number of labeled pairs of question and contexts."
+    },
+    "p2-c1": {
+     "page": 2,
+     "text": "First, ICT pretraining is computationally intensive ... Second, because the context encoder is not fine-tuned using pairs of questions and answers, the corresponding representations could be suboptimal."
+    },
+    "p2-c6": {
+     "page": 2,
+     "text": "can we train a better dense embedding model using only pairs of questions and passages (or answers), without additional pretraining? By leveraging the now standard BERT pretrained model (Devlin et al., 2019) and a dual-encoder architecture"
+    },
+    "p3-c3": {
+     "page": 3,
+     "text": "We define the similarity between the question and the passage using the dot product of their vectors"
+    },
+    "p3-c7": {
+     "page": 3,
+     "text": "the similarity function needs to be decomposable so that the representations of the collection of passages can be pre-computed."
+    },
+    "p3-c11": {
+     "page": 3,
+     "text": "we apply the passage encoder EP to all the passages and index them using FAISS (Johnson et al., 2017) offline."
+    },
+    "p3-c12": {
+     "page": 3,
+     "text": "In this way, we reuse computation and effectively train on B2 (qi, pj) question/passage pairs in each batch."
+    },
+    "p4-c8": {
+     "page": 4,
+     "text": "blocks of 100 words as passages, serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end."
+    },
+    "p5-c11": {
+     "page": 5,
+     "text": "the annotators wrote questions after seeing the passage. As a result, there is a high lexical overlap between passages and questions, which gives BM25 a clear advantage."
+    },
+    "p6-c3": {
+     "page": 6,
+     "text": "a dense passage retriever trained using only 1,000 examples already outperforms BM25."
+    },
+    "p6-c8": {
+     "page": 6,
+     "text": "in-batch negative training is an easy and memory-efficient way to reuse the negative examples already in the batch rather than creating new ones. ... accuracy consistently improves as the batch size grows."
+    },
+    "p7-c1": {
+     "page": 7,
+     "text": "Term-matching methods like BM25 are sensitive to highly selective keywords and phrases, while DPR captures lexical variations or semantic relationships better."
+    },
+    "p8-c6": {
+     "page": 8,
+     "text": "our DPR-based models outperform the previous state-of-the-art results on four out of the five datasets, with 1% to 12% absolute differences in exact match accuracy."
+    },
+    "p9-c4": {
+     "page": 9,
+     "text": "have also shown that DPR can be combined with generation models such as BART (Lewis et al., 2020a) and T5 (Raffel et al., 2019), achieving good performance on open-domain QA and other knowledge-intensive tasks."
+    },
+    "p9-c6": {
+     "page": 9,
+     "text": "dense retrieval can outperform and potentially replace the traditional sparse retrieval component in open-domain question answering. ... more complex model frameworks or similarity functions do not necessarily provide additional values."
+    }
+   }
+  },
+  {
+   "slug": "rag-2020",
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "short": "RAG",
+   "year": 2020,
+   "venue": "NeurIPS 2020",
+   "authors": [
+    "Patrick Lewis",
+    "Ethan Perez",
+    "Aleksandra Piktus",
+    "Fabio Petroni",
+    "et al."
+   ],
+   "arxiv": "2005.11401",
+   "mode": "assist",
+   "read_date": "2026-11-15",
+   "oneliner": "讓生成模型先查資料再回答：檢索器加生成器端到端訓練，答得更準、能追溯出處、也能更新知識。",
+   "tags": [
+    "retrieval",
+    "generation",
+    "question-answering"
+   ],
+   "concepts": [
+    "Parametric vs Non-parametric Memory",
+    "Dense Retrieval",
+    "Encoder-Decoder",
+    "Hallucination",
+    "Open-domain QA"
+   ],
+   "builds_on": [
+    "transformer-2017",
+    "dpr-2020"
+   ],
+   "related": [],
+   "url": "papers/rag-2020/",
+   "slides": 11,
+   "memory": "vault/papers/rag-2020.md",
+   "claims": [
+    {
+     "section": "Core Idea",
+     "text": "一句話：預訓練的 seq2seq 模型當「參數記憶」，Wikipedia 向量索引當「非參數記憶」，再用檢索器把兩者接起來，端到端一起微調。",
+     "cites": [
+      "p1-c5"
+     ]
+    },
+    {
+     "section": "Core Idea",
+     "text": "純參數的語言模型很難精準存取或修改知識，也很難說明答案的出處。它們還可能產生「hallucination」。RAG 的做法是生成之前先檢索文件，並把「檢索到的文件」當作潛在變數做邊際化。",
+     "cites": [
+      "p1-c4",
+      "p1-c6",
+      "p3-c2"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Retriever（DPR）：bi-encoder 架構，query encoder 和 document encoder 都是 BERT-base，用 MIPS 找出 top-K 文件。",
+     "cites": [
+      "p3-c8"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Generator（BART）：BART-large 是 400M 參數的預訓練 seq2seq transformer，把輸入 x 和檢索到的 z 直接串接後生成答案。",
+     "cites": [
+      "p3-c9"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "兩種邊際化：RAG-Sequence 整段答案用同一份文件；RAG-Token 每個 token 可以換一份文件。",
+     "cites": [
+      "p3-c2"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "訓練：不告訴模型「該檢索哪份文件」。document encoder 和索引都固定，只微調 query encoder 和 BART。",
+     "cites": [
+      "p3-c10",
+      "p4-c1"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "知識庫：2018 年 12 月的 Wikipedia，切成 100 字一段，共 21M 份文件，用 FAISS 建 MIPS 索引。",
+     "cites": [
+      "p4-c6"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "問題：預訓練語言模型把知識存在參數裡，但存取不夠精準、給不出出處、也很難更新。",
+     "cites": [
+      "p1-c4"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "缺口：結合可微分檢索與非參數記憶的模型（REALM、ORQA）只做過抽取式 QA。",
+     "cites": [
+      "p2-c8"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "方法：把混合記憶帶進 seq2seq 生成模型，讓檢索器和生成器一起學。",
+     "cites": [
+      "p2-c9"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "證據：在三個 open-domain QA 上拿到 SOTA。人工評估時，認為 RAG 比較符合事實的有 42.7%，認為 BART 比較符合事實的只有 7.1%。",
+     "cites": [
+      "p2-c11",
+      "p6-c9"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "結論：換掉索引就能更新知識。參數記憶與非參數記憶要怎麼互動，是接下來的研究方向。",
+     "cites": [
+      "p8-c9",
+      "p9-c5"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "外部記憶是「原始文字」的好處：人看得懂（human-readable），所以可以解釋；人也寫得進去（human-writable），改索引就能更新。這正是本專案採用 NotebookLM 式引用的理由。",
+     "cites": [
+      "p9-c3"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "生成可以勝過抽取：就算答案不在任何一份檢索到的文件裡，RAG 在 NQ 上仍有 11.8% 的正確率；抽取式模型在這種情況下只會是 0%。",
+     "cites": [
+      "p6-c7"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "檢索器不是越 fancy 越好：在 FEVER 上 BM25 反而表現最好，因為這個任務的宣稱句以實體為中心，很適合用字詞重疊來檢索。",
+     "cites": [
+      "p7-c12"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "提出通用的 RAG 微調配方，把預訓練的參數記憶和非參數記憶結合起來，用在語言生成上。",
+     "cites": [
+      "p1-c4"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "提出 RAG-Sequence 和 RAG-Token 兩種公式，比較「整段共用文件」和「逐 token 換文件」的差別。",
+     "cites": [
+      "p1-c5"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "在三個 open-domain QA 上拿到 SOTA，生成的內容也比 BART 更具體、更多樣、更符合事實。",
+     "cites": [
+      "p2-c11"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "示範 index hot-swapping：換成對應年份的索引就能更新世界知識。用 2016 年索引答 2016 年的世界領袖，正確率 70%；用 2018 年索引答 2018 年的，正確率 68%；索引和年份錯配時只剩 12%／4%。",
+     "cites": [
+      "p8-c9"
+     ]
+    }
+   ],
+   "quotes": {
+    "p1-c5": {
+     "page": 1,
+     "text": "We introduce RAG models where the parametric memory is a pre-trained seq2seq model and the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
+    },
+    "p1-c4": {
+     "page": 1,
+     "text": "However, their ability to access and precisely manipulate knowledge is still limited, and hence on knowledge-intensive tasks, their performance lags behind task-specific architectures. Additionally, providing provenance for their decisions and updating their world knowledge remain open research problems."
+    },
+    "p3-c2": {
+     "page": 3,
+     "text": "To train the retriever and generator end-to-end, we treat the retrieved document as a latent variable. ... In one approach, RAG-Sequence, the model uses the same document to predict each target token. The second approach, RAG-Token, can predict each target token based on a different document."
+    },
+    "p9-c3": {
+     "page": 9,
+     "text": "A key feature of our memory is that it is comprised of raw text rather distributed representations, which makes the memory both (i) human-readable, lending a form of interpretability to our model, and (ii) human-writable, enabling us to dynamically update the model's memory by editing the document index."
+    },
+    "p8-c9": {
+     "page": 8,
+     "text": "This shows we can update RAG's world knowledge by simply replacing its non-parametric memory."
+    },
+    "p9-c5": {
+     "page": 9,
+     "text": "Our work opens up new research directions on how parametric and non-parametric memories interact and how to most effectively combine them"
+    },
+    "p1-c6": {
+     "page": 1,
+     "text": "They cannot easily expand or revise their memory, can't straightforwardly provide insight into their predictions, and may produce “hallucinations” [38]."
+    },
+    "p2-c8": {
+     "page": 2,
+     "text": "but have only explored open-domain extractive question answering. Here, we bring hybrid parametric and non-parametric memory to the “workhorse of NLP,” i.e. sequence-to-sequence (seq2seq) models."
+    },
+    "p2-c9": {
+     "page": 2,
+     "text": "The retriever (Dense Passage Retriever [26], henceforth DPR) provides latent documents conditioned on the input, and the seq2seq model (BART [32]) then conditions on these latent documents together with the input to generate the output."
+    },
+    "p2-c11": {
+     "page": 2,
+     "text": "Our RAG models achieve state-of-the-art results on open Natural Questions [29], WebQuestions [3] and CuratedTrec [2] and strongly outperform recent approaches that use specialised pre-training objectives on TriviaQA [24]."
+    },
+    "p3-c8": {
+     "page": 3,
+     "text": "where d(z) is a dense representation of a document produced by a BERTBASE document encoder [8], and q(x) a query representation produced by a query encoder, also based on BERTBASE. Calculating top-k(pη(·|x)), the list of k documents z with highest prior probability pη(z|x), is a Maximum Inner Product Search (MIPS) problem"
+    },
+    "p3-c9": {
+     "page": 3,
+     "text": "We use BART-large [32], a pre-trained seq2seq transformer [58] with 400M parameters. To combine the input x with the retrieved content z when generating from BART, we simply concatenate them."
+    },
+    "p3-c10": {
+     "page": 3,
+     "text": "We jointly train the retriever and generator components without any direct supervision on what document should be retrieved."
+    },
+    "p4-c1": {
+     "page": 4,
+     "text": "We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERTq and the BART generator."
+    },
+    "p4-c6": {
+     "page": 4,
+     "text": "Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents."
+    },
+    "p6-c7": {
+     "page": 6,
+     "text": "Furthermore, RAG can generate correct answers even when the correct answer is not in any retrieved document, achieving 11.8% accuracy in such cases for NQ, where an extractive model would score 0%."
+    },
+    "p6-c9": {
+     "page": 6,
+     "text": "Evaluators indicated that BART was more factual than RAG in only 7.1% of cases, while RAG was more factual in 42.7% of cases"
+    },
+    "p7-c12": {
+     "page": 7,
+     "text": "For FEVER, BM25 performs best, perhaps since FEVER claims are heavily entity-centric and thus well-suited for word overlap-based retrieval."
+    }
+   }
+  },
+  {
+   "slug": "daughter-penalty-2025",
+   "title": "The Daughter Penalty",
+   "short": "Daughter Penalty",
+   "year": 2025,
+   "venue": "IZA DP No. 17817",
+   "authors": [
+    "Sonia Bhalotra",
+    "Damian Clarke",
+    "Angelina Nazarova"
+   ],
+   "arxiv": "",
+   "mode": "assist",
+   "read_date": "2026-11-15",
+   "oneliner": "第一胎是女兒時，英國媽媽的收入損失比生兒子時大得多：女兒讓家庭分工變得更傳統。",
+   "tags": [
+    "economics",
+    "gender",
+    "child-penalty",
+    "causal-inference"
+   ],
+   "concepts": [
+    "Child Penalty",
+    "Event Study",
+    "Natural Experiment",
+    "Gender Norms"
+   ],
+   "builds_on": [],
+   "related": [],
+   "url": "papers/daughter-penalty-2025/",
+   "slides": 11,
+   "memory": "vault/papers/daughter-penalty-2025.md",
+   "claims": [
+    {
+     "section": "Core Idea",
+     "text": "一句話：生小孩之後，母親相對父親的收入損失（child penalty）在第一胎是女兒時更大，作者稱為 daughter penalty。",
+     "cites": [
+      "p39-c2"
+     ]
+    },
+    {
+     "section": "Core Idea",
+     "text": "Child penalty 指的是生小孩對母親的影響相對於父親的差距。作者利用「第一胎性別近乎隨機」的特性，比較第一胎是女兒和是兒子的家庭。生產後五年平均下來，生兒子的母親收入少了約 3%，生女兒的母親少了約 26%。",
+     "cites": [
+      "p4-c1",
+      "p4-c2",
+      "p4-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "資料：英國家戶追蹤調查（UKHLS）。取 2009–2019 共十波的平衡面板，只納入在樣本期間內才第一次當父母的人。合計 7,480 個 parent×year 觀測值。",
+     "cites": [
+      "p8-c4",
+      "p9-c2",
+      "p9-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "識別策略：在「已經決定生小孩」的條件下，把第一胎性別視為隨機。生產前的家長特徵，在 5% 顯著水準下都無法拒絕兩組相等。",
+     "cites": [
+      "p4-c2",
+      "p13-c1"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "模型：以 Kleven et al.（2019b）的 child penalty event-study 模型為基準。女兒組、兒子組分開估計，再用一個與孩子性別交互的合併模型，直接檢定兩組係數是否相同。",
+     "cites": [
+      "p14-c4",
+      "p16-c13"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "Daughter penalty 的定義：child penalty 本身已經是「母減父」的差，再取「女兒減兒子」的差。",
+     "cites": [
+      "p4-c3",
+      "p22-c3"
+     ]
+    },
+    {
+     "section": "Research Method",
+     "text": "進一步看家裡發生什麼：家務與育兒分工、性別態度、後續生育、婚姻滿意度、心理健康（SF12）。",
+     "cites": [
+      "p5-c2",
+      "p6-c3"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "問題：生小孩之後，母親的勞動市場損失遠大於父親，也就是 child penalty。",
+     "cites": [
+      "p4-c1"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "缺口：既有的估計都假設，不論生的是女兒還是兒子，第一代的 child penalty 都一樣。",
+     "cites": [
+      "p5-c1"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "方法：利用第一胎性別的隨機性，搭配 UKHLS 的 event study，比較女兒和兒子的家庭。",
+     "cites": [
+      "p4-c2"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "證據：收入 penalty 是 3% 對 26%，就業 penalty 是 6% 對 20%。生女兒後，家務分工的差距擴大 43%；生兒子後只擴大 27%。",
+     "cites": [
+      "p4-c3",
+      "p5-c3"
+     ]
+    },
+    {
+     "section": "Story Line",
+     "text": "結論：女兒的出生強化了家庭內的傳統性別分工，這可能是性別規範代代相傳的一個機制。",
+     "cites": [
+      "p39-c2",
+      "p7-c3"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "自然實驗的思路：找一個近乎隨機的變因（孩子性別）就能做因果推論，再用生產前的平衡檢定說服讀者。",
+     "cites": [
+      "p4-c2",
+      "p13-c1"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "差上加差能消掉干擾：child penalty 文獻常被質疑「生小孩的時機不是隨機的」，但比較女兒和兒子可以減輕這個疑慮。",
+     "cites": [
+      "p7-c1"
+     ]
+    },
+    {
+     "section": "Takeaway",
+     "text": "資料的取捨：行政資料樣本大，但沒有家務、心理健康這些變數；調查資料樣本小，卻能「看進家裡」。也因此有些結果不夠精確，解讀時要保守。",
+     "cites": [
+      "p7-c4",
+      "p5-c2"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "新證據：第一次指出英國的 child penalty（收入與就業）會隨第一胎性別而不同。",
+     "cites": [
+      "p6-c4"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "看進家裡：daughter penalty 也反映在家務與育兒負擔、更高的後續生育機率、父親的婚姻滿意度，以及母親的心理健康上。",
+     "cites": [
+      "p7-c2"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "提出機制：daughter penalty 可能是性別規範代間傳遞的一個機制。",
+     "cites": [
+      "p7-c3"
+     ]
+    },
+    {
+     "section": "Contribution",
+     "text": "反直覺的異質性：大學學歷父母的 child penalty 比較小，daughter penalty 卻比較大；性別觀念較進步的父母也一樣。",
+     "cites": [
+      "p7-c5",
+      "p39-c2"
+     ]
+    }
+   ],
+   "quotes": {
+    "p39-c2": {
+     "page": 39,
+     "text": "This study identifies a daughter penalty which is essentially a larger child penalty on earnings when the child is a daughter rather than a son."
+    },
+    "p4-c3": {
+     "page": 4,
+     "text": "Averaged over the five years after birth, we estimate that the earnings penalty is approximately 3% among mothers of sons and 26% among mothers of daughters. This is mirrored in differential employment rates. The employment penalty is approximately 6% for mothers of sons and 20% for mothers of daughters."
+    },
+    "p5-c1": {
+     "page": 5,
+     "text": "All existing estimates constrain the child penalty in the first generation to be the same when daughters and sons are born."
+    },
+    "p4-c2": {
+     "page": 4,
+     "text": "Our identification strategy is based on the assumption that the gender of the firstborn child is random conditional on the decision to have a child, to defend which we show balance on a rich set of predetermined characteristics between families with a firstborn son vs. a firstborn daughter."
+    },
+    "p7-c3": {
+     "page": 7,
+     "text": "the daughter penalty (or, put differently, the larger child penalty associated with daughters relative to sons) is a potential mechanism for the inter-generational transmission of norms."
+    },
+    "p4-c1": {
+     "page": 4,
+     "text": "The impact of childbirth on the outcomes of the mother relative to the father is called the child penalty"
+    },
+    "p5-c2": {
+     "page": 5,
+     "text": "Although event study estimates for some of these additional outcomes are imprecise, they reveal a fairly consistent pattern whereby families make a number of correlated adjustments that point in the direction of mothers taking on a more traditional home-maker role when a daughter (rather than a son) is born."
+    },
+    "p5-c3": {
+     "page": 5,
+     "text": "Following the birth of a first son, the gap between mothers and fathers in the share of household chores they report doing alone increases by 27%. However, following the birth of daughters, this gap is estimated to increase by 43%."
+    },
+    "p6-c3": {
+     "page": 6,
+     "text": "fathers of daughters are significantly more satisfied with their relationships than fathers of sons. ... mothers of girls suffer a larger drop in mental health than mothers of boys, while the mental health of the father is largely invariant to child gender."
+    },
+    "p6-c4": {
+     "page": 6,
+     "text": "our primary contribution is that we provide new evidence showing that the child penalty in earnings and employment in the UK varies with the gender of the first born child."
+    },
+    "p7-c1": {
+     "page": 7,
+     "text": "Concerns that arise in the child penalty literature over the identifying assumption that the timing of birth is idiosyncratic (Melentyeva and Riedel (2023), Bensnes et al. (2023)) are mitigated in our setting by our differencing between boy and girl births."
+    },
+    "p7-c2": {
+     "page": 7,
+     "text": "Our second contribution is to show that the daughter penalty on earnings is mirrored in a daughter penalty in the burden of housework and childcare, with an increase in the chances of continued fertility, improved marital satisfaction among fathers, and deterioration of mental health among mothers."
+    },
+    "p7-c4": {
+     "page": 7,
+     "text": "Our data constrain us with relatively small sample sizes, but they contain this additional information."
+    },
+    "p7-c5": {
+     "page": 7,
+     "text": "while the child penalty is smaller among degree-educated parents, the daughter penalty is larger."
+    },
+    "p8-c4": {
+     "page": 8,
+     "text": "This survey has been conducted in a representative sample of UK households across 13 waves between 2009 and 2023."
+    },
+    "p9-c2": {
+     "page": 9,
+     "text": "In our analysis, we focus on the period before the pandemic, thus our sample consists of ten waves over the period from 2009 to 2019."
+    },
+    "p9-c3": {
+     "page": 9,
+     "text": "The balanced sample includes 7,480 parent×year observations of individuals who have at least one child during the sample period."
+    },
+    "p13-c1": {
+     "page": 13,
+     "text": "We cannot reject equality across child gender at the 5% level in all variables considered, and for a single variable (whether an individual has a degree), observe a marginally statistical difference across samples."
+    },
+    "p14-c4": {
+     "page": 14,
+     "text": "We begin by estimating the canonical child penalty model of Kleven et al. (2019b)."
+    },
+    "p16-c13": {
+     "page": 16,
+     "text": "While we could proceed with separate models, we implement this joint model as it provides a simple direct test of coefficient equality."
+    },
+    "p22-c3": {
+     "page": 22,
+     "text": "Figure 3 panel (a) shows that a mother's earnings and the likelihood of employment declines significantly more following a daughter than following a son."
+    }
+   }
+  }
+ ],
+ "concepts": [
+  {
+   "name": "Child Penalty",
+   "definition": "生小孩後，母親的勞動市場結果（收入、就業）相對於父親的下降幅度。",
+   "papers": [
+    {
+     "slug": "daughter-penalty-2025",
+     "role": "核心概念；發現第一胎是女兒時 child penalty 更大"
+    }
+   ]
+  },
+  {
+   "name": "Dense Retrieval",
+   "definition": "用神經網路把 query 和文件都編成向量，再用內積找最相近的文件（相對於 BM25 這類字詞比對）。",
+   "papers": [
+    {
+     "slug": "rag-2020",
+     "role": "檢索器採用 DPR（BERT bi-encoder ＋ MIPS）"
+    },
+    {
+     "slug": "dpr-2020",
+     "role": "提出 DPR：兩個 BERT 編碼器＋內積，大勝 BM25"
+    }
+   ]
+  },
+  {
+   "name": "Encoder-Decoder",
+   "definition": "encoder 把輸入序列編成表示，decoder 再根據這個表示逐步生成輸出序列（seq2seq）。",
+   "papers": [
+    {
+     "slug": "transformer-2017",
+     "role": "以純 attention 重新實作 encoder-decoder"
+    },
+    {
+     "slug": "rag-2020",
+     "role": "生成器 BART 是預訓練的 encoder-decoder（seq2seq transformer）"
+    }
+   ]
+  },
+  {
+   "name": "Event Study",
+   "definition": "以事件發生時間（例如生產）為零點，估計事件前後各期結果的變化；事件前的係數可以用來檢查有沒有預先趨勢。",
+   "papers": [
+    {
+     "slug": "daughter-penalty-2025",
+     "role": "沿用 Kleven et al.（2019b）的 child penalty event study"
+    }
+   ]
+  },
+  {
+   "name": "Gender Norms",
+   "definition": "社會對男性與女性「應該」扮演什麼角色的共同期待，例如男主外、女主內。",
+   "papers": [
+    {
+     "slug": "daughter-penalty-2025",
+     "role": "生女兒讓家庭分工更傳統，可能是性別規範代間傳遞的機制"
+    }
+   ]
+  },
+  {
+   "name": "Hallucination",
+   "definition": "模型生成看似合理、實際上沒有根據或錯誤的內容。",
+   "papers": [
+    {
+     "slug": "rag-2020",
+     "role": "主要動機之一；接上檢索之後，人工評估認為比 BART 更符合事實"
+    }
+   ]
+  },
+  {
+   "name": "In-batch Negatives",
+   "definition": "對比式訓練的技巧：同一個 batch 裡，別題的正確答案就拿來當這一題的負樣本，不必另外準備，batch 越大負樣本越多。",
+   "papers": [
+    {
+     "slug": "dpr-2020",
+     "role": "訓練 dual-encoder 的關鍵，再加一個 BM25 hard negative 效果最好"
+    }
+   ]
+  },
+  {
+   "name": "Masked Language Model",
+   "definition": "隨機遮住一部分 token，讓模型根據左右文把它們猜回來；這樣就能訓練雙向的語言表示（類似克漏字）。",
+   "papers": [
+    {
+     "slug": "bert-2018",
+     "role": "主要的預訓練目標，遮 15% 的 token"
+    }
+   ]
+  },
+  {
+   "name": "Multi-Head Attention",
+   "definition": "把 Q、K、V 投影到多個子空間，平行做 attention 再串接，讓模型同時關注不同面向的關係。",
+   "papers": [
+    {
+     "slug": "transformer-2017",
+     "role": "提出者；h = 8 個 head"
+    }
+   ]
+  },
+  {
+   "name": "Natural Experiment",
+   "definition": "利用現實中近乎隨機發生的變因（例如孩子性別）來做因果推論，不需要人為隨機分派。",
+   "papers": [
+    {
+     "slug": "daughter-penalty-2025",
+     "role": "在決定生小孩的條件下，把第一胎性別視為隨機"
+    }
+   ]
+  },
+  {
+   "name": "Open-domain QA",
+   "definition": "不給參考文章，系統要自己從大量文件（例如整個 Wikipedia）找到線索並回答問題，通常分成「檢索」和「閱讀／生成」兩步。",
+   "papers": [
+    {
+     "slug": "dpr-2020",
+     "role": "主要任務；證明檢索更準，最後的答案就更準"
+    },
+    {
+     "slug": "rag-2020",
+     "role": "主要的評測任務之一，在三個資料集上拿到 SOTA"
+    }
+   ]
+  },
+  {
+   "name": "Parametric vs Non-parametric Memory",
+   "definition": "參數記憶 = 知識存在模型權重裡；非參數記憶 = 知識存在外部、可以檢索的資料（例如文件索引）。",
+   "papers": [
+    {
+     "slug": "rag-2020",
+     "role": "核心主張：把兩種記憶結合起來"
+    }
+   ]
+  },
+  {
+   "name": "Positional Encoding",
+   "definition": "attention 本身不知道順序，所以要在輸入 embedding 加上位置資訊（例如 sin/cos 函數）。",
+   "papers": [
+    {
+     "slug": "transformer-2017",
+     "role": "使用 sinusoidal 版本，與 learned 版本效果相近"
+    }
+   ]
+  },
+  {
+   "name": "Pre-training and Fine-tuning",
+   "definition": "先用大量沒有標註的資料訓練通用模型，再用少量標註資料調整成特定任務的模型。",
+   "papers": [
+    {
+     "slug": "bert-2018",
+     "role": "預訓練一次，加一層輸出層就能微調到 11 項任務"
+    }
+   ]
+  },
+  {
+   "name": "Self-Attention",
+   "definition": "同一個序列裡的每個位置彼此計算關聯度，用加權和得到新的表示；任兩個位置之間只隔一步。",
+   "papers": [
+    {
+     "slug": "transformer-2017",
+     "role": "核心運算，完全取代 RNN 的遞迴"
+    },
+    {
+     "slug": "bert-2018",
+     "role": "用雙向 self-attention，每個 token 同時看左右文（GPT 只看左邊）"
+    }
+   ]
+  }
+ ]
 }

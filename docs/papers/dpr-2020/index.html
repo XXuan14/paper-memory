@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPR｜Paper Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+</head><body>
+<a class="home" href="../../">← 論文庫</a>
+<div class="stage" id="stage"><div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide active" data-sec="cover">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<span class="badge">論文導讀・直接輔助模式</span>
+<h1><span class="u">DPR</span></h1>
+<p class="sub">Dense Passage Retrieval for<br>Open-Domain Question Answering</p>
+<p class="meta">Karpukhin, Oğuz, Min, Lewis et al.・EMNLP 2020・arXiv 2004.04906</p>
+<div class="chips"><span class="chip">retrieval</span><span class="chip">question-answering</span><span class="chip">dense-retrieval</span><span class="chip p">2020</span></div>
+</div>
+<div class="speech">字不一樣，<br>意思一樣也找得到！</div>
+<div class="buddy">🦉</div>
+</section>
+
+<!-- 2 路線圖 -->
+<section class="slide" data-sec="roadmap">
+<div class="tape y tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 導讀路線圖</h2><div class="hand"></div>
+<div class="jmap">
+<div class="station"><div class="dot">1</div><div class="lbl">Core Idea</div><div class="sb">只靠向量<br>就能檢索</div></div>
+<div class="station"><div class="dot">2</div><div class="lbl">Method</div><div class="sb">兩個 BERT<br>＋負樣本配方</div></div>
+<div class="station"><div class="dot">3</div><div class="lbl">Story Line</div><div class="sb">問題 → 缺口 →<br>方法 → 證據 → 結論</div></div>
+<div class="station"><div class="dot">4</div><div class="lbl">Takeaway</div><div class="sb">我可以<br>帶走什麼</div></div>
+<div class="station"><div class="dot">5</div><div class="lbl">Contribution</div><div class="sb">作者實際<br>做到了什麼</div></div>
+</div>
+<div class="note-dash pink"><div class="t">一句話</div><p>用兩個 BERT 把問題和段落編成向量，只靠問答配對微調，檢索就大勝 BM25。<a class="cite" data-ref="p1-c4">p.1</a></p></div>
+<p class="small">💡 看到黃色的 <b class="nv">📄 p.X</b> 小標籤：滑鼠移過去可以看原文，點一下會跳到「原文關鍵段落」頁。</p>
+</div>
+</section>
+
+<!-- 3 Core Idea -->
+<section class="slide" data-sec="core">
+<div class="tape b tr"></div>
+<div class="pad">
+<span class="part">1／5 Core Idea</span>
+<h2><span class="star">✦</span> 檢索只靠 dense 向量</h2><div class="hand"></div>
+<p class="statement">簡單的 <span class="u">dual-encoder</span>，加上少量<span class="u">「問題—段落」配對</span>來微調，檢索就能大勝 BM25。<a class="cite" data-ref="p1-c4">p.1</a></p>
+<div class="qt" data-id="p1-c4"><span class="src">p.1 · p1-c4</span>“we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework.”</div>
+<div class="oneline">BM25 比對字詞，問「bad guy」很難找到「villain」；dense 向量可以 <a class="cite" data-ref="p1-c5">p.1</a></div>
+</div>
+</section>
+
+<!-- 4 Method -->
+<section class="slide" data-sec="method">
+<div class="tape t tl"></div>
+<div class="pad">
+<span class="part">2／5 Research Method</span>
+<h2><span class="star">✦</span> 兩個編碼器，一個內積</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-dpr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<rect x="10" y="20" width="120" height="62" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="70" y="47" font-size="16" fill="#2E5C74">問題 q</text>
+<text x="70" y="69" font-size="14" fill="#41505A" font-weight="500">查詢時才編碼</text>
+<line x1="130" y1="51" x2="164" y2="51" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<rect x="168" y="20" width="176" height="62" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="256" y="47" font-size="16" fill="#2E5C74">Question Encoder</text>
+<text x="256" y="69" font-size="14" fill="#41505A" font-weight="500">BERT-base・[CLS]</text>
+<rect x="10" y="128" width="120" height="62" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="70" y="155" font-size="16" fill="#2E5C74">Wikipedia</text>
+<text x="70" y="177" font-size="14" fill="#41505A" font-weight="500">21M 個段落 p</text>
+<line x1="130" y1="159" x2="164" y2="159" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<rect x="168" y="128" width="176" height="62" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="256" y="155" font-size="16" fill="#2E5C74">Passage Encoder</text>
+<text x="256" y="177" font-size="14" fill="#41505A" font-weight="500">BERT-base・[CLS]</text>
+<line x1="344" y1="58" x2="382" y2="86" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<line x1="344" y1="152" x2="382" y2="124" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<text x="356" y="184" font-size="14" fill="#5FA8C4" text-anchor="start">先離線算好，存進 FAISS</text>
+<rect x="386" y="72" width="92" height="66" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="432" y="100" font-size="16" fill="#2E5C74">內積</text>
+<text x="432" y="122" font-size="14" fill="#41505A" font-weight="500">q · p</text>
+<line x1="478" y1="105" x2="504" y2="105" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<rect x="508" y="72" width="84" height="66" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="550" y="100" font-size="16" fill="#2E5C74">Top-k</text>
+<text x="550" y="122" font-size="14" fill="#41505A" font-weight="500">段落</text>
+<line x1="256" y1="236" x2="256" y2="196" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-dpr)"/>
+<text x="244" y="220" font-size="14" fill="#5FA8C4" text-anchor="end">訓練兩個編碼器</text>
+<rect x="10" y="238" width="582" height="82" rx="14" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
+<text x="301" y="270" font-size="16" fill="#2E5C74">In-batch negatives ＋ 1 個 BM25 hard negative</text>
+<text x="301" y="298" font-size="14" fill="#41505A" font-weight="500">同一個 batch 裡，別題的正確段落就是這一題的負樣本</text>
+</svg>
+<div class="cap">黃色 = 這篇找出的訓練配方　｜　依原文 §3 的描述自行繪製</div>
+</div>
+<div class="kw">
+<div class="k"><b>Dual-encoder</b><span>兩個獨立的 BERT-base，768 維 <a class="cite" data-ref="p3-c8">p.3</a></span></div>
+<div class="k"><b>為什麼用內積</b><span>可以拆開算，段落向量才能事先存好 <a class="cite" data-ref="p3-c7">p.3</a></span></div>
+<div class="k"><b>In-batch negatives</b><span>重複利用計算，等於訓練 B² 個配對 <a class="cite" data-ref="p3-c12">p.3</a></span></div>
+<div class="k"><b>Hard negative</b><span>BM25 分數高、但不含答案的段落 <a class="cite" data-ref="p6-c9">p.6</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 Story Line -->
+<section class="slide" data-sec="story">
+<div class="tape y tr"></div>
+<div class="pad">
+<span class="part">3／5 Story Line</span>
+<h2><span class="star">✦</span> 這篇論文的故事線</h2><div class="hand"></div>
+<div class="steps story">
+<div class="st"><span class="lbl">問題</span><p>先檢索再閱讀：<b>檢索不準，整體就大幅下降</b> <a class="cite" data-ref="p1-c6">p.1</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">缺口</span><p>ORQA 贏過 BM25，但<b>預訓練很花計算</b> <a class="cite" data-ref="p2-c1">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">方法</span><p><b>BERT＋dual-encoder</b>，專心找對的訓練方式 <a class="cite" data-ref="p2-c6">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">證據</span><p>NQ top-20：<b>78.4% vs 59.1%</b> <a class="cite" data-ref="p5-c12">p.5</a>；QA 四個資料集 SOTA <a class="cite" data-ref="p8-c6">p.8</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">結論</span><p>dense 有機會<b>取代 sparse</b>；更複雜不一定更好 <a class="cite" data-ref="p9-c6">p.9</a></p></div>
+</div>
+<div class="oneline">讀法提示：表 3 的訓練配方比較，是整篇最值得細看的地方。</div>
+</div>
+</section>
+
+<!-- 6 Takeaway -->
+<section class="slide" data-sec="takeaway">
+<div class="tape b tl"></div>
+<div class="pad">
+<span class="part">4／5 Takeaway</span>
+<h2><span class="star">✦</span> 我帶走的三件事</h2><div class="hand"></div>
+<div class="cards">
+<div class="card"><div class="sticker">1</div><h3>負樣本比架構重要</h3><p>加一個 BM25 hard negative 就明顯進步，加兩個沒有再變好。設計對比學習時，先想負樣本。<a class="cite" data-ref="p6-c9">p.6</a></p></div>
+<div class="card"><div class="sticker">2</div><h3>小資料也夠用</h3><p>站在預訓練模型上，只用 1,000 筆訓練資料就贏過 BM25。<a class="cite" data-ref="p6-c3">p.6</a></p></div>
+<div class="card"><div class="sticker">3</div><h3>Dense 不是萬能</h3><p>SQuAD 上 BM25 仍較好：題目和段落字詞重疊高 <a class="cite" data-ref="p5-c11">p.5</a>。兩種方法長處不同 <a class="cite" data-ref="p7-c1">p.7</a></p></div>
+</div>
+</div>
+</section>
+
+<!-- 7 Contribution -->
+<section class="slide" data-sec="contribution">
+<div class="tape t tr"></div>
+<div class="pad">
+<span class="part">5／5 Contribution</span>
+<h2><span class="star">✦</span> 作者做到了什麼</h2><div class="hand"></div>
+<div class="rules">
+<div class="ri"><div class="box">1</div><div><b>直接微調就夠</b>　<span>訓練設定對了，可能不需要額外預訓練 <a class="cite" data-ref="p2-c8">p.2</a></span></div></div>
+<div class="ri"><div class="box">2</div><div><b>檢索準，答案就準</b>　<span>五個資料集中有四個超過先前 SOTA <a class="cite" data-ref="p8-c6">p.8</a></span></div></div>
+<div class="ri"><div class="box">3</div><div><b>可以照抄的訓練配方</b>　<span>in-batch negatives，batch 越大越好 <a class="cite" data-ref="p6-c8">p.6</a></span></div></div>
+<div class="ri"><div class="box">4</div><div><b>開源，成為後續基礎</b>　<span>很快就和 BART、T5 等生成模型結合 <a class="cite" data-ref="p9-c4">p.9</a></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 8 原文關鍵段落 -->
+<section class="slide" data-sec="quotes">
+<div class="tape y tc"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 原文關鍵段落</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p1-c4"><span class="src">p.1 · p1-c4 · Core Idea</span>“retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework.”</div>
+<div class="qt" data-id="p2-c8"><span class="src">p.2 · p2-c8 · Contribution</span>“simply fine-tuning the question and passage encoders on existing question-passage pairs is sufficient to greatly outperform BM25.”</div>
+<div class="qt" data-id="p3-c8"><span class="src">p.3 · p3-c8 · 方法</span>“we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS] token as the output, so d = 768.”</div>
+<div class="qt" data-id="p5-c12"><span class="src">p.5 · p5-c12 · 證據</span>“With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. ... (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions).”</div>
+<div class="qt" data-id="p6-c9"><span class="src">p.6 · p6-c9 · Takeaway</span>“We find that adding a single BM25 negative passage improves the result substantially while adding two does not help further.”</div>
+</div>
+</div>
+</section>
+
+<!-- 9 討論紀錄 -->
+<section class="slide" data-sec="dialogue">
+<div class="tape b tr"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 討論紀錄 <span class="chip p">直接輔助模式</span></h2><div class="hand"></div>
+<div class="chat">
+<div class="msg me"><span class="who">我</span>（在「累積更多論文」的選項中選了）BERT＋DPR</div>
+<div class="msg act"><span class="who">retrieve.py</span>"hard negative BM25 passage does not contain the answer" → p6-c9、p12-c4、p3-c9</div>
+<div class="msg ai"><span class="who">AI・直接輔助</span>Takeaway：加一個 BM25 hard negative 就明顯進步，加兩個沒有再變好 <a class="cite" data-ref="p6-c9">p.6</a></div>
+<div class="msg ai"><span class="who">AI・註記</span>⚠️ 「995 題 vs 23.7 題／秒」單位不同，BM25 是每個 CPU thread <a class="cite" data-ref="p7-c6">p.7</a>；DPR 建索引還要 8.5 小時 <a class="cite" data-ref="p7-c9">p.7</a></div>
+<div class="msg ai"><span class="who">AI・跨論文連結</span>🔗 兩個編碼器都是 BERT-base <a class="cite" data-ref="p3-c8">p.3</a>，所以設定 builds_on → BERT；RAG 也補上 builds_on → DPR</div>
+</div>
+</div>
+</section>
+
+<!-- 10 知識關聯 -->
+<section class="slide" data-sec="links">
+<div class="tape t tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 知識關聯</h2><div class="hand"></div>
+<div class="twocol">
+<div class="panel"><span class="pt">相關論文</span><h3>在圖譜裡的位置</h3>
+<ul>
+<li>建立在其上（builds_on）：<a class="plink" href="../bert-2018/">BERT 2018</a><br>兩個編碼器都是 BERT-base <a class="cite" data-ref="p3-c8">p.3</a></li>
+<li>後續（建立在本篇之上）：<a class="plink" href="../rag-2020/">RAG 2020</a></li>
+<li>對照的前作（尚未收錄）：<span class="plink off">ORQA</span> <span class="plink off">REALM</span></li>
+</ul>
+</div>
+<div class="panel p2"><span class="pt">概念節點</span><h3>這篇長出的概念</h3>
+<div class="chips"><span class="chip">Dense Retrieval</span><span class="chip">In-batch Negatives</span><span class="chip">Open-domain QA</span></div>
+<p class="small">Obsidian 筆記：<span class="path">vault/papers/dpr-2020.md</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 結尾 -->
+<section class="slide" data-sec="end">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<h1>找得準，<br>才<span class="u">答得對</span>。</h1>
+<p class="sub">好的負樣本，勝過複雜的模型；<br>下一篇看 RAG 怎麼接上生成器。</p>
+<div class="chips"><a class="plink" href="../bert-2018/">← 上一篇：BERT 2018</a><a class="plink" href="../rag-2020/">下一篇：RAG 2020 →</a><a class="plink" href="../../">回論文庫</a></div>
+</div>
+<div class="speech">我用向量，<br>也用 BM25！</div>
+<div class="buddy">🦉</div>
+</section>
+
+</div></div>
+<script type="application/json" id="sources">{
+"p1-c4": {"page": 1, "text": "we show that retrieval can be practically implemented using dense representations alone, where embeddings are learned from a small number of questions and passages by a simple dual-encoder framework."},
+"p1-c5": {"page": 1, "text": "A term-based system would have difficulty retrieving such a context, while a dense retrieval system would be able to better match “bad guy” with “villain” and fetch the correct context."},
+"p3-c8": {"page": 3, "text": "in this work we use two independent BERT (Devlin et al., 2019) networks (base, uncased) and take the representation at the [CLS] token as the output, so d = 768."},
+"p3-c7": {"page": 3, "text": "the similarity function needs to be decomposable so that the representations of the collection of passages can be pre-computed."},
+"p3-c12": {"page": 3, "text": "In this way, we reuse computation and effectively train on B2 (qi, pj) question/passage pairs in each batch."},
+"p6-c9": {"page": 6, "text": "We find that adding a single BM25 negative passage improves the result substantially while adding two does not help further."},
+"p1-c6": {"page": 1, "text": "a huge performance degradation is often observed in practice ... indicating the needs of improving retrieval."},
+"p2-c1": {"page": 2, "text": "First, ICT pretraining is computationally intensive ... Second, because the context encoder is not fine-tuned using pairs of questions and answers, the corresponding representations could be suboptimal."},
+"p2-c6": {"page": 2, "text": "can we train a better dense embedding model using only pairs of questions and passages (or answers), without additional pretraining? By leveraging the now standard BERT pretrained model (Devlin et al., 2019) and a dual-encoder architecture"},
+"p5-c12": {"page": 5, "text": "With the exception of SQuAD, DPR performs consistently better than BM25 on all datasets. The gap is especially large when k is small (e.g., 78.4% vs. 59.1% for top-20 accuracy on Natural Questions)."},
+"p8-c6": {"page": 8, "text": "our DPR-based models outperform the previous state-of-the-art results on four out of the five datasets, with 1% to 12% absolute differences in exact match accuracy."},
+"p9-c6": {"page": 9, "text": "dense retrieval can outperform and potentially replace the traditional sparse retrieval component in open-domain question answering. ... more complex model frameworks or similarity functions do not necessarily provide additional values."},
+"p6-c3": {"page": 6, "text": "a dense passage retriever trained using only 1,000 examples already outperforms BM25."},
+"p5-c11": {"page": 5, "text": "the annotators wrote questions after seeing the passage. As a result, there is a high lexical overlap between passages and questions, which gives BM25 a clear advantage."},
+"p7-c1": {"page": 7, "text": "Term-matching methods like BM25 are sensitive to highly selective keywords and phrases, while DPR captures lexical variations or semantic relationships better."},
+"p2-c8": {"page": 2, "text": "First, we demonstrate that with the proper training setup, simply fine-tuning the question and passage encoders on existing question-passage pairs is sufficient to greatly outperform BM25. Our empirical results also suggest that additional pretraining may not be needed."},
+"p6-c8": {"page": 6, "text": "in-batch negative training is an easy and memory-efficient way to reuse the negative examples already in the batch rather than creating new ones. ... accuracy consistently improves as the batch size grows."},
+"p9-c4": {"page": 9, "text": "have also shown that DPR can be combined with generation models such as BART (Lewis et al., 2020a) and T5 (Raffel et al., 2019), achieving good performance on open-domain QA and other knowledge-intensive tasks."},
+"p7-c6": {"page": 7, "text": "processing 995.0 questions per second, returning top 100 passages per question. In contrast, BM25/Lucene (implemented in Java, using file index) processes 23.7 questions per second per CPU thread."},
+"p7-c9": {"page": 7, "text": "building the FAISS index on 21-million vectors on a single server takes 8.5 hours. In comparison, building an inverted index using Lucene is much cheaper and takes only about 30 minutes in total."}
+}</script>
+<script src="../../assets/deck.js"></script>
+</body></html>

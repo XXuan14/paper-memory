@@ -97,7 +97,7 @@ description: Paper Memory 網站的手帳風視覺規格：色票、字型、dec
 
 ## 5. SVG 圖的畫法
 
-現有三篇論文的 method 圖都照這套畫，新的圖也一樣：
+現有論文的 method 圖都照這套畫，新的圖也一樣：
 
 ```html
 <svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">

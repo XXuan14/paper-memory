@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERT｜Paper Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+</head><body>
+<a class="home" href="../../">← 論文庫</a>
+<div class="stage" id="stage"><div class="deck">
+
+<!-- 1 封面 -->
+<section class="slide active" data-sec="cover">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<span class="badge">論文導讀・直接輔助模式</span>
+<h1><span class="u">BERT</span></h1>
+<p class="sub">Pre-training of Deep Bidirectional Transformers<br>for Language Understanding</p>
+<p class="meta">Devlin, Chang, Lee, Toutanova・NAACL 2019・arXiv 1810.04805</p>
+<div class="chips"><span class="chip">pre-training</span><span class="chip">language-model</span><span class="chip">nlp</span><span class="chip p">2018</span></div>
+</div>
+<div class="speech">遮住幾個字，<br>猜猜看是什麼？</div>
+<div class="buddy">🦉</div>
+</section>
+
+<!-- 2 路線圖 -->
+<section class="slide" data-sec="roadmap">
+<div class="tape y tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 導讀路線圖</h2><div class="hand"></div>
+<div class="jmap">
+<div class="station"><div class="dot">1</div><div class="lbl">Core Idea</div><div class="sb">每一層都<br>看左右文</div></div>
+<div class="station"><div class="dot">2</div><div class="lbl">Method</div><div class="sb">兩個預訓練任務<br>＋微調</div></div>
+<div class="station"><div class="dot">3</div><div class="lbl">Story Line</div><div class="sb">問題 → 缺口 →<br>方法 → 證據 → 結論</div></div>
+<div class="station"><div class="dot">4</div><div class="lbl">Takeaway</div><div class="sb">我可以<br>帶走什麼</div></div>
+<div class="station"><div class="dot">5</div><div class="lbl">Contribution</div><div class="sb">作者實際<br>做到了什麼</div></div>
+</div>
+<div class="note-dash pink"><div class="t">一句話</div><p>用「克漏字」預訓練雙向 Transformer encoder，再加一層輸出微調，就刷新 11 項 NLP 任務。<a class="cite" data-ref="p1-c3">p.1</a></p></div>
+<p class="small">💡 看到黃色的 <b class="nv">📄 p.X</b> 小標籤：滑鼠移過去可以看原文，點一下會跳到「原文關鍵段落」頁。</p>
+</div>
+</section>
+
+<!-- 3 Core Idea -->
+<section class="slide" data-sec="core">
+<div class="tape b tr"></div>
+<div class="pad">
+<span class="part">1／5 Core Idea</span>
+<h2><span class="star">✦</span> 深層雙向的預訓練</h2><div class="hand"></div>
+<p class="statement">先在無標註文字上預訓練<span class="u">每一層都同時看左右文</span>的 Transformer，之後<span class="u">只加一層輸出層</span>微調，就能做很多任務。<a class="cite" data-ref="p1-c3">p.1</a></p>
+<div class="qt" data-id="p1-c3"><span class="src">p.1 · p1-c3</span>“BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.”</div>
+<div class="oneline">雙向模型會間接「看到自己」，傳統目標訓練不了 <a class="cite" data-ref="p4-c7">p.4</a>；所以把字遮起來再猜 <a class="cite" data-ref="p4-c2">p.4</a></div>
+</div>
+</section>
+
+<!-- 4 Method -->
+<section class="slide" data-sec="method">
+<div class="tape t tl"></div>
+<div class="pad">
+<span class="part">2／5 Research Method</span>
+<h2><span class="star">✦</span> 預訓練一次，微調很多次</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-bert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<text x="10" y="26" font-size="16" fill="#5FA8C4" text-anchor="start">① 預訓練（無標註文字）</text>
+<rect x="10" y="44" width="142" height="68" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="81" y="73" font-size="16" fill="#2E5C74">句子 A＋B</text>
+<text x="81" y="97" font-size="14" fill="#41505A" font-weight="500">隨機遮 15% 的字</text>
+<line x1="152" y1="78" x2="186" y2="78" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<rect x="190" y="44" width="200" height="68" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="290" y="73" font-size="16" fill="#2E5C74">Transformer Encoder</text>
+<text x="290" y="97" font-size="14" fill="#41505A" font-weight="500">每一層都看左右文</text>
+<line x1="390" y1="66" x2="430" y2="44" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<line x1="390" y1="90" x2="430" y2="112" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<rect x="434" y="10" width="156" height="60" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
+<text x="512" y="36" font-size="16" fill="#2E5C74">Masked LM</text>
+<text x="512" y="58" font-size="14" fill="#41505A" font-weight="500">猜回被遮的字</text>
+<rect x="434" y="86" width="156" height="60" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
+<text x="512" y="112" font-size="16" fill="#2E5C74">Next Sentence</text>
+<text x="512" y="134" font-size="14" fill="#41505A" font-weight="500">B 是 A 的下一句？</text>
+<line x1="290" y1="112" x2="290" y2="212" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<text x="302" y="172" font-size="14" fill="#5FA8C4" text-anchor="start">沿用預訓練好的參數</text>
+<text x="10" y="198" font-size="16" fill="#5FA8C4" text-anchor="start">② 微調（有標註資料）</text>
+<rect x="10" y="216" width="142" height="68" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="81" y="245" font-size="16" fill="#2E5C74">任務資料</text>
+<text x="81" y="269" font-size="14" fill="#41505A" font-weight="500">[CLS] … [SEP] …</text>
+<line x1="152" y1="250" x2="186" y2="250" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<rect x="190" y="216" width="200" height="68" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="290" y="245" font-size="16" fill="#2E5C74">同一個 BERT</text>
+<text x="290" y="269" font-size="14" fill="#41505A" font-weight="500">所有參數一起微調</text>
+<line x1="390" y1="250" x2="430" y2="250" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-bert)"/>
+<rect x="434" y="216" width="156" height="68" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="512" y="245" font-size="16" fill="#2E5C74">＋輸出層</text>
+<text x="512" y="269" font-size="14" fill="#41505A" font-weight="500">分類・問答・NER</text>
+<text x="300" y="320" font-size="14" fill="#41505A" font-weight="700">預訓練與微調用同一個架構，只換輸出層</text>
+</svg>
+<div class="cap">黃色 = 這篇的兩個預訓練任務　｜　依原文 Figure 1 簡化重繪</div>
+</div>
+<div class="kw">
+<div class="k"><b>架構</b><span>雙向 Transformer encoder，實作幾乎和原版一樣 <a class="cite" data-ref="p3-c8">p.3</a></span></div>
+<div class="k"><b>Masked LM</b><span>選 15% 的字 <a class="cite" data-ref="p4-c2">p.4</a>；80% 換 [MASK]、10% 隨機字、10% 不變 <a class="cite" data-ref="p4-c4">p.4</a></span></div>
+<div class="k"><b>Next Sentence</b><span>真的下一句和隨機句各 50% <a class="cite" data-ref="p4-c8">p.4</a></span></div>
+<div class="k"><b>微調</b><span>所有參數一起調 <a class="cite" data-ref="p3-c13">p.3</a>，分類只多一層權重 <a class="cite" data-ref="p5-c11">p.5</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 5 Story Line -->
+<section class="slide" data-sec="story">
+<div class="tape y tr"></div>
+<div class="pad">
+<span class="part">3／5 Story Line</span>
+<h2><span class="star">✦</span> 這篇論文的故事線</h2><div class="hand"></div>
+<div class="steps story">
+<div class="st"><span class="lbl">問題</span><p>預訓練很有用，分成 <b>feature-based</b> 和 <b>fine-tuning</b> 兩派 <a class="cite" data-ref="p1-c4">p.1</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">缺口</span><p>語言模型是<b>單向</b>的 <a class="cite" data-ref="p1-c6">p.1</a>；ELMo 只是淺層串接 <a class="cite" data-ref="p2-c3">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">方法</span><p>用 <b>masked LM</b> 融合左右文，再加 NSP <a class="cite" data-ref="p2-c1">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">證據</span><p><b>11 項任務 SOTA</b> <a class="cite" data-ref="p1-c5">p.1</a>；單向版全部輸給 MLM <a class="cite" data-ref="p8-c10">p.8</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">結論</span><p>預訓練的好處，推廣到<b>深層雙向</b>架構 <a class="cite" data-ref="p9-c12">p.9</a></p></div>
+</div>
+<div class="oneline">讀法提示：先看表 5 的消融實驗，最能看出「雙向」有多重要。</div>
+</div>
+</section>
+
+<!-- 6 Takeaway -->
+<section class="slide" data-sec="takeaway">
+<div class="tape b tl"></div>
+<div class="pad">
+<span class="part">4／5 Takeaway</span>
+<h2><span class="star">✦</span> 我帶走的三件事</h2><div class="hand"></div>
+<div class="cards">
+<div class="card"><div class="sticker">1</div><h3>換目標，解開限制</h3><p>雙向模型卡在「會看到自己」<a class="cite" data-ref="p4-c7">p.4</a>，遮字之後就能訓練 <a class="cite" data-ref="p4-c2">p.4</a>。遇到瓶頸，先想目標函數能不能改。</p></div>
+<div class="card"><div class="sticker">2</div><h3>預訓練貴，微調便宜</h3><p>從同一個預訓練模型出發，論文所有結果在一張 Cloud TPU 上最多 1 小時就能重現。<a class="cite" data-ref="p5-c6">p.5</a></p></div>
+<div class="card"><div class="sticker">3</div><h3>微調不是唯一用法</h3><p>也可以先算好表示存起來，省很多計算 <a class="cite" data-ref="p9-c8">p.9</a>；在 NER 上只比整個微調低 0.3 F1 <a class="cite" data-ref="p9-c9">p.9</a></p></div>
+</div>
+</div>
+</section>
+
+<!-- 7 Contribution -->
+<section class="slide" data-sec="contribution">
+<div class="tape t tr"></div>
+<div class="pad">
+<span class="part">5／5 Contribution</span>
+<h2><span class="star">✦</span> 作者做到了什麼</h2><div class="hand"></div>
+<div class="rules">
+<div class="ri"><div class="box">1</div><div><b>深層雙向的表示</b>　<span>用 masked LM 證明雙向預訓練很重要 <a class="cite" data-ref="p2-c3">p.2</a></span></div></div>
+<div class="ri"><div class="box">2</div><div><b>一個模型，很多任務</b>　<span>減少為各任務設計專用架構的需要 <a class="cite" data-ref="p2-c4">p.2</a></span></div></div>
+<div class="ri"><div class="box">3</div><div><b>11 項 SOTA ＋ 開源</b>　<span>公開程式碼和預訓練模型 <a class="cite" data-ref="p2-c5">p.2</a></span></div></div>
+<div class="ri"><div class="box">4</div><div><b>越大越好</b>　<span>只有 3,600 筆標註的 MRPC 也跟著進步 <a class="cite" data-ref="p8-c9">p.8</a></span></div></div>
+</div>
+</div>
+</section>
+
+<!-- 8 原文關鍵段落 -->
+<section class="slide" data-sec="quotes">
+<div class="tape y tc"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 原文關鍵段落</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p1-c3"><span class="src">p.1 · p1-c3 · Core Idea</span>“BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers.”</div>
+<div class="qt" data-id="p1-c6"><span class="src">p.1 · p1-c6 · 缺口</span>“The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training.”</div>
+<div class="qt" data-id="p4-c2"><span class="src">p.4 · p4-c2 · 方法</span>“we simply mask some percentage of the input tokens at random, and then predict those masked tokens. ... we mask 15% of all WordPiece tokens in each sequence at random.”</div>
+<div class="qt" data-id="p1-c5"><span class="src">p.1 · p1-c5 · 證據</span>“It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5%”</div>
+<div class="qt" data-id="p8-c10"><span class="src">p.8 · p8-c10 · 消融實驗</span>“The LTR model performs worse than the MLM model on all tasks, with large drops on MRPC and SQuAD.”</div>
+</div>
+</div>
+</section>
+
+<!-- 9 討論紀錄 -->
+<section class="slide" data-sec="dialogue">
+<div class="tape b tr"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 討論紀錄 <span class="chip p">直接輔助模式</span></h2><div class="hand"></div>
+<div class="chat">
+<div class="msg me"><span class="who">我</span>（在「累積更多論文」的選項中選了）BERT＋DPR</div>
+<div class="msg act"><span class="who">retrieve.py</span>"masked LM mask percentage of input tokens predict" → p4-c2、p1-c8、p12-c23</div>
+<div class="msg ai"><span class="who">AI・直接輔助</span>Core Idea：遮字再猜，就能訓練每一層都看左右文的 Transformer <a class="cite" data-ref="p4-c2">p.4</a></div>
+<div class="msg ai"><span class="who">AI・註記</span>⚠️ GLUE 80.5% 是官方排行榜分數 <a class="cite" data-ref="p1-c5">p.1</a>；表 1 的 Average 排除了 WNLI，兩者不能直接比 <a class="cite" data-ref="p6-c2">p.6</a></div>
+<div class="msg ai"><span class="who">AI・跨論文連結</span>🔗 架構直接採用 Vaswani et al.（2017）的 encoder <a class="cite" data-ref="p3-c8">p.3</a>，所以設定 builds_on → Transformer</div>
+</div>
+</div>
+</section>
+
+<!-- 10 知識關聯 -->
+<section class="slide" data-sec="links">
+<div class="tape t tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 知識關聯</h2><div class="hand"></div>
+<div class="twocol">
+<div class="panel"><span class="pt">相關論文</span><h3>在圖譜裡的位置</h3>
+<ul>
+<li>建立在其上（builds_on）：<a class="plink" href="../transformer-2017/">Transformer 2017</a><br>只用 encoder，並讓 self-attention 看左右文 <a class="cite" data-ref="p3-c12">p.3</a></li>
+<li>後續（建立在本篇之上）：<a class="plink" href="../dpr-2020/">DPR 2020</a></li>
+<li>對照的前作（尚未收錄）：<span class="plink off">ELMo</span> <span class="plink off">OpenAI GPT</span></li>
+</ul>
+</div>
+<div class="panel p2"><span class="pt">概念節點</span><h3>這篇長出的概念</h3>
+<div class="chips"><span class="chip">Masked Language Model</span><span class="chip">Pre-training and Fine-tuning</span><span class="chip">Self-Attention</span></div>
+<p class="small">Obsidian 筆記：<span class="path">vault/papers/bert-2018.md</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 結尾 -->
+<section class="slide" data-sec="end">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<h1>遮住一點，<br>學到<span class="u">更多</span>。</h1>
+<p class="sub">預訓練一次，微調到很多任務；<br>下一篇看 BERT 怎麼變成檢索器。</p>
+<div class="chips"><a class="plink" href="../transformer-2017/">← 上一篇：Transformer 2017</a><a class="plink" href="../dpr-2020/">下一篇：DPR 2020 →</a><a class="plink" href="../../">回論文庫</a></div>
+</div>
+<div class="speech">左右文都看，<br>才猜得準！</div>
+<div class="buddy">🦉</div>
+</section>
+
+</div></div>
+<script type="application/json" id="sources">{
+"p1-c3": {"page": 1, "text": "BERT is designed to pre-train deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be fine-tuned with just one additional output layer to create state-of-the-art models for a wide range of tasks"},
+"p4-c7": {"page": 4, "text": "bidirectional conditioning would allow each word to indirectly “see itself”, and the model could trivially predict the target word"},
+"p4-c2": {"page": 4, "text": "In order to train a deep bidirectional representation, we simply mask some percentage of the input tokens at random, and then predict those masked tokens. ... In all of our experiments, we mask 15% of all WordPiece tokens in each sequence at random."},
+"p3-c8": {"page": 3, "text": "BERT’s model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017)"},
+"p4-c4": {"page": 4, "text": "we replace the i-th token with (1) the [MASK] token 80% of the time (2) a random token 10% of the time (3) the unchanged i-th token 10% of the time."},
+"p4-c8": {"page": 4, "text": "50% of the time B is the actual next sentence that follows A (labeled as IsNext), and 50% of the time it is a random sentence from the corpus (labeled as NotNext)."},
+"p3-c13": {"page": 3, "text": "the BERT model is first initialized with the pre-trained parameters, and all of the parameters are fine-tuned using labeled data from the downstream tasks."},
+"p5-c11": {"page": 5, "text": "The only new parameters introduced during fine-tuning are classification layer weights"},
+"p1-c4": {"page": 1, "text": "There are two existing strategies for applying pre-trained language representations to downstream tasks: feature-based and fine-tuning."},
+"p1-c6": {"page": 1, "text": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training."},
+"p2-c3": {"page": 2, "text": "BERT uses masked language models to enable pre-trained deep bidirectional representations. This is also in contrast to Peters et al. (2018a), which uses a shallow concatenation"},
+"p2-c1": {"page": 2, "text": "Unlike left-to-right language model pre-training, the MLM objective enables the representation to fuse the left and the right context"},
+"p1-c5": {"page": 1, "text": "It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement)"},
+"p8-c10": {"page": 8, "text": "The LTR model performs worse than the MLM model on all tasks, with large drops on MRPC and SQuAD."},
+"p9-c12": {"page": 9, "text": "Our major contribution is further generalizing these findings to deep bidirectional architectures, allowing the same pre-trained model to successfully tackle a broad set of NLP tasks."},
+"p5-c6": {"page": 5, "text": "All of the results in the paper can be replicated in at most 1 hour on a single Cloud TPU, or a few hours on a GPU, starting from the exact same pre-trained model."},
+"p9-c8": {"page": 9, "text": "there are major computational benefits to pre-compute an expensive representation of the training data once and then run many experiments with cheaper models"},
+"p9-c9": {"page": 9, "text": "which is only 0.3 F1 behind fine-tuning the entire model."},
+"p2-c4": {"page": 2, "text": "BERT is the first fine-tuning based representation model that achieves state-of-the-art performance on a large suite of sentence-level and token-level tasks"},
+"p2-c5": {"page": 2, "text": "BERT advances the state of the art for eleven NLP tasks. The code and pre-trained models are available"},
+"p8-c9": {"page": 8, "text": "larger models lead to a strict accuracy improvement across all four datasets, even for MRPC which only has 3,600 labeled training examples"},
+"p6-c2": {"page": 6, "text": "The “Average” column is slightly different than the official GLUE score, since we exclude the problematic WNLI set."},
+"p3-c12": {"page": 3, "text": "the BERT Transformer uses bidirectional self-attention, while the GPT Transformer uses constrained self-attention"}
+}</script>
+<script src="../../assets/deck.js"></script>
+</body></html>
