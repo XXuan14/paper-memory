@@ -3,7 +3,7 @@
 > 論文導讀 × 個人知識圖譜：用 Claude Code 原生 harness（CLAUDE.md＋Skills＋幾支 Python 小工具）打造的論文學習 workflow。
 
 **🌐 Demo 網站：<https://imjimmylol.github.io/paper-memory/>**
-（首頁卡片牆 → 每篇論文是一份手帳風翻頁簡報；最下方是 Ask Me，目前 coming soon）
+（首頁卡片牆 → 每篇論文是一份手帳風翻頁簡報；最下方是 Ask Me，網頁版 coming soon，現在可以先用 [MCP](#7-用-claudegemini-問我的筆記mcp) 問）
 
 ---
 
@@ -15,7 +15,7 @@
 |---|---|---|
 | **Feature 1 陌生論文導讀** | 丟一篇 PDF，AI 協助釐清 core idea／research method／story line／takeaway／contribution。有兩種模式：**學習**（一步一步引導）和**直接輔助**（AI 直接整理）。每句都附原文出處，類似 NotebookLM | `vault/papers/<slug>.md` |
 | **Feature 2 個人知識庫** | memory 直接就是 Obsidian 筆記，論文 ↔ 概念 ↔ 論文 雙向連結 | `vault/` |
-| **Feature 3 跨論文脈絡（Ask Me）** | 依 `builds_on`／`concepts` 建立圖譜，可以問某個議題的發展史和引用關聯（**本次 demo 先留空**） | `docs/data/papers.json` |
+| **Feature 3 跨論文脈絡（Ask Me）** | 依 `builds_on`／`concepts` 建立圖譜，可以問某個議題的發展史和引用關聯（**MCP server 已可用，網頁版還沒做**） | `tools/mcp_server.py`、`docs/data/papers.json` |
 
 ```mermaid
 flowchart LR
@@ -32,8 +32,8 @@ flowchart LR
     MEM --> F2["Feature 2｜Obsidian vault<br/>[[論文]] ↔ [[概念]]"]
     MEM --> WEB["導讀翻頁簡報<br/>（skill: paper-page）<br/>GitHub Pages"]
     F1 -->|check 通過| ARC["papers/&lt;slug&gt;/paper.pdf<br/>自動歸檔"]
-    F2 -.-> F3["Feature 3｜Ask Me<br/>跨論文知識脈絡<br/>(coming soon)"]
-    F3 -.-> WEB
+    F2 --> F3["Feature 3｜Ask Me<br/>MCP server → Claude／Gemini"]
+    F3 -.->|網頁版 coming soon| WEB
 ```
 
 ## 2. NotebookLM 式引用：每一句都能回到原文
@@ -96,6 +96,7 @@ flowchart TB
 ```
 ├── CLAUDE.md                  ★ 規格書（Claude Code 自動讀取）
 ├── AGENTS.md                  Codex 相容入口 → 指向 CLAUDE.md
+├── .mcp.json                  Claude Code 的 MCP 設定
 ├── inbox/                     📥 放論文的入口（PDF 不進 repo）
 ├── .claude/skills/
 │   ├── paper-inbox/SKILL.md   處理 inbox：逐篇導讀 → 完成後歸檔
@@ -108,6 +109,7 @@ flowchart TB
 │   ├── retrieve.py            BM25 檢索（純 Python）
 │   ├── sources.py             自動填簡報的引用原文
 │   ├── build_index.py         產生首頁＋papers.json
+│   ├── mcp_server.py          MCP server：讓 Claude／Gemini 查筆記（只讀）
 │   └── check.py               規格驗證
 ├── vault/                     ← 用 Obsidian 開這個資料夾
 │   ├── papers/                每篇論文一份 memory
@@ -124,7 +126,7 @@ flowchart TB
 ## 6. 怎麼用
 
 ```bash
-pip install -r requirements.txt            # pymupdf, pyyaml
+pip install -r requirements.txt            # pymupdf, pyyaml, mcp
 
 # 1. 把 PDF 丟進 inbox/（檔名隨意）
 cp ~/Downloads/2005.11401v4.pdf inbox/
@@ -142,27 +144,90 @@ python -m http.server -d docs 8000         # 打開 http://localhost:8000
 
 用 Obsidian「Open folder as vault」選 `vault/`，就能看到論文和概念的 graph view。
 
-## 7. 技術棧
+## 7. 用 Claude／Gemini 問我的筆記（MCP）
+
+`tools/mcp_server.py` 把記憶庫包成 [MCP](https://modelcontextprotocol.io) 工具，Claude 和 Gemini 讀的是同一份 `vault/`。改了筆記不用重啟，下次提問就會讀到新內容。
+
+| 工具 | 做什麼 |
+|---|---|
+| `list_papers` | 列出所有論文、概念和 `builds_on` |
+| `read_paper` | 讀整份筆記，或只讀某一節 |
+| `search_passages` | 用 BM25 搜尋原文（英文關鍵字），可以跨論文 |
+| `get_passage` | 用段落 id（`p3-c2`）讀原文，可以連同前後文 |
+| `get_concept` | 讀概念的定義，以及它出現在哪些論文 |
+| `trace_lineage` | 沿 `builds_on` 往前、往後追，排成時間軸 |
+
+先安裝套件：`pip install -r requirements.txt`（需要 Python 3.11 以上）。
+
+- **Claude Code**：repo 裡已經有 `.mcp.json`。在這個資料夾開 `claude`，第一次會問要不要啟用 `paper-memory`，同意即可；輸入 `/mcp` 可以看連線狀態。
+- **Gemini（Antigravity）**：把下面的設定加進 `~/.gemini/config/mcp_config.json`。
+- **Gemini CLI**：把同一段設定加進 `~/.gemini/settings.json`。
+
+```json
+{
+  "mcpServers": {
+    "paper-memory": {
+      "command": "/絕對路徑/python",
+      "args": ["/絕對路徑/paper-memory/tools/mcp_server.py"]
+    }
+  }
+}
+```
+
+`command` 填 `which python` 顯示的路徑。接好之後就可以問，例如：「Retrieval 是怎麼走進生成模型的？用我的論文筆記回答，附出處。」
+
+> server 只讀不寫，也不開網路埠。不過 AI 查到的筆記和原文段落會成為對話內容，送到你使用的 Claude 或 Gemini。
+> 論文原文（`papers/`）不進 repo，所以剛 clone 下來時 `search_passages` 和 `get_passage` 查不到東西；其他工具可以正常使用。
+
+## 8. 技術棧
 
 | 層 | 技術 |
 |---|---|
 | Harness | Claude Code（Codex 透過 `AGENTS.md` 相容） |
 | 規格／流程 | `CLAUDE.md`、4 個 Skills（`paper-inbox`、`paper-reading`、`paper-page`、`paper-memory2-web`） |
 | 工具 | Python：PyMuPDF（切段）、純 Python BM25（檢索）、PyYAML |
+| AI 連線 | MCP（官方 Python SDK，本機 stdio） |
 | 知識庫 | Obsidian（Markdown、wikilink、block id） |
 | 網站 | GitHub Pages、原生 HTML／CSS／JS（無框架、無建置步驟） |
 
-## 8. Demo 內容與 Roadmap
+## 9. Demo 內容與 Roadmap
 
-- ✅ 2 篇論文，都用**直接輔助模式**產生：
+### ✅ 已完成
+
+- 3 篇論文，都用**直接輔助模式**產生：
   - [Transformer（2017）](https://imjimmylol.github.io/paper-memory/papers/transformer-2017/)
   - [RAG（2020）](https://imjimmylol.github.io/paper-memory/papers/rag-2020/)
+  - [The Daughter Penalty（2025）](https://imjimmylol.github.io/paper-memory/papers/daughter-penalty-2025/)
 
   RAG 透過參考文獻 [58] 連到 Transformer（`builds_on`）。
-- ✅ 7 個概念節點、首頁卡片牆、專案說明簡報。
-- 🔜 用學習模式實際讀一篇，記錄真實對話。
-- 🔜 Ask Me：純靜態的圖譜加時間軸問答。
-- 🔜 累積更多論文。
+- 11 個概念節點、首頁卡片牆、專案說明簡報。
+- MCP server：6 個唯讀工具，Claude 和 Gemini 可以共用同一份筆記（§7）。
+
+### 🔜 還沒做完
+
+| 項目 | 現況 | 還缺什麼 |
+|---|---|---|
+| **學習模式實測** | 流程寫好了，但 3 篇都是 assist | 實際用 learn 讀一篇，記錄真實對話 |
+| **Ask Me 網頁版** | 只有資料（`papers.json`）和停用的輸入框 | 圖譜、時間軸問答 |
+| **網頁 AI 聊天機器人** | 未開始 | 見下方 |
+| **Obsidian graph 嵌進網頁** | 未開始 | 把論文 ↔ 概念的圖放上網站 |
+| **累積更多論文** | 只有 1 條 `builds_on` 邊 | 同主題的論文要夠多，Ask Me 才有脈絡可講 |
+
+### 💡 下一步：網頁 AI 聊天機器人
+
+在首頁的 Ask Me 直接對話，回答附 📄 原文出處。做之前要先決定兩件事：
+
+- **後端**：GitHub Pages 是純靜態網站，API key 不能放在前端，所以需要另外架一個後端代理。
+- **資料範圍**：只能使用公開的 memory 和短引文，不能用 `papers/` 裡的全文。
+
+```mermaid
+flowchart LR
+    V["vault/<br/>memory＋概念"] --> MCP["✅ MCP server"]
+    CH["papers/&lt;slug&gt;/chunks.jsonl<br/>（只在本機）"] --> MCP
+    MCP <--> C["Claude"]
+    MCP <--> G["Gemini"]
+    V -.-> BOT["🔜 網頁 AI 聊天機器人<br/>（需要後端）"]
+```
 
 ---
 

@@ -15,7 +15,7 @@
 <span class="badge">期末專案・說明</span>
 <h1>論文導讀 ×<br><span class="u">個人知識圖譜</span></h1>
 <p class="sub">用 Claude Code 原生 harness 打造的論文學習 workflow</p>
-<p class="meta">CLAUDE.md 規格 ＋ 4 個 Skills ＋ 6 支 Python 小工具 ＋ Obsidian ＋ GitHub Pages</p>
+<p class="meta">CLAUDE.md 規格 ＋ 4 個 Skills ＋ 7 支 Python 小工具 ＋ Obsidian ＋ GitHub Pages</p>
 <div class="chips"><span class="chip">Claude Code</span><span class="chip">RAG 式引用</span><span class="chip">Obsidian</span><span class="chip p">學生專案</span></div>
 </div>
 <div class="speech">丟一篇 PDF 給我，<br>剩下的我陪你讀！</div>
@@ -79,13 +79,13 @@
 <text x="962" y="70" font-size="16" fill="#2E5C74">Feature 3｜Ask Me</text>
 <text x="962" y="98" font-size="14.5" fill="#41505A" font-weight="700">跨論文知識脈絡</text>
 <text x="962" y="122" font-size="14" fill="#41505A" font-weight="700">發展史・引用關聯</text>
-<text x="962" y="144" font-size="14" fill="#E79AAA">coming soon</text>
+<text x="962" y="144" font-size="14" fill="#5FA8C4">MCP 已可用</text>
 <path d="M962 156 L962 238 L846 238" fill="none" stroke="#E79AAA" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#ah-ov)"/>
 <text x="905" y="230" font-size="14" fill="#E79AAA">放在首頁最下方</text>
 <rect x="8" y="314" width="1044" height="50" rx="14" fill="#D6EEF6" stroke="#2E5C74" stroke-width="3"/>
 <text x="530" y="345" font-size="16" fill="#2E5C74">Harness：Claude Code（或 Codex）＋ CLAUDE.md 規格 ＋ Skills 流程 ＋ tools/*.py ＋ check.py 驗證</text>
 </svg>
-<div class="cap">實線 = 已完成的 demo　｜　虛線 = 之後要做的 Feature 3</div>
+<div class="cap">實線 = 已完成的 demo　｜　虛線 = 進行中的 Feature 3：MCP 已可用，網頁問答之後做</div>
 </div>
 </div>
 </section>
@@ -232,13 +232,14 @@
 <text x="520" y="322">Dense Retrieval</text><text x="372" y="282">Hallucination</text>
 </g>
 </svg>
-<div class="cap">黃色 = 論文，藍色 = 概念；Encoder-Decoder 是兩篇論文共用的概念節點</div>
+<div class="cap">黃色 = 論文，藍色 = 概念；Encoder-Decoder 由兩篇共用（第三篇未畫出）</div>
 </div>
 <div class="codebox">vault/   <span class="c">← 用 Obsidian 開這個資料夾</span>
 ├─ papers/
 │  ├─ transformer-2017.md
-│  └─ rag-2020.md
-├─ concepts/   <span class="c">← 7 個概念</span>
+│  ├─ rag-2020.md
+│  └─ daughter-penalty-2025.md
+├─ concepts/   <span class="c">← 11 個概念</span>
 │  ├─ Self-Attention.md
 │  ├─ Encoder-Decoder.md
 │  └─ …
@@ -252,19 +253,63 @@
 <section class="slide" data-sec="feature3">
 <div class="tape b tr"></div>
 <div class="pad">
-<span class="part">Feature 3｜跨論文知識脈絡（構想）</span>
+<span class="part">Feature 3｜跨論文知識脈絡</span>
 <h2><span class="star">✦</span> Ask Me：問一個議題的發展史</h2><div class="hand"></div>
 <div class="steps">
 <div class="st"><span class="lbl">① 問題</span><p>「Retrieval 是怎麼一步步走進生成模型的？」</p></div><div class="sarrow">→</div>
-<div class="st"><span class="lbl">② 找節點</span><p>在 <b>papers.json</b> 和概念裡找出相關的論文</p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">② 找節點</span><p>從論文筆記和<b>概念</b>裡找出相關的論文</p></div><div class="sarrow">→</div>
 <div class="st key"><span class="lbl">③ 排時間軸</span><p>依年份排序，再沿著 <b>builds_on</b> 串成脈絡</p></div><div class="sarrow">→</div>
 <div class="st"><span class="lbl">④ 附出處</span><p>每一步引用各篇 memory 的<b>原文段落</b></p></div>
 </div>
-<div class="note-dash pink"><div class="t">目前狀態</div><p>資料已經開始累積（<span class="path">docs/data/papers.json</span>，現在有 Transformer 2017 ──► RAG 2020 這條邊）。問答介面留在首頁最下方，標示 coming soon；預計做成純靜態、不接 LLM。</p></div>
+<div class="note-dash pink"><div class="t">目前狀態</div><p>這四步已經可以透過 <b>MCP server</b> 在 Claude 裡問（下一頁）。首頁的 Ask Me 還是 coming soon：先做純靜態的圖譜和時間軸，之後再接 AI 聊天機器人。目前只有 Transformer 2017 ──► RAG 2020 一條邊，論文要再多一點，脈絡才講得完整。</p></div>
 </div>
 </section>
 
-<!-- 10 技術棧 -->
+<!-- 10 MCP -->
+<section class="slide" data-sec="mcp">
+<div class="tape y tl"></div>
+<div class="pad">
+<span class="part">Feature 3｜MCP server（已可用）</span>
+<h2><span class="star">✦</span> Claude 和 Gemini 共用筆記</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-mcp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<rect x="10" y="40" width="160" height="92" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="90" y="80" font-size="16" fill="#2E5C74">vault/</text>
+<text x="90" y="106" font-size="14" fill="#41505A" font-weight="500">memory＋概念</text>
+<rect x="10" y="204" width="160" height="92" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="90" y="244" font-size="16" fill="#2E5C74">chunks.jsonl</text>
+<text x="90" y="270" font-size="14" fill="#41505A" font-weight="500">原文段落，只在本機</text>
+<rect x="222" y="92" width="166" height="152" rx="14" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
+<text x="305" y="134" font-size="16" fill="#2E5C74">MCP server</text>
+<text x="305" y="162" font-size="14" fill="#41505A" font-weight="500">6 個唯讀工具</text>
+<text x="305" y="188" font-size="14" fill="#41505A" font-weight="500">BM25 找原文</text>
+<text x="305" y="214" font-size="14" fill="#41505A" font-weight="500">builds_on 排時間軸</text>
+<rect x="440" y="40" width="150" height="92" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="515" y="80" font-size="16" fill="#2E5C74">Claude</text>
+<text x="515" y="106" font-size="14" fill="#41505A" font-weight="500">Claude Code</text>
+<rect x="440" y="204" width="150" height="92" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="515" y="244" font-size="16" fill="#2E5C74">Gemini</text>
+<text x="515" y="270" font-size="14" fill="#41505A" font-weight="500">Antigravity・CLI</text>
+<line x1="170" y1="96" x2="216" y2="128" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-mcp)"/>
+<line x1="170" y1="240" x2="216" y2="208" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-mcp)"/>
+<line x1="394" y1="128" x2="434" y2="100" stroke="#2E5C74" stroke-width="3" marker-start="url(#ah-mcp)" marker-end="url(#ah-mcp)"/>
+<line x1="394" y1="208" x2="434" y2="236" stroke="#2E5C74" stroke-width="3" marker-start="url(#ah-mcp)" marker-end="url(#ah-mcp)"/>
+</svg>
+<div class="cap">黃色 = 新元件 tools/mcp_server.py</div>
+</div>
+<div class="kw">
+<div class="k"><b>同一份筆記</b><span>改了 vault/，兩邊下次提問就讀到新內容</span></div>
+<div class="k"><b>回答附出處</b><span>要求 AI 標明論文、頁碼和段落 id</span></div>
+<div class="k"><b>沒有就說沒有</b><span>筆記以外的知識，要求 AI 另外標明</span></div>
+<div class="k"><b>本機執行</b><span>只讀不寫、不開網路埠，不用另外申請 API key</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 11 技術棧 -->
 <section class="slide" data-sec="stack">
 <div class="tape t tl"></div>
 <div class="pad">
@@ -276,13 +321,14 @@
 <tr><td>規格</td><td><code>CLAUDE.md</code></td><td>memory schema、簡報規格、鐵則、完成定義</td></tr>
 <tr><td>流程</td><td>Skills：<code>paper-inbox</code>、<code>paper-reading</code>、<code>paper-page</code>、<code>paper-memory2-web</code></td><td>inbox 入口；五問與兩種模式；memory → 簡報；網頁視覺規格</td></tr>
 <tr><td>工具</td><td>Python：PyMuPDF・純 Python BM25</td><td><code>inbox</code> <code>pdf2chunks</code> <code>retrieve</code> <code>sources</code> <code>build_index</code> <code>check</code></td></tr>
+<tr><td>AI 連線</td><td>MCP（Python SDK，本機 stdio）</td><td><code>mcp_server</code>：讓 Claude／Gemini 查筆記和原文</td></tr>
 <tr><td>知識庫</td><td>Obsidian（Markdown）</td><td>wikilink、block id 引用、graph view</td></tr>
 <tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>手帳風翻頁簡報，無框架、無建置步驟</td></tr>
 </table>
 </div>
 </section>
 
-<!-- 11 規格化 -->
+<!-- 12 規格化 -->
 <section class="slide" data-sec="spec">
 <div class="tape y tr"></div>
 <div class="pad r">
@@ -299,7 +345,7 @@
 <div class="buddy sm">🦉</div>
 </section>
 
-<!-- 12 Roadmap -->
+<!-- 13 Roadmap -->
 <section class="slide" data-sec="roadmap">
 <div class="tape b tl"></div>
 <div class="pad">
@@ -308,16 +354,18 @@
 <div class="twocol">
 <div class="panel"><span class="pt">✅ Demo 已完成</span><h3>從 PDF 到網頁</h3>
 <ul>
-<li>CLAUDE.md 規格＋4 個 Skills＋6 支工具＋inbox 入口</li>
-<li>2 篇論文 memory（直接輔助模式，附原文出處）</li>
-<li>Obsidian vault：2 篇論文、7 個概念</li>
+<li>CLAUDE.md 規格＋4 個 Skills＋7 支工具＋inbox 入口</li>
+<li>3 篇論文 memory（直接輔助模式，附原文出處）</li>
+<li>Obsidian vault：3 篇論文、11 個概念</li>
 <li>手帳風導讀簡報，部署在 GitHub Pages</li>
+<li>MCP server：從 Claude／Gemini 問筆記</li>
 </ul>
 </div>
 <div class="panel p2"><span class="pt">🔜 下一步</span><h3>讓它真的變成我的</h3>
 <ul>
 <li>用學習模式實際讀一篇，記錄真實的對話</li>
-<li>Ask Me：靜態圖譜＋時間軸問答</li>
+<li>Ask Me 網頁版：靜態圖譜＋時間軸問答</li>
+<li>網頁 AI 聊天機器人（需要另架後端）</li>
 <li>累積更多論文（RAG 家族、Agent 家族）</li>
 <li>把 Obsidian graph 嵌進網頁</li>
 </ul>
@@ -326,7 +374,7 @@
 </div>
 </section>
 
-<!-- 13 結尾 -->
+<!-- 14 結尾 -->
 <section class="slide" data-sec="end">
 <div class="tape tl"></div><div class="tape b tr"></div>
 <div class="pad">
