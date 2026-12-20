@@ -1,10 +1,10 @@
-/* 首頁互動：知識圖譜、查筆記（關鍵字＋時間軸）。AI 聊天在 chat.js，打開分頁時才載入。
+/* 首頁互動：知識圖譜、查筆記（關鍵字＋時間軸）。不呼叫任何 AI。
    資料全部來自 data/papers.json（由 tools/build_index.py 從 vault/ 產生）。 */
 
 const $ = id => document.getElementById(id);
 
 /** 建立元素。文字一律走 textContent，不用 innerHTML。 */
-export function el(tag, attrs = {}, ...children) {
+function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) node.setAttribute(k, v);
   node.append(...children.filter(c => c != null && c !== false));
@@ -16,14 +16,13 @@ if (!response?.ok) {
   $('ask-out').append(el('p', { class: 'warn' }, '讀不到 data/papers.json，請重新整理頁面。（本機預覽要用 python -m http.server -d docs 8000 開啟）'));
   throw new Error('papers.json 載入失敗');
 }
-export const data = await response.json();
+const data = await response.json();
 const bySlug = new Map(data.papers.map(p => [p.slug, p]));   // 已依時間與繼承順序排好
 const name = p => `${p.short} ${p.year}`;
 
 /* ── 引用 chip：點一下展開原文 ── */
-export function cite(slug, id) {
-  const paper = bySlug.get(slug), quote = paper?.quotes[id];
-  if (!quote) return el('span', { class: 'cite bad', title: `${slug} ${id}` }, '⚠️ 找不到出處');
+function cite(slug, id) {
+  const paper = bySlug.get(slug), quote = paper.quotes[id];
   const chip = el('button', { type: 'button', class: 'cite', 'aria-expanded': 'false' }, `📄 ${paper.short} p.${quote.page}`);
   let box = null;
   chip.addEventListener('click', () => {
@@ -38,26 +37,6 @@ export function cite(slug, id) {
   });
   return chip;
 }
-
-/* ── 分頁 ── */
-const tabs = [...document.querySelectorAll('[role=tab]')];
-function openTab(tab) {
-  for (const t of tabs) {
-    t.setAttribute('aria-selected', String(t === tab));
-    t.tabIndex = t === tab ? 0 : -1;
-    $(t.getAttribute('aria-controls')).hidden = t !== tab;
-  }
-  if (tab.id === 'tab-chat') import('./chat.js');
-}
-tabs.forEach((tab, i) => {
-  tab.addEventListener('click', () => openTab(tab));
-  tab.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-    openTab(next);
-    next.focus();
-  });
-});
 
 /* ── 知識圖譜 ── */
 const nodes = [...document.querySelectorAll('.gn')], edges = [...document.querySelectorAll('.ge')];
@@ -147,7 +126,7 @@ function coverage(q) {
   return all ? hit / all : 0;
 }
 
-export function search(question) {
+function search(question) {
   const q = question.replace(FILLER, ' '), query = [...new Set(tokenize(q))], cover = coverage(q);
   const scored = docs.map(d => ({ d, score: bm25(d, query) })).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
   const score = new Map(), claims = new Map();

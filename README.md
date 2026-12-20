@@ -15,7 +15,7 @@
 |---|---|---|
 | **Feature 1 陌生論文導讀** | 丟一篇 PDF，AI 協助釐清 core idea／research method／story line／takeaway／contribution。有兩種模式：**學習**（一步一步引導）和**直接輔助**（AI 直接整理）。每句都附原文出處，類似 NotebookLM | `vault/papers/<slug>.md` |
 | **Feature 2 個人知識庫** | memory 直接就是 Obsidian 筆記，論文 ↔ 概念 ↔ 論文 雙向連結 | `vault/` |
-| **Feature 3 跨論文脈絡（Ask Me）** | 依 `builds_on`／`concepts` 建立圖譜，可以問某個議題的發展史和引用關聯。有三種問法：網頁查筆記、網頁 AI 聊天、MCP（§7） | `docs/index.html`、`docs/data/papers.json`、`tools/mcp_server.py` |
+| **Feature 3 跨論文脈絡（Ask Me）** | 依 `builds_on`／`concepts` 建立圖譜，可以問某個議題的發展史和引用關聯。可以在網頁查筆記，也可以用 Claude Code／Codex 問（§7） | `docs/index.html`、`tools/mcp_server.py`、`Dockerfile` |
 
 ```mermaid
 flowchart LR
@@ -32,7 +32,7 @@ flowchart LR
     MEM --> F2["Feature 2｜Obsidian vault<br/>[[論文]] ↔ [[概念]]"]
     MEM --> WEB["導讀翻頁簡報<br/>（skill: paper-page）<br/>GitHub Pages"]
     F1 -->|check 通過| ARC["papers/&lt;slug&gt;/paper.pdf<br/>自動歸檔"]
-    F2 --> F3["Feature 3｜Ask Me<br/>首頁圖譜・查筆記・AI 聊天<br/>MCP → Claude／Gemini"]
+    F2 --> F3["Feature 3｜Ask Me<br/>首頁圖譜・查筆記<br/>MCP（Docker）→ Claude Code／Codex"]
 ```
 
 ## 2. NotebookLM 式引用：每一句都能回到原文
@@ -95,7 +95,8 @@ flowchart TB
 ```
 ├── CLAUDE.md                  ★ 規格書（Claude Code 自動讀取）
 ├── AGENTS.md                  Codex 相容入口 → 指向 CLAUDE.md
-├── .mcp.json                  Claude Code 的 MCP 設定
+├── .mcp.json                  Claude Code 的 MCP 設定（不用 Docker 時）
+├── Dockerfile                 把 MCP server 包成 image（不含論文全文）
 ├── inbox/                     📥 放論文的入口（PDF 不進 repo）
 ├── .claude/skills/
 │   ├── paper-inbox/SKILL.md   處理 inbox：逐篇導讀 → 完成後歸檔
@@ -109,7 +110,7 @@ flowchart TB
 │   ├── sources.py             自動填簡報的引用原文
 │   ├── build_index.py         產生首頁＋papers.json
 │   ├── graph.py               把論文 ↔ 概念排成首頁的知識圖譜（build_index 會呼叫）
-│   ├── mcp_server.py          MCP server：讓 Claude／Gemini 查筆記（只讀）
+│   ├── mcp_server.py          MCP server：讓 Claude Code／Codex 查筆記（只讀）
 │   └── check.py               規格驗證
 ├── vault/                     ← 用 Obsidian 開這個資料夾
 │   ├── papers/                每篇論文一份 memory
@@ -119,8 +120,8 @@ flowchart TB
 │   ├── index.html             首頁（build_index.py 產生）
 │   ├── project/               專案說明簡報（概念圖）
 │   ├── papers/<slug>/         每篇論文的導讀簡報
-│   ├── data/papers.json       圖譜、查筆記、AI 聊天共用的資料
-│   └── assets/                deck.*（簡報）・home.css・ask.js・chat.js（首頁）・vendor/（Claude SDK）
+│   ├── data/papers.json       圖譜和查筆記共用的資料
+│   └── assets/                deck.*（簡報）・home.css・ask.js（首頁）
 └── papers/                    已歸檔的 PDF 與 chunks（gitignored，不公開）
 ```
 
@@ -145,61 +146,53 @@ python -m http.server -d docs 8000         # 打開 http://localhost:8000
 
 用 Obsidian「Open folder as vault」選 `vault/`，就能看到論文和概念的 graph view。
 
-## 7. 問我的筆記：網頁和 MCP
+## 7. 問我的筆記
 
-| 問法 | 在哪裡 | 需要什麼 | 看得到的資料 |
-|---|---|---|---|
-| 📚 **查筆記** | 首頁 Ask Me | 什麼都不用 | 筆記的主張和短引文 |
-| 💬 **AI 聊天** | 首頁 Ask Me | 自己的 Claude API key | 同上 |
-| 🔌 **MCP** | Claude Code、Gemini | 把 repo 抓到本機 | 完整筆記，加上本機的論文原文 |
+| 問法 | 在哪裡 | 需要什麼 |
+|---|---|---|
+| 📚 **查筆記** | [首頁的 Ask Me](https://imjimmylol.github.io/paper-memory/#ask) | 什麼都不用。用關鍵字比對（中英文都可以），沿 `builds_on` 排成時間軸，附 📄 原文出處。不經過 AI |
+| 🤖 **問 AI** | 自己電腦上的 Claude Code 或 Codex | Docker。AI 透過 [MCP](https://modelcontextprotocol.io) 讀筆記再回答 |
 
-### 網頁：查筆記
+網站本身不呼叫任何 AI，也不收 API key。要用 AI 問，就用你自己電腦上的工具和帳號。
 
-用關鍵字比對筆記（中英文都可以），找出相關論文，再沿 `builds_on` 補上前身、排成時間軸。每一步都有 📄 原文出處，點開就能看。全部在瀏覽器裡計算，不經過 AI，所以只會找到筆記寫過的內容。
+### 用 Docker 接上 Claude Code 或 Codex
 
-### 網頁：AI 聊天（自備 key）
+```bash
+# 1. 建立 image（不用先 clone）
+docker build -t paper-memory https://github.com/imjimmylol/paper-memory.git
 
-網站沒有後端，所以由訪客貼上自己的 Claude API key，瀏覽器直接呼叫 Claude API（`claude-opus-5-5`）：
+# 2. 接上你用的工具（擇一）
+claude mcp add --scope user paper-memory -- docker run -i --rm --network none paper-memory
+codex mcp add paper-memory -- docker run -i --rm --network none paper-memory
+```
 
-- key 只放在這個分頁的 `sessionStorage`，關掉分頁就消失。它只會送到 `api.anthropic.com`，頁面的 CSP 也只允許連到那裡。
-- 費用算在訪客自己的帳號，每次回答後會顯示用了多少 tokens。建議使用設了額度上限的 key。
-- AI 只拿得到 `papers.json` 裡的公開筆記和短引文。它標的出處如果在筆記裡找不到，會顯示成 ⚠️。
-- 如果安全分類器誤擋了問題，API 會自動換一個模型重試（server-side fallback）。
+用 `claude mcp list` 或 `codex mcp list` 確認有接上，就可以直接問，例如：
 
-### MCP：Claude Code 和 Gemini
+> 用我的論文筆記回答：DPR 和 RAG 的檢索器差在哪裡？附出處。
 
-`tools/mcp_server.py` 把記憶庫包成 [MCP](https://modelcontextprotocol.io) 工具，Claude 和 Gemini 讀的是同一份 `vault/`。改了筆記不用重啟，下次提問就會讀到新內容。
+container 由 Claude Code／Codex 自動啟動，結束時自動刪除，不用自己開。筆記更新後，重跑一次第 1 步就會拿到新內容。
 
 | 工具 | 做什麼 |
 |---|---|
 | `list_papers` | 列出所有論文、概念和 `builds_on` |
 | `read_paper` | 讀整份筆記，或只讀某一節 |
-| `search_passages` | 用 BM25 搜尋原文（英文關鍵字），可以跨論文 |
-| `get_passage` | 用段落 id（`p3-c2`）讀原文，可以連同前後文 |
 | `get_concept` | 讀概念的定義，以及它出現在哪些論文 |
 | `trace_lineage` | 沿 `builds_on` 往前、往後追，排成時間軸 |
+| `search_passages` | 用 BM25 搜尋論文原文（英文關鍵字），可以跨論文 ※ |
+| `get_passage` | 用段落 id（`p3-c2`）讀原文，可以連同前後文 ※ |
 
-先安裝套件：`pip install -r requirements.txt`（需要 Python 3.11 以上）。
+※ 需要論文全文。全文有版權，不放進 repo 和 image，所以這兩個工具在別人的電腦上會提示改用 `read_paper`（筆記裡有關鍵段落的逐字引文）。
 
-- **Claude Code**：repo 裡已經有 `.mcp.json`。在這個資料夾開 `claude`，第一次會問要不要啟用 `paper-memory`，同意即可；輸入 `/mcp` 可以看連線狀態。
-- **Gemini（Antigravity）**：把下面的設定加進 `~/.gemini/config/mcp_config.json`。
-- **Gemini CLI**：把同一段設定加進 `~/.gemini/settings.json`。
+**有全文的人（我自己）** 在 repo 資料夾裡改用這個指令，讓 container 直接讀本機的筆記和全文，改了筆記也不用重建 image：
 
-```json
-{
-  "mcpServers": {
-    "paper-memory": {
-      "command": "/絕對路徑/python",
-      "args": ["/絕對路徑/paper-memory/tools/mcp_server.py"]
-    }
-  }
-}
+```bash
+claude mcp add --scope user paper-memory -- docker run -i --rm --network none \
+  -v "$PWD/vault:/app/vault:ro" -v "$PWD/papers:/app/papers:ro" paper-memory
 ```
 
-`command` 填 `which python` 顯示的路徑。接好之後就可以問，例如：「Retrieval 是怎麼走進生成模型的？用我的論文筆記回答，附出處。」
+不想用 Docker 的話，`pip install -r requirements-mcp.txt` 之後在 repo 資料夾開 `claude` 就能用（repo 裡有 `.mcp.json`）。
 
-> server 只讀不寫，也不開網路埠。不過 AI 查到的筆記和原文段落會成為對話內容，送到你使用的 Claude 或 Gemini。
-> 論文原文（`papers/`）不進 repo，所以剛 clone 下來時 `search_passages` 和 `get_passage` 查不到東西；其他工具可以正常使用。
+> server 只讀不寫，走 stdio，不開網路埠；`--network none` 讓 container 完全連不上網路。AI 查到的內容會成為對話的一部分，送到你使用的 Claude 或 OpenAI。
 
 ## 8. 技術棧
 
@@ -208,18 +201,9 @@ python -m http.server -d docs 8000         # 打開 http://localhost:8000
 | Harness | Claude Code（Codex 透過 `AGENTS.md` 相容） |
 | 規格／流程 | `CLAUDE.md`、4 個 Skills（`paper-inbox`、`paper-reading`、`paper-page`、`paper-memory2-web`） |
 | 工具 | Python：PyMuPDF（切段）、純 Python BM25（檢索）、PyYAML |
-| AI 連線 | MCP（官方 Python SDK，本機 stdio） |
+| AI 連線 | MCP（官方 Python SDK，stdio）、Docker |
 | 知識庫 | Obsidian（Markdown、wikilink、block id） |
 | 網站 | GitHub Pages、原生 HTML／CSS／JS（無框架） |
-| 網頁 AI 聊天 | 官方 Claude TypeScript SDK，已打包成 `docs/assets/vendor/anthropic-sdk.js`（打開 AI 聊天並送出問題時才載入） |
-
-更新 SDK：在任意資料夾執行下面的指令，再用產生的檔案換掉 `vendor/anthropic-sdk.js`（保留第一行註解，改版本號）。
-
-```bash
-npm i @anthropic-ai/sdk esbuild
-echo 'export { default } from "@anthropic-ai/sdk";' > entry.js
-npx esbuild entry.js --bundle --format=esm --minify --platform=browser --outfile=anthropic-sdk.js
-```
 
 ## 9. Demo 內容與 Roadmap
 
@@ -239,8 +223,8 @@ flowchart LR
     T --> R
 ```
 
-- 首頁的互動知識圖譜、查筆記、AI 聊天（§7）。
-- MCP server：6 個唯讀工具（§7）。
+- 首頁的互動知識圖譜、查筆記。
+- MCP server：6 個唯讀工具，包成 Docker image，Claude Code 和 Codex 都實測可用（§7）。
 - 專案說明簡報。
 
 ### 🔜 還沒做完
@@ -248,8 +232,6 @@ flowchart LR
 | 項目 | 現況 | 還缺什麼 |
 |---|---|---|
 | **學習模式實測** | 流程寫好了，但 5 篇都是 assist | 需要我本人一題一題回答，AI 不能代答。把 PDF 丟進 `inbox/`，說「處理 inbox，用學習模式」就能開始 |
-| **AI 聊天用真的 key 實測** | 畫面和錯誤處理用模擬回應測過，也確認瀏覽器連得到 API | 用有額度的 key 實際問幾題，看回答品質和費用 |
-| **Gemini 端的 MCP 實測** | Claude Code 已實測可用 | 在 Gemini 加上 §7 的設定，問一題確認 |
 | **累積更多論文** | RAG 這條線有 4 篇 | REALM、ORQA、BART 等前作，以及 RAG 之後的發展 |
 
 ---

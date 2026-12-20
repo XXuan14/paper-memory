@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Memory 論文記憶庫</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.anthropic.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'">
 <meta name="description" content="論文導讀 × 個人知識圖譜：每篇論文的學習 memory，整理成手帳風翻頁簡報。">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/home.css">
@@ -165,29 +165,23 @@
 <div class="hand"></div>
 <div class="askbox">
 <p class="q">想知道某個議題是怎麼發展的？哪些論文彼此影響？</p>
-<div class="tabs" role="tablist">
-<button type="button" role="tab" id="tab-search" aria-controls="pane-search" aria-selected="true">📚 查筆記</button>
-<button type="button" role="tab" id="tab-chat" aria-controls="pane-chat" aria-selected="false">💬 AI 聊天（自備 key）</button>
-</div>
-
-<div id="pane-search" role="tabpanel" aria-labelledby="tab-search">
 <form class="askrow" id="ask-form"><input type="text" id="ask-input" aria-label="問題" placeholder="例如：Retrieval 是怎麼走進生成模型的？" autocomplete="off"><button type="submit">Ask</button></form>
 <div class="sugs" id="ask-sugs"><button type="button">Retrieval 是怎麼走進生成模型的？</button><button type="button">Self-Attention</button><button type="button">負樣本怎麼選？</button><button type="button">生女兒對媽媽收入的影響</button></div>
 <div id="ask-out" aria-live="polite"></div>
 <p class="how">用關鍵字比對我的筆記，再沿 <code>builds_on</code> 排成時間軸。不經過 AI，所以只會找到筆記裡寫過的內容。</p>
 </div>
 
-<div id="pane-chat" role="tabpanel" aria-labelledby="tab-chat" hidden>
-<div class="keybox">
-<label for="chat-key">Claude API key</label>
-<div class="askrow"><input type="password" id="chat-key" placeholder="sk-ant-…" autocomplete="off" spellcheck="false"><button type="button" id="key-clear">清除</button></div>
-<p class="how">key 只存在這個分頁，關掉分頁就消失；它會從你的瀏覽器直接送到 <code>api.anthropic.com</code>，本站沒有伺服器，收不到它。費用算在你的帳號，建議使用設了額度上限的 key。</p>
+<div class="askbox mcp">
+<p class="q">想讓 AI 讀這些筆記再回答？</p>
+<p>在你自己的電腦上，用 Claude Code 或 Codex 接上這個記憶庫（需要 Docker）：</p>
+<pre># 1. 建立 image
+docker build -t paper-memory https://github.com/imjimmylol/paper-memory.git
+# 2. 接上你用的工具（擇一）
+claude mcp add --scope user paper-memory -- docker run -i --rm --network none paper-memory
+codex mcp add paper-memory -- docker run -i --rm --network none paper-memory</pre>
+<p class="how">接好之後直接問，例如：「用我的論文筆記回答：DPR 和 RAG 的檢索器差在哪裡？附出處。」詳細說明見 <a href="https://github.com/imjimmylol/paper-memory#7-問我的筆記">README</a>。</p>
 </div>
-<div class="chatlog" id="chat-log" aria-live="polite"></div>
-<form class="askrow" id="chat-form"><input type="text" id="chat-input" aria-label="訊息" placeholder="例如：DPR 和 RAG 的檢索器差在哪裡？" autocomplete="off"><button type="submit" id="chat-send">送出</button></form>
-<p class="how">AI 會讀這個網站上的筆記再回答，並標出 📄 原文出處；找不到對應引文的出處會標成 ⚠️。回答仍可能有錯，重要的地方請點出處確認。</p>
-</div>
-</div>
+
 </section>
 
 <footer>

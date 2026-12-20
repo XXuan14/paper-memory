@@ -85,7 +85,7 @@
 <rect x="8" y="314" width="1044" height="50" rx="14" fill="#D6EEF6" stroke="#2E5C74" stroke-width="3"/>
 <text x="530" y="345" font-size="16" fill="#2E5C74">Harness：Claude Code（或 Codex）＋ CLAUDE.md 規格 ＋ Skills 流程 ＋ tools/*.py ＋ check.py 驗證</text>
 </svg>
-<div class="cap">Ask Me 有三種問法：首頁查筆記、首頁 AI 聊天（自備 key）、MCP</div>
+<div class="cap">Ask Me 有兩種問法：首頁查筆記（不用 AI）、Claude Code／Codex 透過 MCP</div>
 </div>
 </div>
 </section>
@@ -263,7 +263,7 @@
 <div class="st key"><span class="lbl">③ 排時間軸</span><p>依年份排序，再沿著 <b>builds_on</b> 串成脈絡</p></div><div class="sarrow">→</div>
 <div class="st"><span class="lbl">④ 附出處</span><p>每一步引用各篇 memory 的<b>原文段落</b></p></div>
 </div>
-<div class="note-dash pink"><div class="t">目前狀態</div><p>首頁的 Ask Me 有兩種問法：<b>查筆記</b>用關鍵字比對，不用 key；<b>AI 聊天</b>用訪客自己的 Claude API key，回答附原文出處。也可以透過 <b>MCP server</b> 在 Claude 裡問（下一頁）。現在講得出來的脈絡：Transformer ──► BERT ──► DPR ──► RAG。</p></div>
+<div class="note-dash pink"><div class="t">目前狀態</div><p>首頁的 Ask Me 用<b>關鍵字</b>比對筆記，不經過 AI。想讓 AI 讀筆記再回答，就在自己電腦的 <b>Claude Code 或 Codex</b> 接上 MCP server（下一頁）。現在講得出來的脈絡：Transformer ──► BERT ──► DPR ──► RAG。</p></div>
 </div>
 </section>
 
@@ -271,8 +271,8 @@
 <section class="slide" data-sec="mcp">
 <div class="tape y tl"></div>
 <div class="pad">
-<span class="part">Feature 3｜MCP server（已可用）</span>
-<h2><span class="star">✦</span> Claude 和 Gemini 共用筆記</h2><div class="hand"></div>
+<span class="part">Feature 3｜MCP server（Docker）</span>
+<h2><span class="star">✦</span> Claude Code、Codex 都能問</h2><div class="hand"></div>
 <div class="split">
 <div class="figure">
 <svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
@@ -282,30 +282,30 @@
 <text x="90" y="106" font-size="14" fill="#41505A" font-weight="500">memory＋概念</text>
 <rect x="10" y="204" width="160" height="92" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
 <text x="90" y="244" font-size="16" fill="#2E5C74">chunks.jsonl</text>
-<text x="90" y="270" font-size="14" fill="#41505A" font-weight="500">原文段落，只在本機</text>
+<text x="90" y="270" font-size="14" fill="#41505A" font-weight="500">有版權，不進 image</text>
 <rect x="222" y="92" width="166" height="152" rx="14" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
 <text x="305" y="134" font-size="16" fill="#2E5C74">MCP server</text>
 <text x="305" y="162" font-size="14" fill="#41505A" font-weight="500">6 個唯讀工具</text>
 <text x="305" y="188" font-size="14" fill="#41505A" font-weight="500">BM25 找原文</text>
 <text x="305" y="214" font-size="14" fill="#41505A" font-weight="500">builds_on 排時間軸</text>
 <rect x="440" y="40" width="150" height="92" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
-<text x="515" y="80" font-size="16" fill="#2E5C74">Claude</text>
-<text x="515" y="106" font-size="14" fill="#41505A" font-weight="500">Claude Code</text>
+<text x="515" y="80" font-size="16" fill="#2E5C74">Claude Code</text>
+<text x="515" y="106" font-size="14" fill="#41505A" font-weight="500">使用者的電腦</text>
 <rect x="440" y="204" width="150" height="92" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
-<text x="515" y="244" font-size="16" fill="#2E5C74">Gemini</text>
-<text x="515" y="270" font-size="14" fill="#41505A" font-weight="500">Antigravity・CLI</text>
+<text x="515" y="244" font-size="16" fill="#2E5C74">Codex</text>
+<text x="515" y="270" font-size="14" fill="#41505A" font-weight="500">使用者的電腦</text>
 <line x1="170" y1="96" x2="216" y2="128" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-mcp)"/>
 <line x1="170" y1="240" x2="216" y2="208" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-mcp)"/>
 <line x1="394" y1="128" x2="434" y2="100" stroke="#2E5C74" stroke-width="3" marker-start="url(#ah-mcp)" marker-end="url(#ah-mcp)"/>
 <line x1="394" y1="208" x2="434" y2="236" stroke="#2E5C74" stroke-width="3" marker-start="url(#ah-mcp)" marker-end="url(#ah-mcp)"/>
 </svg>
-<div class="cap">黃色 = 新元件 tools/mcp_server.py</div>
+<div class="cap">黃色 = 新元件 tools/mcp_server.py，包成 Docker image</div>
 </div>
 <div class="kw">
-<div class="k"><b>同一份筆記</b><span>改了 vault/，兩邊下次提問就讀到新內容</span></div>
+<div class="k"><b>兩行指令接上</b><span>docker build，再用 mcp add 加進 Claude Code 或 Codex</span></div>
 <div class="k"><b>回答附出處</b><span>要求 AI 標明論文、頁碼和段落 id</span></div>
 <div class="k"><b>沒有就說沒有</b><span>筆記以外的知識，要求 AI 另外標明</span></div>
-<div class="k"><b>本機執行</b><span>只讀不寫、不開網路埠，不用另外申請 API key</span></div>
+<div class="k"><b>本機執行</b><span>只讀不寫，container 不連網路，用完自動刪除</span></div>
 </div>
 </div>
 </div>
@@ -323,9 +323,9 @@
 <tr><td>規格</td><td><code>CLAUDE.md</code></td><td>memory schema、簡報規格、鐵則、完成定義</td></tr>
 <tr><td>流程</td><td>Skills：<code>paper-inbox</code>、<code>paper-reading</code>、<code>paper-page</code>、<code>paper-memory2-web</code></td><td>inbox 入口；五問與兩種模式；memory → 簡報；網頁視覺規格</td></tr>
 <tr><td>工具</td><td>Python：PyMuPDF・純 Python BM25</td><td><code>inbox</code> <code>pdf2chunks</code> <code>retrieve</code> <code>sources</code> <code>build_index</code> <code>check</code></td></tr>
-<tr><td>AI 連線</td><td>MCP（Python SDK，本機 stdio）</td><td><code>mcp_server</code>：讓 Claude／Gemini 查筆記和原文</td></tr>
+<tr><td>AI 連線</td><td>MCP（Python SDK，stdio）・Docker</td><td><code>mcp_server</code>：讓 Claude Code／Codex 查筆記</td></tr>
 <tr><td>知識庫</td><td>Obsidian（Markdown）</td><td>wikilink、block id 引用、graph view</td></tr>
-<tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>簡報、圖譜、查筆記、AI 聊天（Claude SDK）</td></tr>
+<tr><td>網站</td><td>GitHub Pages・HTML／CSS／JS</td><td>手帳風簡報、互動圖譜、查筆記，無框架</td></tr>
 </table>
 </div>
 </section>
@@ -359,15 +359,13 @@
 <li>CLAUDE.md 規格＋4 個 Skills＋Python 工具＋inbox</li>
 <li>5 篇論文、15 個概念（直接輔助模式，附原文出處）</li>
 <li>手帳風導讀簡報，部署在 GitHub Pages</li>
-<li>首頁 Ask Me：知識圖譜、查筆記、AI 聊天</li>
-<li>MCP server：從 Claude／Gemini 問筆記</li>
+<li>首頁 Ask Me：知識圖譜、查筆記</li>
+<li>MCP server＋Docker：從 Claude Code／Codex 問筆記</li>
 </ul>
 </div>
 <div class="panel p2"><span class="pt">🔜 下一步</span><h3>讓它真的變成我的</h3>
 <ul>
 <li>用學習模式實際讀一篇，記錄真實的對話</li>
-<li>用真的 key 實測 AI 聊天的回答品質和費用</li>
-<li>實測 Gemini 端的 MCP</li>
 <li>累積更多論文（RAG 家族、Agent 家族）</li>
 </ul>
 </div>

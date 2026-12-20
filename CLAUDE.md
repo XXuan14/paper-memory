@@ -16,7 +16,7 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 |---|---|---|
 | Feature 1 導讀 | 釐清 5 個重點：core idea／research method／story line／takeaway／contribution | `vault/papers/<slug>.md` |
 | Feature 2 知識庫 | Obsidian vault，論文 ↔ 概念 ↔ 論文 雙向連結 | `vault/` |
-| Feature 3 Ask Me | 跨論文脈絡問答：首頁的知識圖譜、查筆記（關鍵字＋時間軸）、AI 聊天（訪客自備 key），以及 MCP server | `docs/index.html`、`docs/data/papers.json`、`tools/mcp_server.py` |
+| Feature 3 Ask Me | 跨論文脈絡問答：首頁的知識圖譜、查筆記（關鍵字＋時間軸，不經過 AI）；問 AI 一律走 MCP server（Docker image），由使用者自己電腦上的 Claude Code 或 Codex 呼叫 | `docs/index.html`、`docs/data/papers.json`、`tools/mcp_server.py`、`Dockerfile` |
 
 **Single source of truth = `vault/papers/<slug>.md`。** 網頁是從 memory 衍生出來的；兩者衝突時以 memory 為準，改 memory 後重新產生網頁。
 
@@ -32,12 +32,12 @@ PDF ─► chunks（可引用段落） ─► 導讀（學習／直接輔助） 
 | `vault/concepts/<Concept>.md` | 概念節點 stub | AI |
 | `vault/templates/paper-memory.md` | memory 樣板 | 固定 |
 | `docs/papers/<slug>/index.html` | 導讀翻頁簡報（§5 規格） | AI（paper-page skill） |
-| `docs/index.html`、`docs/data/papers.json` | 首頁（論文庫、知識圖譜、Ask Me）；圖譜、查筆記、AI 聊天共用的資料：五問的每條主張、引文、概念定義 | `tools/build_index.py`（**不要手改**） |
-| `docs/assets/home.css`、`ask.js`、`chat.js` | 首頁樣式；圖譜互動與查筆記；AI 聊天 | 固定 |
-| `docs/assets/vendor/` | 打包好的 Claude SDK，更新方式見 README §8 | 固定，**不要手改** |
+| `docs/index.html`、`docs/data/papers.json` | 首頁（論文庫、知識圖譜、Ask Me）；圖譜和查筆記共用的資料：五問的每條主張、引文、概念定義 | `tools/build_index.py`（**不要手改**） |
+| `docs/assets/home.css`、`ask.js` | 首頁樣式；圖譜互動與查筆記 | 固定 |
 | `docs/assets/deck.css`、`deck.js` | 共用元件與翻頁／引用邏輯 | 固定，新增元件要同步更新 skill `paper-memory2-web` 的元件表 |
-| `tools/*.py` | `inbox`（入口／歸檔）、`pdf2chunks`（切段）、`retrieve`（BM25）、`sources`（填引用）、`build_index`（首頁）、`graph`（首頁圖譜的排版，由 `build_index` 呼叫）、`check`（驗證）、`mcp_server`（讓 Claude／Gemini 查筆記，**只讀**） | 固定 |
+| `tools/*.py` | `inbox`（入口／歸檔）、`pdf2chunks`（切段）、`retrieve`（BM25）、`sources`（填引用）、`build_index`（首頁）、`graph`（首頁圖譜的排版，由 `build_index` 呼叫）、`check`（驗證）、`mcp_server`（讓 Claude Code／Codex 查筆記，**只讀**） | 固定 |
 | `.mcp.json` | Claude Code 的 MCP 設定，啟動 `tools/mcp_server.py` | 固定 |
+| `Dockerfile`、`.dockerignore`、`requirements-mcp.txt` | 把 MCP server 包成 image；`.dockerignore` 是白名單，只放 `tools/` 和 `vault/` | 固定 |
 | `docs/project/index.html` | 「專案說明」簡報（視覺同樣依 `paper-memory2-web`） | 手寫 |
 | `.claude/skills/` | `paper-inbox`、`paper-reading`、`paper-page`（流程）；`paper-memory2-web`（網頁視覺規格） | 固定 |
 
@@ -177,9 +177,9 @@ related: []                          # 相關但非直接繼承
 3. **討論紀錄只記真實發生的事**，並標明模式。
 4. **語言**：內容用繁體中文，專有名詞保留英文（Self-Attention、BM25…）。引文保持原文。
 5. **品牌**：只沿用手帳風的視覺語言，品牌是「Paper Memory 論文記憶庫」🦉。不要使用其他網站的 logo、吉祥物圖片或名稱。
-6. **不公開全文**：`papers/` 被 gitignore；網站上只放短引文（每段 ≤ 400 字元）。MCP server 會回傳原文段落，所以只能走本機 stdio，不要改成對外的 HTTP 服務。網頁的 Ask Me 只能使用 `papers.json` 裡的主張和短引文。
+6. **不公開全文**：`papers/` 被 gitignore；網站上只放短引文（每段 ≤ 400 字元）。MCP server 會回傳原文段落，所以只能走本機 stdio，不要改成對外的 HTTP 服務。Docker image 也不能包含 `papers/`，需要全文時用 `-v` 掛載。網頁的 Ask Me 只能使用 `papers.json` 裡的主張和短引文。
 7. 不手改 `docs/index.html` 與 `docs/data/papers.json`，一律用 `build_index.py` 產生。
-8. **API key 不落地**：網頁 AI 聊天只用訪客自己的 key，存在 `sessionStorage`，只送到 `api.anthropic.com`。不要把任何 key 寫進 repo、網址或 log，也不要放寬首頁的 CSP。
+8. **網站不接 AI**：網頁不呼叫任何 LLM API，也不收 API key，首頁的 CSP 只允許連到本站。要用 AI 問筆記，走 MCP。
 
 ## 7. 完成定義（Definition of Done）
 

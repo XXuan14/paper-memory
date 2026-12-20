@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""MCP server：讓 Claude、Gemini 等 AI 讀我的論文筆記，回答時附原文出處。
+"""MCP server：讓 Claude Code、Codex 讀我的論文筆記，回答時附原文出處。
 
 用法（平常由 MCP 用戶端自動啟動，不用手動跑）：
-    python tools/mcp_server.py        # stdio；設定方式見 README §7
+    python tools/mcp_server.py                        # stdio；設定方式見 README §7
+    docker run -i --rm --network none paper-memory    # 同一支程式包成 image（Dockerfile）
 
 只讀不寫，而且每次呼叫都重新讀檔，所以改了 vault/ 不必重啟。
 只走本機 stdio，不開網路埠：papers/ 的全文不公開（CLAUDE.md §6）。
@@ -55,7 +56,7 @@ def require_paper(slug: str) -> dict:
 def require_chunks(slug: str) -> dict[str, dict]:
     chunks = load_chunks(slug)
     if not chunks:
-        raise ToolError(f"這台電腦上沒有 {slug} 的原文段落（{PAPERS.name}/ 不進 repo）。"
+        raise ToolError(f"這裡沒有 {slug} 的原文段落（{PAPERS.name}/ 的全文有版權，不隨 repo 和 image 提供）。"
                         "請改用 read_paper，筆記裡有關鍵段落的逐字引文。")
     return chunks
 
@@ -115,7 +116,8 @@ def search_passages(query: str, slug: str = "", k: int = 5) -> list[dict[str, An
         # 全部論文放進同一個語料庫算分，分數才能跨論文比較
         pool = [{**c, "slug": s} for s in papers_by_slug() for c in load_chunks(s).values()]
         if not pool:
-            raise ToolError("這台電腦上沒有任何論文原文（papers/ 不進 repo）。請改用 read_paper。")
+            raise ToolError("這裡沒有任何論文原文（papers/ 的全文有版權，不隨 repo 和 image 提供）。"
+                            "請改用 read_paper，筆記裡有關鍵段落的逐字引文。")
     hits = bm25(pool, query)[: max(1, min(k, MAX_K))]
     if not hits:
         raise ToolError(f"找不到和 {query!r} 相關的段落，換幾個同義的英文關鍵字試試。")
