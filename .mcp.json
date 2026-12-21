@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "paper-memory": {
+      "command": "python",
+      "args": ["${CLAUDE_PROJECT_DIR:-.}/tools/mcp_server.py"]
+    }
+  }
+}

@@ -111,4 +111,5 @@ RNN 要沿著序列位置一步一步計算，所以同一個訓練樣本內沒�
 ## 🔗 知識關聯
 - **Builds on**：vault 裡還沒有收錄它的前身。論文中提到的前作有 additive attention、ConvS2S、ByteNet 等（尚未收錄）。
 - **Built upon by**：[[rag-2020]]。RAG 的生成器 BART 就是一個預訓練的 seq2seq transformer，並引用了本篇。
+- **Built upon by**：[[bert-2018]]。BERT 的架構就是多層雙向的 Transformer encoder。
 - **Concepts**：[[Self-Attention]] · [[Multi-Head Attention]] · [[Positional Encoding]] · [[Encoder-Decoder]]

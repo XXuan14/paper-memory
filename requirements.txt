@@ -1,2 +1,2 @@
+-r requirements-mcp.txt
 pymupdf>=1.24
-pyyaml>=6.0

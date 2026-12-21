@@ -5,8 +5,8 @@
     python tools/build_index.py
 
 輸出：
-    docs/index.html        卡片牆（專案說明 → 論文庫 → Ask Me）
-    docs/data/papers.json  每篇論文的 metadata 與連結（Feature 3 的資料基礎）
+    docs/index.html        專案說明 → 論文庫 → 知識圖譜 → Ask Me
+    docs/data/papers.json  論文 metadata、五問的每條主張與引文、概念定義（圖譜和 Ask Me 共用）
     docs/.nojekyll
 不要手改輸出檔；要改版面請改這支程式或 docs/assets/home.css。
 """
@@ -15,7 +15,10 @@ import re
 from datetime import date
 from html import escape
 
+from check import MUST_CITE, QUOTE_RE, REF_RE, section_bodies
 from common import DOCS, VAULT, read_note, unlink
+from graph import graph_svg
+from sources import clip
 
 MODE_LABEL = {"learn": "學習模式", "assist": "直接輔助"}
 
@@ -49,7 +52,50 @@ def load_papers() -> list[dict]:
             "slides": slide_count(page),
             "memory": f"vault/papers/{slug}.md",
         })
-    return sorted(papers, key=lambda p: (p["year"] or 0, p["slug"]))
+    by = {p["slug"]: p for p in papers}
+
+    def depth(slug: str, seen: tuple = ()) -> int:
+        """builds_on 鏈的長度：同一年的論文，被繼承的排前面。"""
+        ups = [b for b in by[slug]["builds_on"] if b in by and b not in seen]
+        return 1 + max((depth(b, (*seen, slug)) for b in ups), default=-1)
+
+    return sorted(papers, key=lambda p: (p["year"] or 0, depth(p["slug"]), p["slug"]))
+
+
+def plain(md: str) -> str:
+    """去掉 Markdown 記號與引用標記，留下純文字。"""
+    md = REF_RE.sub("", md)
+    md = re.sub(r"\[\[(?:[^\]|]*\|)?([^\]]+)\]\]", r"\1", md)
+    md = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", md).replace("**", "")
+    return re.sub(r"(?<=[，。；：、）」])\s+", "", re.sub(r"\s+", " ", md)).strip()
+
+
+def load_claims(slug: str) -> dict:
+    """五問的每一條主張（附引用 id），以及這些 id 的逐字引文。"""
+    _, body = read_note(VAULT / "papers" / f"{slug}.md")
+    secs = section_bodies(body)
+    claims = []
+    for head in MUST_CITE:
+        for line in filter(str.strip, secs.get(head, "").splitlines()):
+            claims.append({"section": head.split(" ", 2)[2], "text": plain(line),
+                           "cites": list(dict.fromkeys(REF_RE.findall(line)))})
+    used = {c for claim in claims for c in claim["cites"]}
+    quotes = {cid: {"page": int(cid[1:].split("-")[0]), "text": clip(text)}
+              for text, cid in QUOTE_RE.findall(body) if cid in used}
+    return {"claims": claims, "quotes": quotes}
+
+
+def load_concepts(papers: list[dict]) -> list[dict]:
+    """概念的定義，以及它在每篇論文裡扮演的角色。"""
+    slugs = {p["slug"] for p in papers}
+    concepts = []
+    for path in sorted((VAULT / "concepts").glob("*.md")):
+        _, body = read_note(path)
+        definition = re.search(r"^> (.+)$", body, re.M)
+        roles = re.findall(r"^- \[\[([^\]]+)\]\]\s*(?:—\s*(.*))?$", body, re.M)
+        concepts.append({"name": path.stem, "definition": definition.group(1) if definition else "",
+                         "papers": [{"slug": s, "role": role} for s, role in roles if s in slugs]})
+    return concepts
 
 
 def paper_card(p: dict) -> str:
@@ -70,28 +116,14 @@ def paper_card(p: dict) -> str:
     return f'<div class="card off">\n{inner}\n</div>'
 
 
-def lineage(papers: list[dict]) -> str:
-    by = {p["slug"]: p for p in papers}
-    edges = []
-    for p in papers:
-        for src in p["builds_on"]:
-            a = by.get(src)
-            a_name = f"{a['short']} {a['year']}" if a else src
-            edges.append(f'<div class="edge"><span class="node">{escape(a_name)}</span>'
-                         f'<span class="arrow">──建立在其上──►</span>'
-                         f'<span class="node">{escape(p["short"])} {p["year"]}</span></div>')
-    return "\n".join(edges) or '<div class="edge muted">還沒有 builds_on 關係</div>'
-
-
-def render(papers: list[dict]) -> str:
-    concepts = {c for p in papers for c in p["concepts"]}
+def render(papers: list[dict], concepts: list[dict]) -> str:
     n_edges = sum(len(p["builds_on"]) for p in papers)
     project = DOCS / "project" / "index.html"
     project_card = f"""<a class="card wide" href="project/">
 <span class="tape"></span>
 <span class="no">期末專案・說明</span>
 <h3>論文導讀 × 個人知識圖譜 Workflow</h3>
-<p>這個網站是怎麼來的？用概念圖說明三個模組：陌生論文導讀（學習／直接輔助、附原文出處）→ Obsidian 個人知識庫 → 跨論文知識脈絡（Ask Me）。以及背後的 harness：CLAUDE.md、Skills、六支 Python 小工具。丟進 inbox/ 就能開始導讀。</p>
+<p>這個網站是怎麼來的？用概念圖說明三個模組：陌生論文導讀（學習／直接輔助、附原文出處）→ Obsidian 個人知識庫 → 跨論文知識脈絡（Ask Me）。以及背後的 harness：CLAUDE.md、Skills、Python 小工具。丟進 inbox/ 就能開始導讀。</p>
 <div class="tags"><span class="tag">{slide_count(project)} 頁簡報</span><span class="tag">概念圖</span><span class="tag">← → 翻頁</span></div>
 <span class="go">看專案說明 →</span>
 </a>""" if project.exists() else ""
@@ -100,6 +132,7 @@ def render(papers: list[dict]) -> str:
     return f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paper Memory 論文記憶庫</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'">
 <meta name="description" content="論文導讀 × 個人知識圖譜：每篇論文的學習 memory，整理成手帳風翻頁簡報。">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/home.css">
@@ -146,18 +179,40 @@ def render(papers: list[dict]) -> str:
 </div>
 </section>
 
+<section class="sec" id="graph">
+<h2><span class="star">✦</span> 知識圖譜</h2>
+<div class="hand"></div>
+<div class="graphbox">
+<div class="graph">
+{graph_svg(papers, concepts)}
+</div>
+<p class="legend"><span class="key paper">論文</span><span class="key concept">概念</span><span>粗箭頭＝後面的論文建立在前面的論文之上。點任何一個節點看說明。</span></p>
+<div class="ginfo" id="ginfo" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="sec" id="ask">
 <h2><span class="star">✦</span> Ask Me</h2>
 <div class="hand"></div>
 <div class="askbox">
-<span class="soon-badge">Coming soon</span>
-<p class="q">想知道某個議題是怎麼發展的？哪些論文彼此引用、互相影響？</p>
-<div class="askrow"><input type="text" disabled placeholder="例如：Retrieval 是怎麼一步步走進生成模型的？"><button type="button" disabled>Ask</button></div>
-<p class="how">這一區之後會用每篇 memory 的 <code>builds_on</code>／<code>related</code>／<code>concepts</code> 建出跨論文知識圖譜，依時間軸回答「某個關鍵議題的發展歷史」，並列出每一步的原文出處。資料已經開始累積：<a href="data/papers.json">data/papers.json</a></p>
-<div class="lineage"><span class="lt">目前的傳承關係</span>
-{lineage(papers)}
+<p class="q">想知道某個議題是怎麼發展的？哪些論文彼此影響？</p>
+<form class="askrow" id="ask-form"><input type="text" id="ask-input" aria-label="問題" placeholder="例如：Retrieval 是怎麼走進生成模型的？" autocomplete="off"><button type="submit">Ask</button></form>
+<div class="sugs" id="ask-sugs"><button type="button">Retrieval 是怎麼走進生成模型的？</button><button type="button">Self-Attention</button><button type="button">負樣本怎麼選？</button><button type="button">生女兒對媽媽收入的影響</button><button type="button">研發補助如何影響員工薪資？</button></div>
+<div id="ask-out" aria-live="polite"></div>
+<p class="how">用關鍵字比對我的筆記，再沿 <code>builds_on</code> 排成時間軸。不經過 AI，所以只會找到筆記裡寫過的內容。</p>
 </div>
+
+<div class="askbox mcp">
+<p class="q">想讓 AI 讀這些筆記再回答？</p>
+<p>在你自己的電腦上，用 Claude Code 或 Codex 接上這個記憶庫（需要 Docker）：</p>
+<pre># 1. 建立 image
+docker build -t paper-memory https://github.com/XXuan14/paper-memory.git
+# 2. 接上你用的工具（擇一）
+claude mcp add --scope user paper-memory -- docker run -i --rm --network none paper-memory
+codex mcp add paper-memory -- docker run -i --rm --network none paper-memory</pre>
+<p class="how">接好之後直接問，例如：「用我的論文筆記回答：DPR 和 RAG 的檢索器差在哪裡？附出處。」詳細說明見 <a href="https://github.com/XXuan14/paper-memory#7-問我的筆記">README</a>。</p>
 </div>
+
 </section>
 
 <footer>
@@ -166,17 +221,21 @@ def render(papers: list[dict]) -> str:
 </footer>
 
 </div>
+<script type="module" src="assets/ask.js"></script>
 </body></html>
 """
 
 
 def main() -> None:
     papers = load_papers()
+    concepts = load_concepts(papers)
     (DOCS / "data").mkdir(parents=True, exist_ok=True)
     (DOCS / "data" / "papers.json").write_text(
-        json.dumps({"generated": date.today().isoformat(), "papers": papers}, ensure_ascii=False, indent=2),
+        json.dumps({"generated": date.today().isoformat(),
+                    "papers": [{**p, **load_claims(p["slug"])} for p in papers],
+                    "concepts": concepts}, ensure_ascii=False, indent=1),
         encoding="utf-8")
-    (DOCS / "index.html").write_text(render(papers), encoding="utf-8")
+    (DOCS / "index.html").write_text(render(papers, concepts), encoding="utf-8")
     (DOCS / ".nojekyll").touch()
     print(f"✓ docs/index.html（{len(papers)} 篇）＋ docs/data/papers.json")
 
