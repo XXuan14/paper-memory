@@ -4,9 +4,6 @@
 
 **🌐 Demo 網站：<https://xxuan14.github.io/paper-memory/>**
 （首頁有論文庫、互動知識圖譜和 Ask Me；每篇論文是一份手帳風翻頁簡報）
-
-原始專案：[imjimmylol/paper-memory](https://github.com/imjimmylol/paper-memory)。此版本合併原作者的新版圖譜、查筆記與 MCP 功能，並加入 Cash Windfalls 學習筆記。
-
 ---
 
 ## 1. 這個專案在做什麼
