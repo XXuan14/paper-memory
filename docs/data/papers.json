@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-15",
+  "generated": "2026-12-20",
   "papers": [
     {
       "slug": "transformer-2017",
@@ -70,6 +70,41 @@
       "url": "papers/rag-2020/",
       "slides": 11,
       "memory": "vault/papers/rag-2020.md"
+    },
+    {
+      "slug": "cash-windfalls-2023",
+      "title": "Do Cash Windfalls Affect Wages? Evidence from R&D Grants to Small Firms",
+      "short": "Cash Windfalls",
+      "year": 2023,
+      "venue": "The Review of Financial Studies 36(5)",
+      "authors": [
+        "Sabrina T. Howell",
+        "J. David Brown"
+      ],
+      "arxiv": "",
+      "mode": "learn",
+      "read_date": "2026-12-20",
+      "oneliner": "研發補助讓原有員工加薪，年資越長收益越大，支持企業內部的隱性股權融資。",
+      "tags": [
+        "economics",
+        "corporate-finance",
+        "wages",
+        "causal-inference"
+      ],
+      "concepts": [
+        "Natural Experiment",
+        "Regression Discontinuity Design",
+        "Implicit Equity Financing",
+        "Backloaded Wage Contracts",
+        "Rent Sharing"
+      ],
+      "builds_on": [],
+      "related": [
+        "daughter-penalty-2025"
+      ],
+      "url": "papers/cash-windfalls-2023/",
+      "slides": 12,
+      "memory": "vault/papers/cash-windfalls-2023.md"
     },
     {
       "slug": "daughter-penalty-2025",

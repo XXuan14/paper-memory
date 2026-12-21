@@ -1,0 +1,211 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Windfalls｜Paper Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/deck.css">
+</head><body>
+<a class="home" href="../../">← 論文庫</a>
+<div class="stage" id="stage"><div class="deck">
+
+<section class="slide active" data-sec="cover">
+<div class="tape tl"></div><div class="tape b tr"></div>
+<div class="pad r">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<span class="badge">論文導讀・學習模式</span>
+<h1><span class="u">Cash Windfalls</span></h1>
+<p class="sub">Do Cash Windfalls Affect Wages? Evidence from R&amp;D Grants to Small Firms</p>
+<p class="meta">Sabrina T. Howell · J. David Brown<br>The Review of Financial Studies · 2023</p>
+<div class="chips"><span class="chip">economics</span><span class="chip">corporate-finance</span><span class="chip">wages</span><span class="chip">causal-inference</span></div>
+</div>
+<div class="speech">公司突然拿到補助，<br>誰會先加薪？</div>
+<div class="buddy">🦉</div>
+</section>
+
+<section class="slide" data-sec="roadmap">
+<div class="tape y tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 導讀路線圖</h2><div class="hand"></div>
+<div class="jmap">
+<div class="station"><div class="dot">1</div><div class="lbl">Core Idea</div><div class="sb">隱性股權<br>融資</div></div>
+<div class="station"><div class="dot">2</div><div class="lbl">Method</div><div class="sb">研發補助<br>斷點設計</div></div>
+<div class="station"><div class="dot">3</div><div class="lbl">Story Line</div><div class="sb">問題到證據<br>與結論</div></div>
+<div class="station"><div class="dot">4</div><div class="lbl">Takeaway</div><div class="sb">融資、識別<br>與限制</div></div>
+<div class="station"><div class="dot">5</div><div class="lbl">Contribution</div><div class="sb">薪資成長<br>的新解釋</div></div>
+</div>
+<div class="note-dash pink"><div class="t">一句話</div><p>研發補助讓原有員工加薪，年資越長收益越大，支持企業內部的隱性股權融資。<a class="cite" data-ref="p37-c5">p.37</a></p></div>
+<p class="small">黃色的 📄 p.X 標籤可查看原文，點擊可跳到對應段落。</p>
+</div>
+</section>
+
+<section class="slide" data-sec="core">
+<div class="tape b tr"></div>
+<div class="pad">
+<span class="part">1／5 Core Idea</span>
+<h2><span class="star">✦</span> 員工也能為公司融資</h2><div class="hand"></div>
+<p class="statement">員工先接受較低薪資，讓財務受限企業取得<span class="u">隱性股權融資</span>，待支付能力改善再獲得回報。<a class="cite" data-ref="p27-c6">p.27</a></p>
+<div class="qt" data-id="p27-c6"><span class="src">p.27 · p27-c6</span>“Through backloaded wage contracts, the financially constrained firm funds its growth by providing implicit equity to employees, initially underpaying them and then paying them more when the firm’s value and ability to pay improve.”</div>
+<div class="oneline">補助令員工平均年收入立即增加 2.9%。<a class="cite" data-ref="p1-c2">p.1</a></div>
+</div>
+</section>
+
+<section class="slide" data-sec="method">
+<div class="tape t tl"></div>
+<div class="pad">
+<span class="part">2／5 Research Method</span>
+<h2><span class="star">✦</span> 補助門檻如何辨識效果</h2><div class="hand"></div>
+<div class="split">
+<div class="figure">
+<svg viewBox="0 0 600 336" font-family="M PLUS Rounded 1c, Noto Sans TC, sans-serif" font-weight="800" text-anchor="middle">
+<defs><marker id="ah-cw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2E5C74"/></marker></defs>
+<rect x="150" y="6" width="300" height="56" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="300" y="29" font-size="16" fill="#2E5C74">DOE SBIR 申請企業</text>
+<text x="300" y="49" font-size="14" font-weight="500" fill="#41505A">1995–2013 排名資料</text>
+<line x1="300" y1="62" x2="300" y2="85" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-cw)"/>
+<rect x="160" y="89" width="280" height="50" rx="12" fill="#FFFDF8" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="300" y="109" font-size="16" fill="#2E5C74">評審先排名</text>
+<text x="300" y="128" font-size="14" font-weight="500" fill="#41505A">中央再定補助門檻</text>
+<line x1="240" y1="139" x2="145" y2="173" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-cw)"/>
+<line x1="360" y1="139" x2="455" y2="173" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-cw)"/>
+<rect x="35" y="177" width="220" height="59" rx="12" fill="#F7E6A8" stroke="#2E5C74" stroke-width="3"/>
+<text x="145" y="200" font-size="16" fill="#2E5C74">獲得補助</text>
+<text x="145" y="222" font-size="14" font-weight="500" fill="#41505A">正向現金流衝擊</text>
+<rect x="345" y="177" width="220" height="59" rx="12" fill="#FCE1E6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="455" y="200" font-size="16" fill="#2E5C74">未獲補助</text>
+<text x="455" y="222" font-size="14" font-weight="500" fill="#41505A">對照組</text>
+<text x="300" y="211" font-size="14" fill="#5FA8C4">vs</text>
+<line x1="145" y1="236" x2="229" y2="268" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-cw)"/>
+<line x1="455" y1="236" x2="371" y2="268" stroke="#2E5C74" stroke-width="3" marker-end="url(#ah-cw)"/>
+<rect x="112" y="272" width="376" height="58" rx="12" fill="#D6EEF6" stroke="#2E5C74" stroke-width="2.5"/>
+<text x="300" y="293" font-size="16" fill="#2E5C74">比較員工前後薪資變化</text>
+<text x="300" y="314" font-size="14" font-weight="500" fill="#41505A">RDD ＋ 縱貫資料</text>
+</svg>
+<div class="cap">黃色 = 用補助作為一次性現金流衝擊 <a class="cite" data-ref="p12-c7">p.12</a></div>
+</div>
+<div class="kw">
+<div class="k"><b>資料</b><span>SBIR 申請與 W-2 年收入。<a class="cite" data-ref="p2-c3">p.2</a></span></div>
+<div class="k"><b>識別</b><span>先排名、再定門檻，比較門檻兩側企業。<a class="cite" data-ref="p6-c4">p.6</a> <a class="cite" data-ref="p12-c7">p.12</a></span></div>
+<div class="k"><b>估計</b><span>結合補助前後資料與 DiD 思路，強化因果識別。<a class="cite" data-ref="p14-c10">p.14</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="story">
+<div class="tape y tr"></div>
+<div class="pad">
+<span class="part">3／5 Story Line</span>
+<h2><span class="star">✦</span> 這篇論文的故事線</h2><div class="hand"></div>
+<div class="steps story">
+<div class="st"><span class="lbl">問題</span><p>外生現金流入會讓員工加薪嗎？ <a class="cite" data-ref="p1-c2">p.1</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">缺口</span><p>難區分生產力提升、利潤分享與遞延薪資 <a class="cite" data-ref="p2-c2">p.2</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">方法</span><p>補助排名門檻與前後薪資比較 <a class="cite" data-ref="p12-c7">p.12</a> <a class="cite" data-ref="p14-c10">p.14</a></p></div><div class="sarrow">→</div>
+<div class="st key"><span class="lbl">證據</span><p>年收入 +2.9%，原有員工受益且年資越長越多 <a class="cite" data-ref="p1-c2">p.1</a></p></div><div class="sarrow">→</div>
+<div class="st"><span class="lbl">結論</span><p>薪資反應支持隱性股權融資 <a class="cite" data-ref="p37-c5">p.37</a></p></div>
+</div>
+<div class="oneline">生產力提升不足以完整解釋薪資效果。<a class="cite" data-ref="p37-c5">p.37</a></div>
+</div>
+</section>
+
+<section class="slide" data-sec="extra">
+<div class="tape b tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 研究設計的原文依據</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p2-c3"><span class="src">p.2 · p2-c3 · 資料</span>“We use applications between 1995 and 2013 ... Small Business Innovation Research (SBIR) grants.”</div>
+<div class="qt" data-id="p6-c4"><span class="src">p.6 · p6-c4 · 排名</span>“The program official does not know the award cutoff (the number of grants in a competition) when she conducts the ranking.”</div>
+<div class="qt" data-id="p14-c10"><span class="src">p.14 · p14-c10 · 縱貫資料</span>“a panel setting can add a differences-in-differences aspect to the RD design, enabling the much weaker condition of local continuity in differences”</div>
+<div class="qt" data-id="p7-c1"><span class="src">p.7 · p7-c1 · 外部效度</span>“A drawback is that the sample is not representative of all U.S. firms”</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="takeaway">
+<div class="tape b tl"></div>
+<div class="pad">
+<span class="part">4／5 Takeaway</span>
+<h2><span class="star">✦</span> 我帶走的三件事</h2><div class="hand"></div>
+<div class="cards">
+<div class="card"><div class="sticker">1</div><h3>隱性股權融資</h3><p>從企業融資角度理解員工先接受低薪、未來再獲補償的安排。<a class="cite" data-ref="p27-c6">p.27</a></p></div>
+<div class="card"><div class="sticker">2</div><h3>檢查內生性</h3><p>評審有裁量權，須查排名操縱及門檻形成方式。<a class="cite" data-ref="p6-c4">p.6</a> <a class="cite" data-ref="p12-c7">p.12</a></p></div>
+<div class="card"><div class="sticker">3</div><h3>外部效度</h3><p>AI 補充、使用者認同：樣本主要為小型科技企業，推廣結果須審慎。<a class="cite" data-ref="p7-c1">p.7</a></p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="contribution">
+<div class="tape t tr"></div>
+<div class="pad">
+<span class="part">5／5 Contribution</span>
+<h2><span class="star">✦</span> 作者做到了什麼</h2><div class="hand"></div>
+<div class="rules">
+<div class="ri"><div class="box">1</div><div><b>因果證據</b>　<span>研發補助使平均員工年收入立即增加 2.9%。<a class="cite" data-ref="p1-c2">p.1</a></span></div></div>
+<div class="ri"><div class="box">2</div><div><b>新機制</b>　<span>提出以遞延薪資取得隱性股權融資的解釋。<a class="cite" data-ref="p27-c6">p.27</a></span></div></div>
+<div class="ri"><div class="box">3</div><div><b>異質性證據</b>　<span>加薪集中於原有員工，且隨年資線性增加。<a class="cite" data-ref="p37-c5">p.37</a></span></div></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="quotes">
+<div class="tape y tc"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 原文關鍵段落</h2><div class="hand"></div>
+<div class="quotes two">
+<div class="qt" data-id="p1-c2"><span class="src">p.1 · p1-c2 · 結果</span>“In a regression discontinuity design, we find that the grant immediately increases average annual employee-level earnings by 2.9%. This benefit accrues only to incumbent employees and rises with job tenure.”</div>
+<div class="qt" data-id="p2-c2"><span class="src">p.2 · p2-c2 · 缺口</span>“Thus far, it has been difficult to disentangle the effects on wages of productivity growth from profit-sharing (Card et al. 2018) or to test for evidence of backloaded wage contracts.”</div>
+<div class="qt" data-id="p12-c7"><span class="src">p.12 · p12-c7 · 方法</span>“We approximate this using a regression discontinuity (RD) design, which estimates a local average treatment effect around a cutoff in a running variable.”</div>
+<div class="qt" data-id="p27-c6"><span class="src">p.27 · p27-c6 · 機制</span>“Through backloaded wage contracts, the financially constrained firm funds its growth by providing implicit equity to employees, initially underpaying them and then paying them more when the firm’s value and ability to pay improve.”</div>
+<div class="qt" data-id="p37-c5"><span class="src">p.37 · p37-c5 · 結論</span>“We show that the cash flow shock increases wages only among incumbent employees, and this effect increases linearly in job tenure.”</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="dialogue">
+<div class="tape b tr"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 真實陪讀紀錄</h2><div class="hand"></div>
+<div class="chat">
+<div class="msg ai"><span class="who">🦉 AI · 學習模式 · Takeaway</span>這篇研究又有哪些限制？</div>
+<div class="msg me"><span class="who">我 · 原話（節錄）</span>補助的評審可能對某些產業有偏好，是內生決定的</div>
+<div class="msg act"><span class="who">Docker · BM25 檢索</span>p6-c7 · p7-c5 · p6-c4</div>
+<div class="msg ai"><span class="who">🦉 AI · 回饋（節錄）</span>評審確實具有排名裁量權，但作者透過先完成排名、再由中央辦公室決定補助門檻的制度，降低門檻附近的選擇偏誤。<a class="cite" data-ref="p6-c4">p.6</a></div>
+</div>
+<p class="small">共五題，完整原話、回饋與確認後定稿收錄在 memory。</p>
+</div>
+</section>
+
+<section class="slide" data-sec="links">
+<div class="tape t tl"></div>
+<div class="pad">
+<h2><span class="star">✦</span> 這篇在知識圖譜的位置</h2><div class="hand"></div>
+<div class="twocol">
+<div class="panel"><div class="pt">Related</div><h3>相關論文</h3><ul><li><a class="plink" href="../daughter-penalty-2025/">Daughter Penalty（2025）</a><br>同樣以準實驗研究收入與因果機制。</li></ul></div>
+<div class="panel p2"><div class="pt">Concepts</div><h3>概念節點</h3><div class="chips">
+<span class="chip">Natural Experiment</span><span class="chip">Regression Discontinuity Design</span><span class="chip y">Implicit Equity Financing</span><span class="chip">Backloaded Wage Contracts</span><span class="chip p">Rent Sharing</span>
+</div><p class="small">Obsidian 筆記</p><span class="path">vault/papers/cash-windfalls-2023.md</span></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-sec="end">
+<div class="tape y tc"></div>
+<div class="pad r">
+<div class="brandrow"><span class="logo">🦉</span><div><b>Paper Memory</b><small>論文記憶庫</small></div></div>
+<h1>薪資也是<span class="u">融資</span></h1>
+<p class="sub">企業支付能力改善時，先前犧牲薪資的員工可能獲得回報。<a class="cite" data-ref="p27-c6">p.27</a></p>
+</div>
+<div class="buddy">🦉</div><div class="speech">五個導讀重點<br>完成！</div>
+</section>
+</div></div>
+<script type="application/json" id="sources">{
+"p37-c5": {"page": 37, "text": "We show that the cash flow shock increases wages only among incumbent employees, and this effect increases linearly in job tenure. While the one-time shock may have permanent effects, growth and productivity increases do not fully explain the effects on wages."},
+"p27-c6": {"page": 27, "text": "Through backloaded wage contracts, the financially constrained firm funds its growth by providing implicit equity to employees, initially underpaying them and then paying them more when the firm’s value and ability to pay improve."},
+"p1-c2": {"page": 1, "text": "In a regression discontinuity design, we find that the grant immediately increases average annual employee-level earnings by 2.9%. This benefit accrues only to incumbent employees and rises with job tenure."},
+"p12-c7": {"page": 12, "text": "We approximate this using a regression discontinuity (RD) design, which estimates a local average treatment effect around a cutoff in a running variable. ... The primary concern is whether firm ranks are manipulated around the cutoff"},
+"p2-c3": {"page": 2, "text": "We use applications between 1995 and 2013 ... Small Business Innovation Research (SBIR) grants. ... employee-level Internal Revenue Service (IRS) W-2 annual earnings data."},
+"p6-c4": {"page": 6, "text": "The program official does not know the award cutoff (the number of grants in a competition) when she conducts the ranking. ... which determines the cutoff."},
+"p14-c10": {"page": 14, "text": "a panel setting can add a differences-in-differences aspect to the RD design, enabling the much weaker condition of local continuity in differences"},
+"p2-c2": {"page": 2, "text": "Thus far, it has been difficult to disentangle the effects on wages of productivity growth from profit-sharing (Card et al. 2018) or to test for evidence of backloaded wage contracts."},
+"p7-c1": {"page": 7, "text": "Many can be described as high-tech startups. A drawback is that the sample is not representative of all U.S. firms (we discuss representativeness below)."}
+}</script>
+<script src="../../assets/deck.js"></script>
+</body></html>
